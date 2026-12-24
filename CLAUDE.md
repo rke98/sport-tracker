@@ -22,7 +22,7 @@ Persoonlijke tracker voor slaap, energie, training en eten. Eén gebruiker, op e
 
 ## Nog te doen
 1. Klaar: opslag op het toestel zelf (IndexedDB `sport-tracker`, functies `load`, `save`, `flush`, `put`).
-2. Backup: een knop die alles als JSON bestand bewaart, en een knop die zo'n bestand terugzet. Vraag bevestiging voor het overschrijven.
+2. Klaar: backup als JSON bewaren en terugzetten (`pack`, `unpack`, `restore`, `give`). Komt er een veld bij of verandert er een, pas dan ook `FORM` aan. Oude backups moeten blijven werken.
 3. Webapp: manifest, icoon en service worker, zodat de app zonder internet opent.
 4. Lettertypes lokaal meeleveren in plaats van via Google.
 5. "Wat hangt samen" strenger maken: minstens 10 dagen per groep, en alleen tonen als het verschil groter is dan toeval waarschijnlijk maakt.
