@@ -32,7 +32,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 9. Klaar: signalen (`signals`, `blind`, `guessing`) en "Wat zegt onderzoek?" (`STUDIES`). Laatste 14 dagen tegenover de 10 weken ervoor. `LIM` is met verzonnen dagen afgesteld op 1 tot 2 valse meldingen per jaar. Geen diagnose. Zet alleen onderzoek in de app dat je hebt nagekeken, met een link.
 10. Klaar: proef op jezelf (`TRIALS`, `trialRes`, `trialHtml`). Gelote weken met en zonder, 1 hoofdvraag vooraf, geen tussenstanden. `ZT` is met verzonnen proeven afgesteld op hooguit ongeveer 5% valse uitslagen.
 11. Klaar: Maand vernieuwd. Persoonlijke doelen (`aims`, `aimHtml`, `aimEnd`), hooguit 3 tegelijk, met elke week 1 tik per doel. Doelen gaan net als het dagboek alleen mee in het verslag als de gebruiker daarvoor kiest.
-12. Verslag voor Claude met vaste vragen. Het dagboek gaat alleen mee als de gebruiker daarvoor kiest.
+12. Klaar: verslag voor Claude met vaste vragen (`ASK`, `RULES`, `known`, `report`, `talkHtml`). Dagboek en doelen gaan alleen mee als de gebruiker daarvoor kiest. Tijdens een proef vraagt het verslag om geen tussenstand.
 13. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
 ## Regels
