@@ -17,7 +17,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 * `S.days["2026-12-24"]`: sleep, energy, mood (5 is top), tens (spanning, 5 is heel veel), bed, mv (trainingen), rest, eat, snack, tag, foc, note (het dagboek)
 * `S.weeks["2026-12-21"]` (sleutel is de maandag): focus, weight, guess (geschatte mood, tens, sleep, of skip)
 * `S.months["2026-12"]`: fit, push, pull, plank, rhr, waist, shoulder, photo
-* `S.conf`: goal, free
+* `S.conf`: goal, free, trial (lopende proef: k, start, plan), trials (eerdere proeven)
 * Hernoem of verwijder nooit een veld zonder de oude gegevens om te zetten.
 
 ## Nog te doen
@@ -30,8 +30,9 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 7. Klaar: wachtwoord op de backup (`lock`, `unlock`, `askPw`). Backup versie 2 is versie 1 met een slot eromheen; versie 1 zonder wachtwoord moet blijven werken. Het wachtwoord wordt nergens bewaard. De CSV heeft geen wachtwoord.
 8. Klaar: "Wat hangt samen" kijkt ook naar stemming en spanning.
 9. Klaar: signalen (`signals`, `blind`, `guessing`) en "Wat zegt onderzoek?" (`STUDIES`). Laatste 14 dagen tegenover de 10 weken ervoor. `LIM` is met verzonnen dagen afgesteld op 1 tot 2 valse meldingen per jaar. Geen diagnose. Zet alleen onderzoek in de app dat je hebt nagekeken, met een link.
-10. Verslag voor Claude met vaste vragen. Het dagboek gaat alleen mee als de gebruiker daarvoor kiest.
-11. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
+10. Klaar: proef op jezelf (`TRIALS`, `trialRes`, `trialHtml`). Gelote weken met en zonder, 1 hoofdvraag vooraf, geen tussenstanden. `ZT` is met verzonnen proeven afgesteld op hooguit ongeveer 5% valse uitslagen.
+11. Verslag voor Claude met vaste vragen. Het dagboek gaat alleen mee als de gebruiker daarvoor kiest.
+12. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
 ## Regels
 * Alle teksten in het Nederlands, kort en zonder streepjes.
