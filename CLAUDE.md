@@ -9,7 +9,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 
 ## Wat er is
 * `index.html` bevat de hele app: opmaak, tekst en code. Ernaast staan alleen de bestanden voor de webapp (punt 3) en de lettertypes (punt 4). Gewone JavaScript, geen framework en geen bouwstap. Houd dat zo.
-* 5 tabbladen: Dag (zandgeel), Week (lichtblauw), Maand (lichtgroen), Inzicht (lila) en Opties (beige), elk met een kop die even hoog is. Inzicht heeft 3 delen (`U.ins`): Overzicht, Verbanden en Lichaam. Opties heeft de backup, de doelen en de CSV.
+* 5 tabbladen: Dag (zandgeel), Week (lichtblauw), Maand (lichtgroen), Inzicht (lila) en Opties (perzik), elk met een kop die even hoog is. Inzicht heeft 3 delen (`U.ins`): Overzicht, Verbanden en Lichaam. Opties heeft de backup, de doelen en de CSV.
 * Kracht: tik elke spiergroep apart aan (`SPIER`). Samen zijn ze 1 training. Per training: duur, hoe zwaar het voelde, en zwakker, gelijk of sterker. Geen kilo's, sets of 1RM.
 * Eten: per dag aantikken wat je at (`YES`, `LESS`, groente in 3 stappen), geen calorieën of macro's. Een bord groeit mee. Per week vergelijkt de app met de richtlijn (`FG`). Bewust genieten telt nooit als fout.
 
@@ -42,7 +42,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 19. Klaar: WHO 5, 1 keer per maand (`WHO`, `whoS`, `whoHtml`). De zinnen staan letterlijk in de Nederlandse versie op who.int (licentie CC BY NC SA 3.0 IGO, dus niet verkopen). Verander ze niet.
 20. Klaar: belasting per week, minuten maal zwaarte (`belast`, `loads`, `loadHtml`), en "Per dag van de week" (`weekdays`, `wdHtml`) met dezelfde toets als bij Verbanden, over een half jaar.
 21. Klaar: zoeken in je dagboek (`zoek`, `kaal`), onderaan bij Dag. Overzicht korter: "Hoe vaak?" toont er 5, "Werk en vrij" staat bij Verbanden.
-22. Klaar: nieuw uiterlijk. Alles staat in rijen die je uitklapt: `blk` en `dag7` bij Dag (hooguit 1 blok open, `volg` opent het volgende), `vouw` en `lijst` in de andere tabs. De bloem (`bloem`, `blad`, `tuin`) toont je dag: 1 blad per deel, langer als het beter ging. De koppen (`kop`) tonen geen stand van zaken, wel het jaartal. Kleuren `--c1` tot `--c5` horen bij slaap, energie, gevoel, bewegen en eten, en zijn nagerekend op kleurenblindheid.
+22. Klaar: nieuw uiterlijk. Alles staat in rijen die je uitklapt: `blk` en `dag7` bij Dag (hooguit 1 blok open, `volg` opent het volgende), `vouw` en `lijst` in de andere tabs. De bloem (`bloem`, `blad`, `tuin`) toont je dag: 1 blad per deel, van een klein knopje (slecht) tot een vol blad (top). Geef elke tekening een vaste maat, anders blaast de iPhone ze op. De koppen (`kop`) tonen geen stand van zaken, wel het jaartal. Kleuren `--c1` tot `--c5` horen bij slaap, energie, gevoel, bewegen en eten, en zijn nagerekend op kleurenblindheid. `KL` geeft elke rij een kleur via haar icoon.
 23. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
 ## Regels
