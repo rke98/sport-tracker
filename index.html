@@ -3,7 +3,12 @@
 <title>Mijn sport tracker</title>
 <meta name="description" content="Persoonlijke gezondheids en sport tracker in het Nederlands met drie aparte delen: elke dag slaap, energie, bewegen en eten aantikken, elke week een kort weekrapport, een focus en gewicht, elke maand maten, conditie en foto. Vier vaste trainingen met gevoel van zwaarte. Maaltijden vergelijk je met een getekend voorbeeldbord. Een overzicht toont trends en een focus. Ook: habit tracker, fitness logboek, slaapdagboek, voedingsbewustzijn.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<meta name="theme-color" content="#ffcc00">
+<meta name="apple-mobile-web-app-title" content="Sport">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161510);--ink:light-dark(#17150d,#f5f1e2);--soft:light-dark(#f4f1e6,#282619);--mut:light-dark(#5e5a4a,#b7b19c);--line:light-dark(#dcd7c4,#3d3a2c);--dag:light-dark(#fc0,#e3b400);--week:light-dark(#1a4fb8,#2f62cc);--maand:light-dark(#17753a,#1f8045);--over:light-dark(#17150d,#33301f);--red:light-dark(#c9201b,#d63a32);--veg:#84c54b;--pro:#f28f66;--gra:#f2c44e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -211,7 +216,7 @@ function draw(){for(const s of document.querySelectorAll('svg.ch')){const c=char
   const x=i=>n?10+(t[i]-t[0])/(t[n]-t[0])*(W-74):W/2,y=q=>108-(q-lo)/(hi-lo)*78;
   s.innerHTML=`<path d="M0 120H${W}" stroke="var(--line)"/><path d="${p.map((q,i)=>(i?'L':'M')+x(i)+' '+y(q[1])).join('')}" fill="none" stroke="${c.c}" stroke-width="3" stroke-linejoin="round"/>${p.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q[1])}" r="${i===n?6:3.5}" fill="${c.c}"/>`).join('')}<text class="v" x="${x(n)+11}" y="${y(v[n])+5}">${esc(c.f(v[n]))}</text>${n?`<text class="v" x="4" y="${y(v[0])-12}">${esc(c.f(v[0]))}</text><text x="0" y="141">${fd(p[0][0])}</text>`:''}<text x="${x(n)}" y="141" text-anchor="middle">${fd(p[n][0])}</text>`}}
 const tabs=()=>{$('tabs').innerHTML=[['dag','Dag',dDone(cd())+' van 4'],['week','Week',wDone()+' van 2'],['maand','Maand',mDone()+' van 4'],['over','Inzicht','trends']].map(([k,t,s])=>`<button id="t_${k}" data-a="tab" data-v="${k}" ${U.tab===k?'aria-current="page"':''}>${t}<span>${s}</span></button>`).join('')};
-function render(top){if(!ready)return;dirty=false;const f=document.activeElement?.id,y=scrollY;document.body.className=U.tab;$('main').innerHTML=V[U.tab]();tabs();draw();if(top)scrollTo(0,0);else{if(f&&$(f)&&document.activeElement!==$(f))$(f).focus({preventScroll:true});scrollTo(0,y)}}
+function render(top){if(!ready)return;dirty=false;const f=document.activeElement?.id,y=scrollY;document.body.className=U.tab;document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.querySelector('header')).backgroundColor;$('main').innerHTML=V[U.tab]();tabs();draw();if(top)scrollTo(0,0);else{if(f&&$(f)&&document.activeElement!==$(f))$(f).focus({preventScroll:true});scrollTo(0,y)}}
 const typing=()=>/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||''),later=()=>{if(typing())dirty=true;else render()};
 addEventListener('focusout',()=>setTimeout(()=>dirty&&!typing()&&render(),700));
 
@@ -261,5 +266,7 @@ async function boot(){stat('Je gegevens laden');const slow=setTimeout(()=>stat('
  catch(e){if(!ready)stat('Je gegevens konden niet geladen worden. Er is niets gewist.',1)}finally{clearTimeout(slow)}}
 const HT={'#dag':'dag','#week':'week','#maand':'maand','#inzicht':'over'},ht=()=>HT[location.hash];addEventListener('hashchange',()=>{const t=ht();if(t){U.tab=t;U.d=U.w=U.m=null;render(1)}});
 if(ht())U.tab=ht();boot();
+/* openen zonder internet */
+navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 }
 </script></body></html>

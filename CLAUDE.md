@@ -8,7 +8,7 @@ Persoonlijke tracker voor slaap, energie, training en eten. Eén gebruiker, op e
 * De app werkt zonder Claude, zonder account en zonder internet.
 
 ## Wat er is
-* `index.html` bevat alles: opmaak, tekst en code. Gewone JavaScript, geen framework en geen bouwstap. Houd dat zo.
+* `index.html` bevat de hele app: opmaak, tekst en code. Ernaast staan alleen de bestanden voor de webapp (punt 3). Gewone JavaScript, geen framework en geen bouwstap. Houd dat zo.
 * 4 tabbladen: Dag (geel), Week (blauw), Maand (groen), Inzicht (donker).
 * 4 vaste trainingen: rug en biceps, borst en triceps, schouders en buik, benen. Per training: duur, hoe zwaar het voelde, en zwakker, gelijk of sterker. Geen kilo's, sets of 1RM.
 * Eten: per maaltijd goed, bijna, minder of vrij. Vrij is bewust genieten en telt apart, met een reden.
@@ -23,7 +23,7 @@ Persoonlijke tracker voor slaap, energie, training en eten. Eén gebruiker, op e
 ## Nog te doen
 1. Klaar: opslag op het toestel zelf (IndexedDB `sport-tracker`, functies `load`, `save`, `flush`, `put`).
 2. Klaar: backup als JSON bewaren en terugzetten (`pack`, `unpack`, `restore`, `give`). Komt er een veld bij of verandert er een, pas dan ook `FORM` aan. Oude backups moeten blijven werken.
-3. Webapp: manifest, icoon en service worker, zodat de app zonder internet opent.
+3. Klaar: webapp (`manifest.webmanifest`, `sw.js`, `icon-*.png`). `sw.js` opent de bewaarde versie en haalt de nieuwste op voor de volgende keer. Een nieuw bestand dat zonder internet nodig is, moet in `BESTANDEN` in `sw.js`.
 4. Lettertypes lokaal meeleveren in plaats van via Google.
 5. "Wat hangt samen" strenger maken: minstens 10 dagen per groep, en alleen tonen als het verschil groter is dan toeval waarschijnlijk maakt.
 6. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
