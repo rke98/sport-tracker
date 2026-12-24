@@ -15,9 +15,9 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 
 ## Gegevens
 * `S.days["2026-12-24"]`: sleep, energy, mood (5 is top), tens (spanning, 5 is heel veel), bed, mv (trainingen), rest, eat, snack, tag, foc, note (het dagboek)
-* `S.weeks["2026-12-21"]` (sleutel is de maandag): focus, weight, guess (geschatte mood, tens, sleep, of skip)
-* `S.months["2026-12"]`: fit, push, pull, plank, rhr, waist, shoulder, photo
-* `S.conf`: goal, free, trial (lopende proef: k, start, plan), trials (eerdere proeven)
+* `S.weeks["2026-12-21"]` (sleutel is de maandag): focus, weight, fit, prog (per doel: 1 niet, 2 een beetje, 3 goed), guess (geschatte mood, tens, sleep, of skip)
+* `S.months["2026-12"]`: waist, shoulder, chest, arm, thigh, photo. Oud en niet meer gevraagd: fit (nu per week), push, pull, plank, rhr. Die blijven in backup, verslag en CSV
+* `S.conf`: goal, free, trial (lopende proef: k, start, plan), trials (eerdere proeven), aims (persoonlijke doelen: id, t, s, start, end, ok)
 * Hernoem of verwijder nooit een veld zonder de oude gegevens om te zetten.
 
 ## Nog te doen
@@ -31,8 +31,9 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 8. Klaar: "Wat hangt samen" kijkt ook naar stemming en spanning.
 9. Klaar: signalen (`signals`, `blind`, `guessing`) en "Wat zegt onderzoek?" (`STUDIES`). Laatste 14 dagen tegenover de 10 weken ervoor. `LIM` is met verzonnen dagen afgesteld op 1 tot 2 valse meldingen per jaar. Geen diagnose. Zet alleen onderzoek in de app dat je hebt nagekeken, met een link.
 10. Klaar: proef op jezelf (`TRIALS`, `trialRes`, `trialHtml`). Gelote weken met en zonder, 1 hoofdvraag vooraf, geen tussenstanden. `ZT` is met verzonnen proeven afgesteld op hooguit ongeveer 5% valse uitslagen.
-11. Verslag voor Claude met vaste vragen. Het dagboek gaat alleen mee als de gebruiker daarvoor kiest.
-12. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
+11. Klaar: Maand vernieuwd. Persoonlijke doelen (`aims`, `aimHtml`, `aimEnd`), hooguit 3 tegelijk, met elke week 1 tik per doel. Doelen gaan net als het dagboek alleen mee in het verslag als de gebruiker daarvoor kiest.
+12. Verslag voor Claude met vaste vragen. Het dagboek gaat alleen mee als de gebruiker daarvoor kiest.
+13. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
 ## Regels
 * Alle teksten in het Nederlands, kort en zonder streepjes.
