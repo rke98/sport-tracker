@@ -1,4 +1,6 @@
-# Sport tracker
+# Howday
+
+Heette eerst Sport tracker. De opslag, de cache en de backup heten van binnen nog `sport-tracker`: verander dat niet, anders zijn oude gegevens en backups onbruikbaar.
 
 Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, met een dagboek. Eén gebruiker, op een iPhone, geopend vanaf het beginscherm (Safari, "Zet op beginscherm").
 

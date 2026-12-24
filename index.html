@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
-<title>Mijn sport tracker</title>
-<meta name="description" content="Persoonlijke gezondheids en sport tracker in het Nederlands met drie aparte delen: elke dag slaap, energie, bewegen en eten aantikken, elke week een kort weekrapport, een focus, hoe fit je je voelt en gewicht, elke maand persoonlijke doelen, maten en foto. Trainingen per spiergroep met gevoel van zwaarte. Maaltijden vergelijk je met een getekend voorbeeldbord. Een overzicht toont trends en een focus. Ook: habit tracker, fitness logboek, slaapdagboek, voedingsbewustzijn.">
+<title>Howday</title>
+<meta name="description" content="Howday vraagt elke avond hoe je dag was: slaap, energie, gevoel, bewegen en eten, met een dagboek. Alles blijft op je eigen toestel.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4e2b4">
-<meta name="apple-mobile-web-app-title" content="Sport">
+<meta name="apple-mobile-web-app-title" content="Howday">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <style>
 @font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(lettertypes/barlow-400.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(lettertypes/barlow-500.woff2) format("woff2")}
@@ -42,7 +42,7 @@ header{background:var(--k)}header .in{padding-block:max(14px,calc(var(--st) + 18
 #stat{background:var(--ink);color:var(--card)}#stat button{background:var(--card);color:var(--ink);margin-left:8px}#stat .in{padding-block:10px}
 </style>
 <div id="boven" aria-hidden="true"></div>
-<header><div class="in" id="hero"><div class="nav"><div><h1>Mijn sport tracker</h1></div></div></div></header>
+<header><div class="in" id="hero"><div class="nav"><div><h1>Howday</h1></div></div></div></header>
 <div id="stat" role="status"><div class="in">Je gegevens laden</div></div>
 <style>
 main{padding-top:14px}main>section,.lijst{background:var(--card);border-radius:22px;margin-bottom:12px}main>section{padding:18px 16px}section>*+*,.kb>*+*{margin-top:14px}main>.los{background:none;padding:4px 0}.gl{font-size:15px;font-weight:600;color:var(--mut);margin:22px 4px 8px}
@@ -177,7 +177,7 @@ async function lock(text,w){const rnd=n=>crypto.getRandomValues(new Uint8Array(n
 const locked=o=>isO(o)&&o.app==='sport-tracker'&&o.version===2&&int(1,5e6)(o.iter)&&[o.salt,o.iv,o.data].every(str);
 const unlock=async(o,w)=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(o.iv)},await key(w,un64(o.salt),o.iter),un64(o.data)));
 /* wachtwoord vragen. f geeft een fouttekst terug, of niets als het gelukt is */
-function askPw(nw,f){const d=$('pw');d.innerHTML=`<form><h2>${nw?'Kies een wachtwoord':'Wat is het wachtwoord?'}</h2><p class="mut">${nw?'Zonder dit wachtwoord kan niemand de backup openen, ook jij niet. Bewaar het in de app Wachtwoorden.':'Het wachtwoord dat je koos toen je deze backup maakte.'}</p><input name="username" autocomplete="username" value="Sport tracker backup" readonly tabindex="-1" aria-hidden="true" class="vh"><label>Wachtwoord<input id="pw1" type="password" autocomplete="${nw?'new-password':'current-password'}"></label>${nw?'<label>Nog een keer<input id="pw2" type="password" autocomplete="new-password"></label>':''}<p id="pwe" role="alert"></p><div class="row"><button id="pwok" class="dark">${nw?'Maak backup':'Open backup'}</button><button id="pwno" type="button" data-a="pwno">Annuleer</button></div></form>`;
+function askPw(nw,f){const d=$('pw');d.innerHTML=`<form><h2>${nw?'Kies een wachtwoord':'Wat is het wachtwoord?'}</h2><p class="mut">${nw?'Zonder dit wachtwoord kan niemand de backup openen, ook jij niet. Bewaar het in de app Wachtwoorden.':'Het wachtwoord dat je koos toen je deze backup maakte.'}</p><input name="username" autocomplete="username" value="Howday backup" readonly tabindex="-1" aria-hidden="true" class="vh"><label>Wachtwoord<input id="pw1" type="password" autocomplete="${nw?'new-password':'current-password'}"></label>${nw?'<label>Nog een keer<input id="pw2" type="password" autocomplete="new-password"></label>':''}<p id="pwe" role="alert"></p><div class="row"><button id="pwok" class="dark">${nw?'Maak backup':'Open backup'}</button><button id="pwno" type="button" data-a="pwno">Annuleer</button></div></form>`;
   const form=d.firstChild,say=t=>$('pwe').textContent=t;let busy=false;form.onsubmit=async e=>{e.preventDefault();if(busy)return;const w=$('pw1').value;
     if(nw&&w.length<8)return say('Kies minstens 8 tekens.');if(nw&&w!==$('pw2').value)return say('De wachtwoorden zijn niet gelijk.');if(!w)return say('Vul je wachtwoord in.');
     busy=true;say('Even geduld');const t=await f(w,()=>d.open&&form.isConnected);busy=false;if(t&&form.isConnected)say(t)};d.showModal();$('pw1').focus()}
@@ -636,8 +636,8 @@ const A={
  gskip(){set('w.guess',{skip:true});render()},focus(v){set('w.focus',doc('w').focus===v?null:v);render()},goal(v){conf({goal:+v});render()},
  undo(){const u=undo;undo=null;$('toast').hidden=true;u&&u();render()},retry(){if(!ready){con=null;return boot()}stat('Opnieuw bewaren');Object.keys(pend).forEach(flush)},
  async copy(v){try{await navigator.clipboard.writeText(report(+v));toast(+v?'Verslag met dagboek en doelen gekopieerd':'Verslag gekopieerd, zonder dagboek en doelen')}catch(e){toast('Kopiëren lukt hier niet')}},
- async csv(){if(await give('sport tracker.csv',csv(),'text/csv'))toast('CSV gemaakt')},
- bksave(){askPw(1,async(w,open)=>{let f;try{f={name:`sport tracker backup ${today().replace(/-/g,' ')}.json`,text:JSON.stringify(await lock(JSON.stringify(pack()),w))}}catch(e){return'De backup is niet gelukt. Probeer het opnieuw.'}if(!open())return;shut();klaar=f;await A.bkfile()})},
+ async csv(){if(await give('howday.csv',csv(),'text/csv'))toast('CSV gemaakt')},
+ bksave(){askPw(1,async(w,open)=>{let f;try{f={name:`howday backup ${today().replace(/-/g,' ')}.json`,text:JSON.stringify(await lock(JSON.stringify(pack()),w))}}catch(e){return'De backup is niet gelukt. Probeer het opnieuw.'}if(!open())return;shut();klaar=f;await A.bkfile()})},
  async bkfile(){const f=klaar;if(!f)return;const g=await give(f.name,f.text,'application/json');if(g===null){render();$('bkfile')?.scrollIntoView({block:'center'});return}klaar=null;if(!g)return render();
   bk=new Date().toISOString();render();toast('Backup gemaakt');try{await save('conf/backup',bk)}catch(e){}},
  bkstop(){klaar=null;render()},pwno(){shut()},
