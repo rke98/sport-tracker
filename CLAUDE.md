@@ -9,12 +9,12 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 
 ## Wat er is
 * `index.html` bevat de hele app: opmaak, tekst en code. Ernaast staan alleen de bestanden voor de webapp (punt 3) en de lettertypes (punt 4). Gewone JavaScript, geen framework en geen bouwstap. Houd dat zo.
-* 5 tabbladen: Dag (geel), Week (blauw), Maand (groen), Inzicht (donker) en Opties (donker). Inzicht heeft 3 delen (`U.ins`): Overzicht, Verbanden en Lichaam. Opties heeft de backup, de doelen en de CSV.
-* 4 vaste trainingen: rug en biceps, borst en triceps, schouders en buik, benen. Per training: duur, hoe zwaar het voelde, en zwakker, gelijk of sterker. Geen kilo's, sets of 1RM.
+* 5 tabbladen: Dag (zandgeel), Week (lichtblauw), Maand (lichtgroen), Inzicht (lila) en Opties (beige), elk met een kop die even hoog is. Inzicht heeft 3 delen (`U.ins`): Overzicht, Verbanden en Lichaam. Opties heeft de backup, de doelen en de CSV.
+* Kracht: tik elke spiergroep apart aan (`SPIER`). Samen zijn ze 1 training. Per training: duur, hoe zwaar het voelde, en zwakker, gelijk of sterker. Geen kilo's, sets of 1RM.
 * Eten: per dag aantikken wat je at (`YES`, `LESS`, groente in 3 stappen), geen calorieën of macro's. Een bord groeit mee. Per week vergelijkt de app met de richtlijn (`FG`). Bewust genieten telt nooit als fout.
 
 ## Gegevens
-* `S.days["2026-12-24"]`: sleep, energy, mood (5 is top), tens (spanning, 5 is heel veel), bed (1 tot 3, volgt vanzelf uit tb), tb en tu (naar bed en opgestaan, "23:15"), work (1 nee, 2 halve dag, 3 hele dag), th (wat je bezighield, ids uit `THEME`), mv (trainingen), rest, food (veg 1 geen, 2 beetje, 3 genoeg; verder ids uit `YES` en `LESS`, en free voor bewust genoten), snack, tag, foc, note (het dagboek), x (extra vinkjes: id met true of een graad van 1 tot 3). Oud en niet meer gevraagd: eat (oordeel per maaltijd). Dat blijft in backup, verslag en CSV
+* `S.days["2026-12-24"]`: sleep, energy, mood (5 is top), tens (spanning, 5 is heel veel), bed (1 tot 3, volgt vanzelf uit tb), tb en tu (naar bed en opgestaan, "23:15"), work (1 nee, 2 halve dag, 3 hele dag), th (wat je bezighield, ids uit `THEME`), mv (trainingen: t, min, z, p, en bij kracht m met de spiergroepen; de 4 oude vaste trainingen blijven bewaard, `OUD` zegt welke spieren dat waren), rest, food (veg 1 geen, 2 beetje, 3 genoeg; verder ids uit `YES` en `LESS`, en free voor bewust genoten), snack, tag, foc, note (het dagboek), x (extra vinkjes: id met true of een graad van 1 tot 3). Oud en niet meer gevraagd: eat (oordeel per maaltijd). Dat blijft in backup, verslag en CSV
 * `S.weeks["2026-12-21"]` (sleutel is de maandag): focus, weight, fit, prog (per doel: 1 niet, 2 een beetje, 3 goed), guess (geschatte mood, tens, sleep, of skip)
 * `S.months["2026-12"]`: waist, shoulder, chest, arm, thigh, photo, who (de WHO 5: a tot e van 0 tot 5, on is de dag van invullen). Oud en niet meer gevraagd: fit (nu per week), push, pull, plank, rhr. Die blijven in backup, verslag en CSV
 * `S.conf`: goal, free, trial (lopende proef: k, start, plan), trials (eerdere proeven), aims (persoonlijke doelen: id, t, s, start, end, ok), parts (per onderdeel de perioden [van, tot] dat het aan stond), own (eigen vinkjes: id, t)
@@ -38,11 +38,12 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 15. Klaar: nieuwe vragen bij Dag: slaaptijden (`tstp`, `setT`, `inBed`, met de vorige tijden in 1 tik), gewerkt en wat je bezighield (`THEME`). Ze tellen niet mee voor "5 van 5". Vragen gaan 's avonds over de hele dag. Ook nieuw: "In het kort" in het weekrapport en "Werk en vrij" (`workHtml`). Wat je bezighield gaat alleen met het dagboek mee in het verslag.
 16. Klaar: eten eenvoudiger (`dayFood`, `weekFood`, `foods`, `good`, `foodSay`): aantikken wat je at, een weekoverzicht per soort en je bord van 4 weken bij Lichaam. Oude oordelen per maaltijd tellen niet mee in de nieuwe cijfers, want ze meten iets anders.
 17. Klaar: maandrapport bovenaan bij Maand (`mrep`, `monthHtml`, `monthCal`): goed en beter, tegenover vorige maand, je stemming per dag en je beste en zwaarste week. Een verschil krijgt pas een woord als het groter is dan toeval. `--nb` is de ruimte onder de tabs voor de streep van de iPhone. `#boven` en de kleur van `body` geven de strook met het uur de kleur van de kop (iOS 26).
-18. Klaar: ingevulde blokken bij Dag klappen dicht tot 1 regel (`blk`, `U.blk`), pas als je met een ander blok bezig bent. `render` schuift mee, zodat je knop onder je vinger blijft.
+18. Klaar: blokken bij Dag klappen dicht tot 1 regel (`blk`, `U.blk`, zie ook punt 22). `render` schuift mee, zodat je knop onder je vinger blijft.
 19. Klaar: WHO 5, 1 keer per maand (`WHO`, `whoS`, `whoHtml`). De zinnen staan letterlijk in de Nederlandse versie op who.int (licentie CC BY NC SA 3.0 IGO, dus niet verkopen). Verander ze niet.
 20. Klaar: belasting per week, minuten maal zwaarte (`belast`, `loads`, `loadHtml`), en "Per dag van de week" (`weekdays`, `wdHtml`) met dezelfde toets als bij Verbanden, over een half jaar.
 21. Klaar: zoeken in je dagboek (`zoek`, `kaal`), onderaan bij Dag. Overzicht korter: "Hoe vaak?" toont er 5, "Werk en vrij" staat bij Verbanden.
-22. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
+22. Klaar: nieuw uiterlijk. Alles staat in rijen die je uitklapt: `blk` en `dag7` bij Dag (hooguit 1 blok open, `volg` opent het volgende), `vouw` en `lijst` in de andere tabs. De bloem (`bloem`, `blad`, `tuin`) toont je dag: 1 blad per deel, langer als het beter ging. De koppen (`kop`) tonen geen stand van zaken, wel het jaartal. Kleuren `--c1` tot `--c5` horen bij slaap, energie, gevoel, bewegen en eten, en zijn nagerekend op kleurenblindheid.
+23. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
 ## Regels
 * Alle teksten in het Nederlands, kort en zonder streepjes.
