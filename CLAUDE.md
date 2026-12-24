@@ -1,0 +1,36 @@
+# Sport tracker
+
+Persoonlijke tracker voor slaap, energie, training en eten. Eén gebruiker, op een iPhone, geopend vanaf het beginscherm (Safari, "Zet op beginscherm").
+
+## Doel
+* Bewustwording, geen exacte wetenschap.
+* Invullen kost hooguit 1 minuut per dag. Elke nieuwe vraag moet haar tijd waard zijn.
+* De app werkt zonder Claude, zonder account en zonder internet.
+
+## Wat er is
+* `index.html` bevat alles: opmaak, tekst en code. Gewone JavaScript, geen framework en geen bouwstap. Houd dat zo.
+* 4 tabbladen: Dag (geel), Week (blauw), Maand (groen), Inzicht (donker).
+* 4 vaste trainingen: rug en biceps, borst en triceps, schouders en buik, benen. Per training: duur, hoe zwaar het voelde, en zwakker, gelijk of sterker. Geen kilo's, sets of 1RM.
+* Eten: per maaltijd goed, bijna, minder of vrij. Vrij is bewust genieten en telt apart, met een reden.
+
+## Gegevens
+* `S.days["2026-12-24"]`: sleep, energy, bed, mv (trainingen), rest, eat, snack, tag, foc, note
+* `S.weeks["2026-12-21"]` (sleutel is de maandag): focus, weight
+* `S.months["2026-12"]`: fit, push, pull, plank, rhr, waist, shoulder, photo
+* `S.conf`: goal, free
+* Hernoem of verwijder nooit een veld zonder de oude gegevens om te zetten.
+
+## Nog te doen
+1. De opslag loopt nu via `window.claude` (functies `boot`, `flush`, `put`, `ref`). Vervang die door opslag op het toestel zelf (IndexedDB).
+2. Backup: een knop die alles als JSON bestand bewaart, en een knop die zo'n bestand terugzet. Vraag bevestiging voor het overschrijven.
+3. Webapp: manifest, icoon en service worker, zodat de app zonder internet opent.
+4. Lettertypes lokaal meeleveren in plaats van via Google.
+5. "Wat hangt samen" strenger maken: minstens 10 dagen per groep, en alleen tonen als het verschil groter is dan toeval waarschijnlijk maakt.
+6. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
+
+## Regels
+* Alle teksten in het Nederlands, kort en zonder streepjes.
+* Ontwerp voor een scherm van 390 pixels breed. Knoppen minstens 44 pixels hoog. Licht en donker moeten allebei leesbaar zijn.
+* Zet nooit persoonlijke gegevens, backups of sleutels in de map of op GitHub.
+* Doe 1 stap per keer. Leg in gewone taal uit wat je veranderde en hoe ik het test.
+* Test na elke wijziging: invullen, herladen, en kijken of alles er nog staat.
