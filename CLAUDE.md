@@ -23,7 +23,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 ## Nog te doen
 1. Klaar: opslag op het toestel zelf (IndexedDB `sport-tracker`, functies `load`, `save`, `flush`, `put`).
 2. Klaar: backup als JSON bewaren en terugzetten (`pack`, `unpack`, `restore`, `give`). Komt er een veld bij of verandert er een, pas dan ook `FORM` aan. Oude backups moeten blijven werken.
-3. Klaar: webapp (`manifest.webmanifest`, `sw.js`, `icon-*.png`). `sw.js` opent de bewaarde versie en haalt de nieuwste op voor de volgende keer. Een nieuw bestand dat zonder internet nodig is, moet in `BESTANDEN` in `sw.js`.
+3. Klaar: webapp (`manifest.webmanifest`, `sw.js`, `icon-*.png`). Het icoon is de volle bloem uit `bloem`, met dezelfde bladvorm en de kleuren `--c1` tot `--c5`. `sw.js` opent de bewaarde versie en haalt de nieuwste op voor de volgende keer. Een nieuw bestand dat zonder internet nodig is, moet in `BESTANDEN` in `sw.js`.
 4. Klaar: lettertypes in `lettertypes/` (Barlow 400, 500, 600 en Barlow Condensed 700). Een ander gewicht vraagt een extra bestand.
 5. Klaar: "Wat hangt samen" (`links`, `real`, `echo`) toont een verband alleen bij minstens 10 dagen per groep, een verschil van minstens 0,3 en een Welch toets met 5% kans op toeval over alle vergelijkingen samen. `zFor` rekent de grens zelf uit, op basis van het aantal vergelijkingen met genoeg dagen.
 6. Klaar: stemming, spanning en dagboek. Het oude vinkje "Veel stress" wordt bij het laden spanning 4 (`old`).
