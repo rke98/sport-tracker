@@ -14,10 +14,10 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 * Eten: per maaltijd goed, bijna, minder of vrij. Vrij is bewust genieten en telt apart, met een reden.
 
 ## Gegevens
-* `S.days["2026-12-24"]`: sleep, energy, mood (5 is top), tens (spanning, 5 is heel veel), bed, mv (trainingen), rest, eat, snack, tag, foc, note (het dagboek)
+* `S.days["2026-12-24"]`: sleep, energy, mood (5 is top), tens (spanning, 5 is heel veel), bed, mv (trainingen), rest, eat, snack, tag, foc, note (het dagboek), x (extra vinkjes: id met true of een graad van 1 tot 3)
 * `S.weeks["2026-12-21"]` (sleutel is de maandag): focus, weight, fit, prog (per doel: 1 niet, 2 een beetje, 3 goed), guess (geschatte mood, tens, sleep, of skip)
 * `S.months["2026-12"]`: waist, shoulder, chest, arm, thigh, photo. Oud en niet meer gevraagd: fit (nu per week), push, pull, plank, rhr. Die blijven in backup, verslag en CSV
-* `S.conf`: goal, free, trial (lopende proef: k, start, plan), trials (eerdere proeven), aims (persoonlijke doelen: id, t, s, start, end, ok)
+* `S.conf`: goal, free, trial (lopende proef: k, start, plan), trials (eerdere proeven), aims (persoonlijke doelen: id, t, s, start, end, ok), parts (per onderdeel de perioden [van, tot] dat het aan stond), own (eigen vinkjes: id, t)
 * Hernoem of verwijder nooit een veld zonder de oude gegevens om te zetten.
 
 ## Nog te doen
@@ -25,7 +25,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 2. Klaar: backup als JSON bewaren en terugzetten (`pack`, `unpack`, `restore`, `give`). Komt er een veld bij of verandert er een, pas dan ook `FORM` aan. Oude backups moeten blijven werken.
 3. Klaar: webapp (`manifest.webmanifest`, `sw.js`, `icon-*.png`). `sw.js` opent de bewaarde versie en haalt de nieuwste op voor de volgende keer. Een nieuw bestand dat zonder internet nodig is, moet in `BESTANDEN` in `sw.js`.
 4. Klaar: lettertypes in `lettertypes/` (Barlow 400, 500, 600 en Barlow Condensed 700). Een ander gewicht vraagt een extra bestand.
-5. Klaar: "Wat hangt samen" (`links`, `real`, `echo`) toont een verband alleen bij minstens 10 dagen per groep, een verschil van minstens 0,3 en een Welch toets met 5% kans op toeval over alle 13 vergelijkingen samen. Komt er een vergelijking bij, reken dan de grens `Z` opnieuw uit.
+5. Klaar: "Wat hangt samen" (`links`, `real`, `echo`) toont een verband alleen bij minstens 10 dagen per groep, een verschil van minstens 0,3 en een Welch toets met 5% kans op toeval over alle vergelijkingen samen. `zFor` rekent de grens zelf uit, op basis van het aantal vergelijkingen dat aan staat.
 6. Klaar: stemming, spanning en dagboek. Het oude vinkje "Veel stress" wordt bij het laden spanning 4 (`old`).
 7. Klaar: wachtwoord op de backup (`lock`, `unlock`, `askPw`). Backup versie 2 is versie 1 met een slot eromheen; versie 1 zonder wachtwoord moet blijven werken. Het wachtwoord wordt nergens bewaard. De CSV heeft geen wachtwoord.
 8. Klaar: "Wat hangt samen" kijkt ook naar stemming en spanning.
@@ -34,7 +34,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 11. Klaar: Maand vernieuwd. Persoonlijke doelen (`aims`, `aimHtml`, `aimEnd`), hooguit 3 tegelijk, met elke week 1 tik per doel. Doelen gaan net als het dagboek alleen mee in het verslag als de gebruiker daarvoor kiest.
 12. Klaar: verslag voor Claude met vaste vragen (`ASK`, `RULES`, `known`, `report`, `talkHtml`). Dagboek en doelen gaan alleen mee als de gebruiker daarvoor kiest. Tijdens een proef vraagt het verslag om geen tussenstand.
 13. Klaar: Inzicht opgesplitst, tab Opties (`V.opt`) en grafiek "Je verloop" (`lineData`, `lineHtml`, `linePick`): weekgemiddelden vanaf 3 dagen, 12 weken of 1 jaar. `hid` verbergt de hoofdvraag van een lopende proef in Overzicht en weekrapport.
-14. Onderdelen aan en uit zetten bij Opties, zodat de tracker ook voor anderen past (bijvoorbeeld roken of migraine). Uitzetten verbergt alleen, het wist nooit gegevens.
+14. Klaar: onderdelen aan en uit bij Opties (`BASE`, `EXTRA`, `own`, `flip`, `partsHtml`), ook voor anderen. Uitzetten verbergt, het wist nooit. Alles wat rekent of toont leest `Q()` (zonder wat uit staat), alleen bewaren, backup en CSV lezen `S.days`. Een vinkje dat ontbreekt telt alleen als nee in de perioden dat het aan stond (`asked`). Ook nieuw: "Hoe vaak?" (`freqHtml`) en een kalender waarin je kiest wat je kleurt (`calHtml`). Eigen vinkjes gaan alleen met het dagboek mee in het verslag.
 15. Nieuwe vragen bij Dag: gewerkt (nee, halve dag, hele dag), hoe laat naar bed en op, en wat er speelde. Vragen zo stellen dat ze 's avonds over de hele dag gaan.
 16. Eten anders of beter inrichten.
 17. Maandrapport bij Maand.
