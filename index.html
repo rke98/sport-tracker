@@ -8,8 +8,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(lettertypes/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(lettertypes/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(lettertypes/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(lettertypes/barlow-condensed-700.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161510);--ink:light-dark(#17150d,#f5f1e2);--soft:light-dark(#f4f1e6,#282619);--mut:light-dark(#5e5a4a,#b7b19c);--line:light-dark(#dcd7c4,#3d3a2c);--dag:light-dark(#fc0,#e3b400);--week:light-dark(#1a4fb8,#2f62cc);--maand:light-dark(#17753a,#1f8045);--over:light-dark(#17150d,#33301f);--red:light-dark(#c9201b,#d63a32);--veg:#84c54b;--pro:#f28f66;--gra:#f2c44e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -267,6 +270,6 @@ async function boot(){stat('Je gegevens laden');const slow=setTimeout(()=>stat('
 const HT={'#dag':'dag','#week':'week','#maand':'maand','#inzicht':'over'},ht=()=>HT[location.hash];addEventListener('hashchange',()=>{const t=ht();if(t){U.tab=t;U.d=U.w=U.m=null;render(1)}});
 if(ht())U.tab=ht();boot();
 /* openen zonder internet */
-navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 </script></body></html>
