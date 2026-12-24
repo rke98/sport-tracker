@@ -21,7 +21,7 @@ Persoonlijke tracker voor slaap, energie, training en eten. Eén gebruiker, op e
 * Hernoem of verwijder nooit een veld zonder de oude gegevens om te zetten.
 
 ## Nog te doen
-1. De opslag loopt nu via `window.claude` (functies `boot`, `flush`, `put`, `ref`). Vervang die door opslag op het toestel zelf (IndexedDB).
+1. Klaar: opslag op het toestel zelf (IndexedDB `sport-tracker`, functies `load`, `save`, `flush`, `put`).
 2. Backup: een knop die alles als JSON bestand bewaart, en een knop die zo'n bestand terugzet. Vraag bevestiging voor het overschrijven.
 3. Webapp: manifest, icoon en service worker, zodat de app zonder internet opent.
 4. Lettertypes lokaal meeleveren in plaats van via Google.
