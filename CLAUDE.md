@@ -27,7 +27,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 4. Klaar: lettertypes in `lettertypes/` (Barlow 400, 500, 600 en Barlow Condensed 700). Een ander gewicht vraagt een extra bestand.
 5. Klaar: "Wat hangt samen" (`links`, `real`, `echo`) toont een verband alleen bij minstens 10 dagen per groep, een verschil van minstens 0,3 en een Welch toets met 5% kans op toeval over alle 7 vergelijkingen samen. Komt er een vergelijking bij, pas dan de grens 2,69 in `real` aan.
 6. Klaar: stemming, spanning en dagboek. Het oude vinkje "Veel stress" wordt bij het laden spanning 4 (`old`).
-7. Wachtwoord op de backup, want het dagboek staat erin. Oude backups zonder wachtwoord moeten blijven werken.
+7. Klaar: wachtwoord op de backup (`lock`, `unlock`, `askPw`). Backup versie 2 is versie 1 met een slot eromheen; versie 1 zonder wachtwoord moet blijven werken. Het wachtwoord wordt nergens bewaard. De CSV heeft geen wachtwoord.
 8. "Wat hangt samen" uitbreiden met stemming en spanning.
 9. Signalen: eerst je week raden en dan kijken, en melden als je langer afwijkt van je eigen normaal. Geen diagnose.
 10. Verslag voor Claude met vaste vragen. Het dagboek gaat alleen mee als de gebruiker daarvoor kiest.

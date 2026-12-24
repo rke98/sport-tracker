@@ -52,10 +52,12 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;
 svg.ch{display:block;width:100%;height:150px}svg.ch text{font-size:13px;fill:var(--mut)}svg.ch .v{font-weight:600;fill:var(--ink)}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}nav .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px}nav button{min-height:58px;padding:4px;line-height:1.25;background:none}nav button span{display:block;font-size:13px;font-weight:500;color:var(--mut)}nav [aria-current]{background:var(--k);color:var(--t)}nav [aria-current] span{color:inherit}
 #toast{position:fixed;inset:auto 16px 82px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:6}#toast button{background:var(--bg);color:var(--ink)}
+dialog{width:min(440px,100vw - 32px);margin-top:8vh;border:0;border-radius:14px;padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgb(0 0 0/.6)}dialog form>*+*{margin-top:14px}dialog button[type=button]{background:var(--soft)}.vh{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}#pwe{font-weight:600;min-height:24px}
 @media(max-width:400px){.plate{grid-template-columns:132px minmax(0,1fr)}}
 </style>
 <main class="in" id="main" inert></main>
 <input type="file" id="file" accept=".json,application/json" aria-label="Backup kiezen" hidden>
+<dialog id="pw" aria-label="Wachtwoord"></dialog>
 <div id="toast" role="status" hidden></div>
 <nav aria-label="Onderdelen"><div class="in" id="tabs"></div></nav>
 <script>
@@ -76,7 +78,7 @@ const BODY=[['waist','Taille','cm',.5,85],['shoulder','Schouders rondom','cm',.5
 
 const DN=5; /* aantal onderdelen per dag */
 const S={days:{},weeks:{},months:{},conf:{}};
-let U={tab:'dag',d:null,w:null,m:null,more:0,open:{}},con=null,ready=false,bk=null,prev=null,cand=null,dirty=false,undo=null,tt;const charts={},pend={},busy={};
+let U={tab:'dag',d:null,w:null,m:null,more:0,open:{}},con=null,ready=false,bk=null,prev=null,cand=null,klaar=null,dirty=false,undo=null,tt;const charts={},pend={},busy={};
 const cd=()=>U.d||today(),cw=()=>U.w||mon(today()),cm=()=>U.m||today().slice(0,7);
 const K={d:['days',cd],w:['weeks',cw],m:['months',cm]},doc=(k,i)=>S[K[k][0]][i||K[k][1]()]||{};
 const goal=()=>S.conf.goal||3,free=()=>S.conf.free??3;
@@ -109,7 +111,7 @@ const meal=e=>isO(e)&&[1,2,3,9].includes(e.s)&&(e.x==null||list(k=>MISS.some(m=>
 const FORM={days:{sleep:int(1,5),energy:int(1,5),mood:int(1,5),tens:int(1,5),bed:int(1,3),snack:int(1,3),rest:yes,foc:yes,note:str,tag:list(str),mv:list(m=>isO(m)&&str(m.t)&&nr(m.min)&&nr(m.z)&&(m.p==null||int(1,3)(m.p))),eat:v=>isO(v)&&Object.values(v).every(meal)},
   weeks:{focus:str,weight:nr},months:{fit:int(1,5),photo:yes,...Object.fromEntries([...BODY,...COND].map(b=>[b[0],nr]))},conf:{goal:int(1,7),free:int(0,21)}};
 /* geeft schone gegevens terug, of een fout als iets niet klopt */
-function unpack(o){const bad=()=>{throw Error('Dit is geen goede backup. Er is niets veranderd.')};if(!isO(o)||o.app!=='sport-tracker')bad();if(o.version>1)throw Error('Deze backup komt uit een nieuwere versie van de app. Er is niets veranderd.');
+function unpack(o){const bad=()=>{throw Error('Dit is geen goede backup. Er is niets veranderd.')};if(!isO(o)||o.app!=='sport-tracker')bad();if(o.version>2)throw Error('Deze backup komt uit een nieuwere versie van de app. Er is niets veranderd.');
   if(o.version!==1||!str(o.made)||isNaN(new Date(o.made)))bad();
   const rec=(c,x)=>{if(!isO(x))bad();const y={};for(const k in x)if(x[k]!=null){if(Object.hasOwn(FORM[c],k)&&!FORM[c][k](x[k]))bad();y[k]=x[k]}return y},out={app:o.app,version:1,made:o.made,conf:rec('conf',o.conf)};
   for(const c of['days','weeks','months']){if(!isO(o[c]))bad();out[c]={};for(const k in o[c]){const d=c==='months'?k+'-01':k;if(!/^\d{4}-\d\d-\d\d$/.test(d)||ds(D(d))!==d||c==='weeks'&&mon(d)!==d)bad();out[c][k]={...rec(c,o[c][k]),d}}}return out}
@@ -117,9 +119,22 @@ const size=o=>[['days','dag','dagen'],['weeks','week','weken'],['months','maand'
 /* alles of niets: 1 transactie */
 async function restore(n){await load();const old=pack(),keep=['days','weeks','months'].some(c=>Object.keys(old[c]).length);
   await tx('readwrite',COLS,t=>{for(const c of['days','weeks','months']){const o=t.objectStore(c);o.clear();for(const k in n[c])o.put(n[c][k],k)}const o=t.objectStore('conf');o.put(n.conf,'settings');if(keep)o.put(old,'previous')});await load()}
-/* iPhone: deelmenu, anders een gewone download. Geeft false als je annuleert */
+/* slot op de backup: AES-GCM, met een sleutel uit je wachtwoord (PBKDF2). Het wachtwoord zelf wordt nergens bewaard */
+const b64=u=>{let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(t)},un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const key=async(w,salt,iter)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},await crypto.subtle.importKey('raw',new TextEncoder().encode(w.normalize('NFC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+async function lock(text,w){const rnd=n=>crypto.getRandomValues(new Uint8Array(n)),salt=rnd(16),iv=rnd(12),iter=600000,k=await key(w,salt,iter);
+  return{app:'sport-tracker',version:2,iter,salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(text))))}}
+const locked=o=>isO(o)&&o.app==='sport-tracker'&&o.version===2&&int(1,5e6)(o.iter)&&[o.salt,o.iv,o.data].every(str);
+const unlock=async(o,w)=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(o.iv)},await key(w,un64(o.salt),o.iter),un64(o.data)));
+/* wachtwoord vragen. f geeft een fouttekst terug, of niets als het gelukt is */
+function askPw(nw,f){const d=$('pw');d.innerHTML=`<form><h2>${nw?'Kies een wachtwoord':'Wat is het wachtwoord?'}</h2><p class="mut">${nw?'Zonder dit wachtwoord kan niemand de backup openen, ook jij niet. Bewaar het in de app Wachtwoorden.':'Het wachtwoord dat je koos toen je deze backup maakte.'}</p><input name="username" autocomplete="username" value="Sport tracker backup" readonly tabindex="-1" aria-hidden="true" class="vh"><label>Wachtwoord<input id="pw1" type="password" autocomplete="${nw?'new-password':'current-password'}"></label>${nw?'<label>Nog een keer<input id="pw2" type="password" autocomplete="new-password"></label>':''}<p id="pwe" role="alert"></p><div class="row"><button id="pwok" class="dark">${nw?'Maak backup':'Open backup'}</button><button id="pwno" type="button" data-a="pwno">Annuleer</button></div></form>`;
+  const form=d.firstChild,say=t=>$('pwe').textContent=t;let busy=false;form.onsubmit=async e=>{e.preventDefault();if(busy)return;const w=$('pw1').value;
+    if(nw&&w.length<8)return say('Kies minstens 8 tekens.');if(nw&&w!==$('pw2').value)return say('De wachtwoorden zijn niet gelijk.');if(!w)return say('Vul je wachtwoord in.');
+    busy=true;say('Even geduld');const t=await f(w,()=>d.open&&form.isConnected);busy=false;if(t&&form.isConnected)say(t)};d.showModal();$('pw1').focus()}
+const shut=()=>{$('pw').close();$('pw').innerHTML=''};
+/* iPhone: deelmenu, anders een gewone download. Geeft false als je annuleert, en null als de iPhone eerst nog een tik wil */
 async function give(name,text,type){const f=new File([text],name,{type});
-  if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return true}catch(e){if(e?.name==='AbortError')return false}
+  if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return true}catch(e){if(e?.name==='AbortError')return false;if(e?.name==='NotAllowedError')return null}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return true}
 function toast(t,u){undo=u;$('toast').innerHTML='<span>'+esc(t)+'</span>'+(u?'<button id="undo" data-a="undo">Zet terug</button>':'');$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
 
@@ -221,10 +236,10 @@ V.over=()=>{const A=span(-6,0),B=span(-13,-7),m=missing(span(-13,0)),n=Object.ke
   <section><h2>Wat hangt samen?</h2>${L.length?L.map(x=>`<p>${x}</p>`).join('')+'<p class="mut">Deze verschillen zijn groter dan je door toeval verwacht. Het blijven verbanden, geen bewijs.</p>':`<p>${Ln?'Nog geen duidelijk verband gevonden. De verschillen in je dagen kunnen toeval zijn.':'Hiervoor zijn minstens 10 dagen van elke soort nodig, bijvoorbeeld 10 dagen met en 10 dagen zonder beweging.'}</p>`}</section>
   <section><h2>Laatste 12 weken</h2><div class="cal">${['ma','di','wo','do','vr','za','zo'].map((t,r)=>`<span>${t}</span>`+Array.from({length:12},(_,c)=>{const d=add(w,(c-11)*7+r),k=dDone(d);return d>today()?'<i></i>':`<button data-a="day" data-v="${d}" aria-label="${fd(d)}, ${trained(d)?'bewogen':k?'ingevuld':'leeg'}" style="background:${trained(d)?'var(--red)':k?'color-mix(in srgb,var(--ink) 32%,var(--soft))':'var(--soft)'}"></button>`}).join('')).join('')}</div><p class="mut">Rood is bewogen, grijs is ingevuld zonder beweging.</p></section>
   ${tr?`<section><h2>Lichaam en conditie</h2><div>${tr}</div></section>`:''}
-  <section><h2>Instellingen</h2><div><b>Doel: dagen bewegen per week</b><div class="five" style="margin-top:6px">${[2,3,4,5,6].map(i=>chip('go'+i,'goal',i,i,goal()===i)).join('')}</div></div><div><b>Maximaal vrije maaltijden per week</b><div class="five" style="margin-top:6px">${[1,2,3,4,5].map(i=>chip('fr'+i,'free',i,i,free()===i)).join('')}</div></div><div class="row"><button id="copy" data-a="copy" data-v="0">Kopieer verslag voor Claude</button><button id="copyd" data-a="copy" data-v="1">Kopieer met dagboek</button><button id="csv" data-a="csv">Download als CSV</button></div></section>
-  <section id="bk"><h2>Backup</h2><p class="mut">Alles staat alleen op dit toestel. Bewaar daarom af en toe een backup in Bestanden. Iedereen met dat bestand kan het lezen, ook je dagboek.</p><p>${bk?'Laatste backup: '+when(bk):'Je hebt nog geen backup gemaakt.'}</p>
+  <section><h2>Instellingen</h2><div><b>Doel: dagen bewegen per week</b><div class="five" style="margin-top:6px">${[2,3,4,5,6].map(i=>chip('go'+i,'goal',i,i,goal()===i)).join('')}</div></div><div><b>Maximaal vrije maaltijden per week</b><div class="five" style="margin-top:6px">${[1,2,3,4,5].map(i=>chip('fr'+i,'free',i,i,free()===i)).join('')}</div></div><div class="row"><button id="copy" data-a="copy" data-v="0">Kopieer verslag voor Claude</button><button id="copyd" data-a="copy" data-v="1">Kopieer met dagboek</button><button id="csv" data-a="csv">Download als CSV</button></div><p class="mut">De CSV heeft geen wachtwoord. Iedereen met dat bestand kan het lezen, ook je dagboek.</p></section>
+  <section id="bk"><h2>Backup</h2><p class="mut">Alles staat alleen op dit toestel. Bewaar daarom af en toe een backup in Bestanden, met een wachtwoord dat je zelf kiest.</p><p>${bk?'Laatste backup: '+when(bk):'Je hebt nog geen backup gemaakt.'}</p>
    ${cand?`<div class="tile" role="group" aria-label="Backup terugzetten"><h3>${cand.old?'Vorige gegevens terughalen?':'Deze backup terugzetten?'}</h3><p>${cand.old?'Bewaard op':'Backup van'} ${when(cand.o.made)}: ${size(cand.o)}.</p><p>Nu op dit toestel: ${size(S)}.</p><p>Alles op dit toestel wordt vervangen. Wat er nu staat, kun je daarna nog terughalen.</p><div class="row" style="margin-top:12px"><button id="bkyes" class="dark" data-a="bkyes">Vervang alles</button><button id="bkno" data-a="bkno" style="background:var(--bg)">Annuleer</button></div></div>`
-   :`<div class="row"><button id="bksave" class="dark" data-a="bksave">Bewaar backup</button><button id="bkopen" data-a="bkopen">Zet backup terug</button>${prev?'<button id="bkprev" data-a="bkprev">Haal vorige gegevens terug</button>':''}</div>`}</section>`};
+   :klaar?`<div class="tile"><h3>Je backup is klaar</h3><div class="row" style="margin-top:12px"><button id="bkfile" class="dark" data-a="bkfile">Bewaar bestand</button><button id="bkstop" data-a="bkstop" style="background:var(--bg)">Annuleer</button></div></div>`:`<div class="row"><button id="bksave" class="dark" data-a="bksave">Bewaar backup</button><button id="bkopen" data-a="bkopen">Zet backup terug</button>${prev?'<button id="bkprev" data-a="bkprev">Haal vorige gegevens terug</button>':''}</div>`}</section>`};
 
 function draw(){for(const s of document.querySelectorAll('svg.ch')){const c=charts[s.dataset.c];if(!c||!c.p.length)continue;const W=s.clientWidth||320,p=c.p,t=p.map(x=>D(x[0]).getTime()),v=p.map(x=>x[1]),n=p.length-1;let lo=Math.min(...v),hi=Math.max(...v);if(hi===lo){hi+=1;lo-=1}
   const x=i=>n?10+(t[i]-t[0])/(t[n]-t[0])*(W-74):W/2,y=q=>108-(q-lo)/(hi-lo)*78;
@@ -242,7 +257,7 @@ function csv(){const q=v=>{let s=typeof v==='number'?inp(v):String(v??'');if(/^[
 
 const mvs=f=>{const l=clone(doc('d').mv||[]);f(l);set('d.mv',l.length?l:null);render()},get=p=>{const[k,...r]=p.split('.');return r.reduce((o,s)=>o?.[s],doc(k))};
 const A={
- tab(v){cand=null;U.tab=v;U.d=U.w=U.m=null;U.more=0;render(1)},
+ tab(v){cand=klaar=null;U.tab=v;U.d=U.w=U.m=null;U.more=0;render(1)},
  nav(v){v=+v;U.more=0;if(U.tab==='dag'){const n=add(cd(),v);U.d=n>=today()?null:n}else if(U.tab==='week'){const n=add(cw(),7*v);U.w=n>=mon(today())?null:n}else{const d=D(cm()+'-01');d.setMonth(d.getMonth()+v);const n=ds(d).slice(0,7);U.m=n>=today().slice(0,7)?null:n}render()},
  day(v){const top=U.tab!=='dag';U.d=v===today()?null:v;U.tab='dag';render(top)},
  pick(v,b){const p=b.dataset.p;set(p,get(p)===+v?null:+v);render()},
@@ -260,15 +275,20 @@ const A={
  undo(){const u=undo;undo=null;$('toast').hidden=true;u&&u();render()},retry(){if(!ready){con=null;return boot()}stat('Opnieuw bewaren');Object.keys(pend).forEach(flush)},
  async copy(v){try{await navigator.clipboard.writeText(report(+v));toast(+v?'Verslag met dagboek gekopieerd':'Verslag gekopieerd, zonder dagboek')}catch(e){toast('Kopiëren lukt hier niet')}},
  async csv(){if(await give('sport tracker.csv',csv(),'text/csv'))toast('CSV gemaakt')},
- async bksave(){if(!await give(`sport tracker backup ${today().replace(/-/g,' ')}.json`,JSON.stringify(pack(),null,1),'application/json'))return;
+ bksave(){askPw(1,async(w,open)=>{let f;try{f={name:`sport tracker backup ${today().replace(/-/g,' ')}.json`,text:JSON.stringify(await lock(JSON.stringify(pack()),w))}}catch(e){return'De backup is niet gelukt. Probeer het opnieuw.'}if(!open())return;shut();klaar=f;await A.bkfile()})},
+ async bkfile(){const f=klaar;if(!f)return;const g=await give(f.name,f.text,'application/json');if(g===null){render();$('bkfile')?.scrollIntoView({block:'center'});return}klaar=null;if(!g)return render();
   bk=new Date().toISOString();render();toast('Backup gemaakt');try{await save('conf/backup',bk)}catch(e){}},
+ bkstop(){klaar=null;render()},pwno(){shut()},
  bkopen(){$('file').value='';$('file').click()},bkprev(){ask({o:prev,old:1})},bkno(){cand=null;render()},
  async bkyes(){const c=cand;if(!c)return;if(Object.keys(pend).length)return toast('Er is nog iets niet bewaard. Probeer het zo opnieuw.');
   cand=null;$('main').inert=true;try{await restore(c.o);U.d=U.w=U.m=null;toast(c.old?'Vorige gegevens teruggehaald':'Backup teruggezet')}catch(e){toast('Terugzetten is niet gelukt. Er is niets veranderd.')}$('main').inert=false;render()}
 };
 function ask(c){cand=c;render();$('bk')?.scrollIntoView({block:'center'});$('bkno')?.focus({preventScroll:true})}
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(x){return toast('Dit bestand is niet leesbaar als backup. Er is niets veranderd.')}
- try{o=unpack(o)}catch(x){return toast(x.message)}U.tab='over';ask({o})});
+ const go=o=>{U.tab='over';ask({o})};
+ if(locked(o))return askPw(0,async(w,open)=>{let t;try{t=JSON.parse(await unlock(o,w))}catch(x){return'Dit wachtwoord klopt niet, of het bestand is beschadigd.'}if(!open())return;shut();try{go(unpack(t))}catch(x){toast(x.message)}});
+ try{go(unpack(o))}catch(x){toast(x.message)}});
+$('pw').addEventListener('close',()=>$('pw').innerHTML='');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(f){const text=f==='d.note'||f==='w.focus';set(f,text?t.value:num(t.value)||null);tabs()}});
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.d;if(k)U.open[k]=e.target.open},true);
