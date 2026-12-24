@@ -25,7 +25,7 @@ Persoonlijke tracker voor slaap, energie, training en eten. Eén gebruiker, op e
 2. Klaar: backup als JSON bewaren en terugzetten (`pack`, `unpack`, `restore`, `give`). Komt er een veld bij of verandert er een, pas dan ook `FORM` aan. Oude backups moeten blijven werken.
 3. Klaar: webapp (`manifest.webmanifest`, `sw.js`, `icon-*.png`). `sw.js` opent de bewaarde versie en haalt de nieuwste op voor de volgende keer. Een nieuw bestand dat zonder internet nodig is, moet in `BESTANDEN` in `sw.js`.
 4. Klaar: lettertypes in `lettertypes/` (Barlow 400, 500, 600 en Barlow Condensed 700). Een ander gewicht vraagt een extra bestand.
-5. "Wat hangt samen" strenger maken: minstens 10 dagen per groep, en alleen tonen als het verschil groter is dan toeval waarschijnlijk maakt.
+5. Klaar: "Wat hangt samen" (`links`, `real`, `echo`) toont een verband alleen bij minstens 10 dagen per groep, een verschil van minstens 0,3 en een Welch toets met 5% kans op toeval over alle 7 vergelijkingen samen. Komt er een vergelijking bij, pas dan de grens 2,69 in `real` aan.
 6. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
 ## Regels
