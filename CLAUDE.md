@@ -37,7 +37,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 14. Klaar: onderdelen aan en uit bij Opties (`BASE`, `EXTRA`, `own`, `flip`, `partsHtml`), ook voor anderen. Uitzetten verbergt, het wist nooit. Alles wat rekent of toont leest `Q()` (zonder wat uit staat), alleen bewaren, backup en CSV lezen `S.days`. Een vinkje dat ontbreekt telt alleen als nee in de perioden dat het aan stond (`asked`). Ook nieuw: "Hoe vaak?" (`freqHtml`) en een kalender waarin je kiest wat je kleurt (`calHtml`). Eigen vinkjes gaan alleen met het dagboek mee in het verslag.
 15. Klaar: nieuwe vragen bij Dag: slaaptijden (`tstp`, `setT`, `inBed`, met de vorige tijden in 1 tik), gewerkt en wat je bezighield (`THEME`). Ze tellen niet mee voor "5 van 5". Vragen gaan 's avonds over de hele dag. Ook nieuw: "In het kort" in het weekrapport en "Werk en vrij" (`workHtml`). Wat je bezighield gaat alleen met het dagboek mee in het verslag.
 16. Klaar: eten eenvoudiger (`dayFood`, `weekFood`, `foods`, `good`, `foodSay`): aantikken wat je at, een weekoverzicht per soort en je bord van 4 weken bij Lichaam. Oude oordelen per maaltijd tellen niet mee in de nieuwe cijfers, want ze meten iets anders.
-17. Maandrapport bij Maand.
+17. Klaar: maandrapport bovenaan bij Maand (`mrep`, `monthHtml`, `monthCal`): goed en beter, tegenover vorige maand, je stemming per dag en je beste en zwaarste week. Een verschil krijgt pas een woord als het groter is dan toeval. `--nb` is de ruimte onder de tabs voor de streep van de iPhone.
 18. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
 ## Regels
