@@ -9,7 +9,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 
 ## Wat er is
 * `index.html` bevat de hele app: opmaak, tekst en code. Ernaast staan alleen de bestanden voor de webapp (punt 3) en de lettertypes (punt 4). Gewone JavaScript, geen framework en geen bouwstap. Houd dat zo.
-* 4 tabbladen: Dag (geel), Week (blauw), Maand (groen), Inzicht (donker).
+* 5 tabbladen: Dag (geel), Week (blauw), Maand (groen), Inzicht (donker) en Opties (donker). Inzicht heeft 3 delen (`U.ins`): Overzicht, Verbanden en Lichaam. Opties heeft de backup, de doelen en de CSV.
 * 4 vaste trainingen: rug en biceps, borst en triceps, schouders en buik, benen. Per training: duur, hoe zwaar het voelde, en zwakker, gelijk of sterker. Geen kilo's, sets of 1RM.
 * Eten: per maaltijd goed, bijna, minder of vrij. Vrij is bewust genieten en telt apart, met een reden.
 
@@ -33,7 +33,12 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 10. Klaar: proef op jezelf (`TRIALS`, `trialRes`, `trialHtml`). Gelote weken met en zonder, 1 hoofdvraag vooraf, geen tussenstanden. `ZT` is met verzonnen proeven afgesteld op hooguit ongeveer 5% valse uitslagen.
 11. Klaar: Maand vernieuwd. Persoonlijke doelen (`aims`, `aimHtml`, `aimEnd`), hooguit 3 tegelijk, met elke week 1 tik per doel. Doelen gaan net als het dagboek alleen mee in het verslag als de gebruiker daarvoor kiest.
 12. Klaar: verslag voor Claude met vaste vragen (`ASK`, `RULES`, `known`, `report`, `talkHtml`). Dagboek en doelen gaan alleen mee als de gebruiker daarvoor kiest. Tijdens een proef vraagt het verslag om geen tussenstand.
-13. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
+13. Klaar: Inzicht opgesplitst, tab Opties (`V.opt`) en grafiek "Je verloop" (`lineData`, `lineHtml`, `linePick`): weekgemiddelden vanaf 3 dagen, 12 weken of 1 jaar. `hid` verbergt de hoofdvraag van een lopende proef in Overzicht en weekrapport.
+14. Onderdelen aan en uit zetten bij Opties, zodat de tracker ook voor anderen past (bijvoorbeeld roken of migraine). Uitzetten verbergt alleen, het wist nooit gegevens.
+15. Nieuwe vragen bij Dag: gewerkt (nee, halve dag, hele dag), hoe laat naar bed en op, en wat er speelde. Vragen zo stellen dat ze 's avonds over de hele dag gaan.
+16. Eten anders of beter inrichten.
+17. Maandrapport bij Maand.
+18. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
 ## Regels
 * Alle teksten in het Nederlands, kort en zonder streepjes.
