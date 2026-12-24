@@ -15,7 +15,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 
 ## Gegevens
 * `S.days["2026-12-24"]`: sleep, energy, mood (5 is top), tens (spanning, 5 is heel veel), bed, mv (trainingen), rest, eat, snack, tag, foc, note (het dagboek)
-* `S.weeks["2026-12-21"]` (sleutel is de maandag): focus, weight
+* `S.weeks["2026-12-21"]` (sleutel is de maandag): focus, weight, guess (geschatte mood, tens, sleep, of skip)
 * `S.months["2026-12"]`: fit, push, pull, plank, rhr, waist, shoulder, photo
 * `S.conf`: goal, free
 * Hernoem of verwijder nooit een veld zonder de oude gegevens om te zetten.
@@ -25,11 +25,11 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 2. Klaar: backup als JSON bewaren en terugzetten (`pack`, `unpack`, `restore`, `give`). Komt er een veld bij of verandert er een, pas dan ook `FORM` aan. Oude backups moeten blijven werken.
 3. Klaar: webapp (`manifest.webmanifest`, `sw.js`, `icon-*.png`). `sw.js` opent de bewaarde versie en haalt de nieuwste op voor de volgende keer. Een nieuw bestand dat zonder internet nodig is, moet in `BESTANDEN` in `sw.js`.
 4. Klaar: lettertypes in `lettertypes/` (Barlow 400, 500, 600 en Barlow Condensed 700). Een ander gewicht vraagt een extra bestand.
-5. Klaar: "Wat hangt samen" (`links`, `real`, `echo`) toont een verband alleen bij minstens 10 dagen per groep, een verschil van minstens 0,3 en een Welch toets met 5% kans op toeval over alle 11 vergelijkingen samen. Komt er een vergelijking bij, reken dan de grens `Z` opnieuw uit.
+5. Klaar: "Wat hangt samen" (`links`, `real`, `echo`) toont een verband alleen bij minstens 10 dagen per groep, een verschil van minstens 0,3 en een Welch toets met 5% kans op toeval over alle 13 vergelijkingen samen. Komt er een vergelijking bij, reken dan de grens `Z` opnieuw uit.
 6. Klaar: stemming, spanning en dagboek. Het oude vinkje "Veel stress" wordt bij het laden spanning 4 (`old`).
 7. Klaar: wachtwoord op de backup (`lock`, `unlock`, `askPw`). Backup versie 2 is versie 1 met een slot eromheen; versie 1 zonder wachtwoord moet blijven werken. Het wachtwoord wordt nergens bewaard. De CSV heeft geen wachtwoord.
 8. Klaar: "Wat hangt samen" kijkt ook naar stemming en spanning.
-9. Signalen: eerst je week raden en dan kijken, en melden als je langer afwijkt van je eigen normaal. Geen diagnose.
+9. Klaar: signalen (`signals`, `blind`, `guessing`) en "Wat zegt onderzoek?" (`STUDIES`). Laatste 14 dagen tegenover de 10 weken ervoor. `LIM` is met verzonnen dagen afgesteld op 1 tot 2 valse meldingen per jaar. Geen diagnose. Zet alleen onderzoek in de app dat je hebt nagekeken, met een link.
 10. Verslag voor Claude met vaste vragen. Het dagboek gaat alleen mee als de gebruiker daarvoor kiest.
 11. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
