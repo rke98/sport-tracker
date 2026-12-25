@@ -80,9 +80,10 @@ dialog{width:min(440px,100vw - 32px);margin-top:8vh;border:0;border-radius:22px;
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pad=n=>String(n).padStart(2,'0'),ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),/* tot 4 uur 's nachts hoort bij de dag ervoor: wie na middernacht invult, bedoelt de avond */today=()=>{const d=new Date();d.setHours(d.getHours()-4);return ds(d)};
-const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c||1)},add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return ds(d)},wd=s=>(D(s).getDay()+6)%7,mon=s=>add(s,-wd(s));
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c||1)},/* rekenen met datums is traag en gebeurt duizenden keren: onthoud wat al berekend is */
+  AD=new Map(),WD=new Map(),add=(s,n)=>{const k=s+n;let v=AD.get(k);if(!v){const d=D(s);d.setDate(d.getDate()+n);v=ds(d);if(AD.size>3e4)AD.clear();AD.set(k,v)}return v},wd=s=>{let v=WD.get(s);if(v==null)WD.set(s,v=(D(s).getDay()+6)%7);return v},mon=s=>add(s,-wd(s)),DNR=new Map(),dnr=s=>{let v=DNR.get(s);if(v==null)DNR.set(s,v=+D(s)/864e5);return v};
 const fd=(s,o)=>D(s).toLocaleDateString('nl-BE',o||{day:'numeric',month:'short'}),cap=s=>s.replace(/^./,c=>c.toUpperCase());
-const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:undefined},nf=(n,k=1)=>n==null?'':Number(n).toLocaleString('nl-BE',{maximumFractionDigits:k}),inp=v=>v==null?'':String(v).replace('.',',');
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:undefined},NF={},nf=(n,k=1)=>n==null?'':(NF[k]??=new Intl.NumberFormat('nl-BE',{maximumFractionDigits:k})).format(Number(n)),inp=v=>v==null?'':String(v).replace('.',',');
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,clone=o=>JSON.parse(JSON.stringify(o));
 
 const SLEEP=['Slecht','Matig','Oké','Goed','Top'],ENER=['Leeg','Laag','Oké','Goed','Vol'],MOOD=['Slecht','Laag','Oké','Goed','Top'],TENS=['Rustig','Licht','Matig','Veel','Heel veel'],FIT=['Niet fit','Matig','Oké','Fit','Topfit'];
@@ -118,6 +119,8 @@ const xText=(x,o)=>[...XS,...own().map(o=>[o.id,o.t,'',null,1])].filter(e=>x?.[e
 /* Q() = je dagen zonder de onderdelen die uit staan. Alles wat rekent of toont, leest hier. Bewaren, backup en CSV gebruiken S.days */
 let QC=null;const Q=()=>QC??=Object.fromEntries(Object.entries(S.days).map(([k,d])=>[k,strip(d)]));
 /* mem onthoudt een zware berekening tot er iets verandert: dan is QC weer leeg en geeft Q() een nieuw object */
+/* vb onthoudt de verbanden per maandeinde. Een tik van vandaag verandert daar niets aan, dus die maakt vb niet leeg (zacht) */
+let VQ=null,VC={},zacht=false;const vb=(mine,E)=>{const q=Q();if(q!==VQ){if(!zacht)VC={};VQ=q;zacht=false}const k=mine+E+hid();return VC[k]??=verbanden(mine,E)};
 const mem=(()=>{let q,t,m;return(k,f)=>{const n=Q(),d=today();if(n!==q||d!==t){q=n;t=d;m={}}return Object.hasOwn(m,k)?m[k]:m[k]=f()}})();
 function strip(d){const o={...d};for(const k of['bed','eat','snack','note'])if(!on(k))delete o[k];if(!on('eat'))delete o.food;if(!hasT()){delete o.tb;delete o.tu}if(!on('work'))delete o.work;if(!on('theme'))delete o.th;if(!on('mv')){delete o.mv;delete o.rest}if(!on('focus'))delete o.foc;
   if(o.tag){o.tag=o.tag.filter(tagOn);if(!o.tag.length)delete o.tag}if(o.x){o.x=Object.fromEntries(Object.entries(o.x).filter(([k])=>on(k)));if(!Object.keys(o.x).length)delete o.x}return o}
@@ -149,7 +152,7 @@ async function tx(mode,cols,f){for(let i=0;;i++)try{const d=await conn();return 
 const save=(p,v)=>{const[c,i]=p.split('/');return tx('readwrite',[c],t=>{t.objectStore(c).put(v,i||'settings');t.commit?.()})};
 /* vroeger was spanning een vinkje 'Veel stress': dat wordt spanning 4 (Veel) */
 function old(d){if(!d.tag?.includes('Veel stress'))return;d.tens??=4;d.tag=d.tag.filter(t=>t!=='Veel stress');if(!d.tag.length)delete d.tag}
-async function load(){const r=await tx('readonly',COLS,t=>COLS.map(c=>{const o=t.objectStore(c);return[c,o.getAllKeys(),o.getAll()]}));QC=null;
+async function load(){const r=await tx('readonly',COLS,t=>COLS.map(c=>{const o=t.objectStore(c);return[c,o.getAllKeys(),o.getAll()]}));QC=null;zacht=false;
   for(const[c,k,v]of r){const m=Object.fromEntries(k.result.map((x,i)=>[x,v.result[i]]));for(const p in pend)if(p.startsWith(c+'/'))m[p.slice(c.length+1)]=pend[p];if(c!=='conf'){if(c==='days')Object.values(m).forEach(old);S[c]=m}else{bk=m.backup;prev=m.previous;if(!('conf'in pend))S.conf=m.settings||{}}}}
 async function flush(p){if(busy[p]||!(p in pend))return;busy[p]=1;const v=pend[p];
   try{await save(p,v);if(pend[p]===v)delete pend[p];if(!Object.keys(pend).length)stat('')}
@@ -157,9 +160,9 @@ async function flush(p){if(busy[p]||!(p in pend))return;busy[p]=1;const v=pend[p
   busy[p]=0;if(p in pend)flush(p)}
 /* wat in 1 tik verandert, gaat ook in 1 keer naar de opslag */
 function put(p,v){pend[p]=v;queueMicrotask(()=>flush(p))}
-function set(path,v,id){QC=null;const[k,...r]=path.split('.'),[col,cur]=K[k],i=id||cur(),o=clone(S[col][i]||{});if(k==='d'){if(!S.days[i])o.vk=U.vk===i;if(o.vk===false&&(r[0]==='tag'||r[0]==='x'))o.vk=true}o.d=k==='m'?i+'-01':i;let t=o;while(r.length>1){const s=r.shift();t=t[s]??={}}if(v==null||v==='')delete t[r[0]];else t[r[0]]=v;S[col][i]=o;put(col+'/'+i,o)}
+function set(path,v,id){const[k,...r]=path.split('.'),[col,cur]=K[k],i=id||cur();zacht=(k!=='d'||i>maandEind())&&(zacht||!!QC&&QC===VQ);QC=null;const o=clone(S[col][i]||{});if(k==='d'){if(!S.days[i])o.vk=U.vk===i;if(o.vk===false&&(r[0]==='tag'||r[0]==='x'))o.vk=true}o.d=k==='m'?i+'-01':i;let t=o;while(r.length>1){const s=r.shift();t=t[s]??={}}if(v==null||v==='')delete t[r[0]];else t[r[0]]=v;S[col][i]=o;put(col+'/'+i,o)}
 function setT(k,v){set('d.'+k,v||null);if(k==='tb')set('d.bed',v?bedOf(v):null)}
-function conf(c){QC=null;S.conf={...S.conf,...c};put('conf',S.conf)}
+function conf(c){QC=null;zacht=false;S.conf={...S.conf,...c};put('conf',S.conf)}
 
 /* backup: conf bewaart naast settings ook backup (datum) en previous (gegevens van voor het terugzetten) */
 const pack=()=>({app:'sport-tracker',version:1,made:new Date().toISOString(),days:S.days,weeks:S.weeks,months:S.months,conf:S.conf});
@@ -291,7 +294,7 @@ function zoek(){const w=kaal((U.q||'').trim()),q=Q(),A=Object.keys(q).filter(d=>
 /* 3 korte stukjes uitleg: eerst als start bij Dag, later terug te lezen bij Opties */
 const UIT=[()=>`<h2>Welkom bij Howday</h2><p>Elke avond 1 minuut: hoe sliep je, hoe voelde je je, bewoog je en wat at je? Zo ontdek je na een tijd wat jou goed doet. Het gaat om inzicht, niet om perfecte cijfers.</p><p>Alles blijft op dit toestel. Er is geen account, en niemand kijkt mee.</p>`,
  ()=>`<h2>Elke dag een bloem</h2><div class="uitb">${bloem('','',{sleep:4,energy:3,mood:5,tens:1,mv:[1],food:{veg:2,frt:true}})}<ul class="legb">${BLAD({mv:1}).map(b=>`<li style="--p:var(--c${b[1]})">${cap(b[2])}</li>`).join('')}</ul></div><p>Elk blad is een deel van je dag. Hoe beter het ging, hoe groter het blad. Gevoel is je stemming en je spanning samen.</p>`,
- ()=>`<h2>Wanneer zie je iets?</h2><p><b>Na 1 week:</b> je weekrapport.</p><p><b>Na 2 weken:</b> 1 kleine stap om te proberen, bij Week.</p><p><b>Na 6 weken:</b> een signaal als het een tijd anders gaat dan gewoonlijk.</p><p><b>Na 3 tot 6 maanden:</b> wat bij jou samenhangt, zoals je slaap en je energie.</p><p class="mut">Howday kan zelf geen meldingen sturen. Zet daarom bij Opties een dagelijkse herinnering in je agenda. Kies daar ook wat je bijhoudt, en maak daar af en toe een backup.</p>`,
+ ()=>`<h2>Wanneer zie je iets?</h2><p><b>Na 1 week:</b> je weekrapport.</p><p><b>Na 2 weken:</b> 1 kleine stap om te proberen, bij Week.</p><p><b>Na 6 weken:</b> een signaal als het een tijd anders gaat dan gewoonlijk.</p><p><b>Na een half jaar of langer:</b> wat bij jou samenhangt, zoals je slaap en je energie.</p><p class="mut">Howday kan zelf geen meldingen sturen. Zet daarom bij Opties een dagelijkse herinnering in je agenda. Kies daar ook wat je bijhoudt, en maak daar af en toe een backup.</p>`,
  ()=>`<h2>Op je beginscherm</h2><p>Gebruik Howday op je iPhone altijd vanaf je beginscherm. In Safari kunnen je gegevens na een week zonder bezoek verdwijnen.</p>${HOE()}<p>Vulde je al dagen in bij Safari? Die gaan niet vanzelf mee. Maak daar eerst een backup, en zet die terug in Howday op je beginscherm.</p>`];
 /* op iPhone en iPad wist Safari je gegevens na een week zonder bezoek. Vanaf het beginscherm niet, maar dat is een aparte opslag: gegevens gaan niet vanzelf mee */
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,thuis=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -524,18 +527,22 @@ const studyHtml=()=>{const g={};for(const[k,s]of Object.entries(STUDIES))(g[s[0]
 /* wat bij klachten nagekeken wordt, naast slaap en spanning ervoor: alleen wat volgens onderzoek of gezond verstand een rol kan spelen */
 const KF={mig:['alc','caf','cyc','work'],head:['alc','caf','cyc','work'],gut:['alc','late','snack','cyc'],alg:['out'],worry:['work','alone'],panic:['caf','alc'],conc:['alc','work','screen']};
 /* Verbanden over een jaar. Elke vergelijking c heeft een sleutel (voor het onderzoek erbij), een groep per dag (ja of nee) en een score.
-   De score is een cijfer van 1 tot 5, of bij klachten hoe vaak ze voorkomen (p). st: ja is een duidelijk verband, klein is hooguit een klein verschil, nog is te onzeker.
+   De score is een cijfer van 1 tot 5, of bij klachten hoe vaak ze voorkomen (p). st: ja is een duidelijk verband, wacht stond er nog maar 1 maandeinde (zie links), klein is hooguit een klein verschil, nog is te onzeker.
    Tijdens een proef blijft alles weg wat over de hoofdvraag of over het geteste zelf gaat */
 /* haal goede en mindere perioden eruit: elke dag telt tegenover de 4 weken ervoor en erna. Anders lijkt alles wat toevallig in een goede periode viel, te helpen */
-function vlak(R){const m=avg(R.map(x=>x[2])),t=R.map(x=>+D(x[0])/864e5);let i=0,j=0,s=0;return R.map(([d,g,y],n)=>{while(j<R.length&&t[j]<=t[n]+28.5)s+=R[j++][2];while(t[i]<t[n]-28.5)s-=R[i++][2];return[d,g,y-s/(j-i)+m]})}
+function vlak(R){const m=avg(R.map(x=>x[2])),t=R.map(x=>dnr(x[0]));let i=0,j=0,s=0;return R.map(([d,g,y],n)=>{while(j<R.length&&t[j]<=t[n]+28.5)s+=R[j++][2];while(t[i]<t[n]-28.5)s-=R[i++][2];return[d,g,y-s/(j-i)+m]})}
 /* soort dag: gewerkt of vrij, week of weekend, en overdag geslapen. Mensen drinken vaker voor een vrije dag en zijn op een vrije dag vrolijker: zonder dit lijkt alcohol vrolijk te maken.
    Eerst het verschil binnen elke soort dag (d), dan gaat het verschil tussen de soorten uit de scores. vif zegt hoeveel onzekerder dat maakt: groot als de 2 groepen bijna nooit in dezelfde soort dag voorkomen */
 function soort(R,key){const K={};for(const x of R)(K[key(x[0])]??=[[],[]])[+!x[1]].push(x[2]);let s=0,x=0;for(const[a,b]of Object.values(K)){const q=a.length*b.length/(a.length+b.length);if(q){s+=q*(avg(a)-avg(b));x+=q}}
   const d=x?s/x:0,E={},A=R.filter(r=>r[1]).length,B=R.length-A;for(const k in K){const[a,b]=K[k];E[k]=[...a.map(v=>v-d),...b].reduce((t,v)=>t+v,0)/(a.length+b.length)}const m=avg(R.map(r=>E[key(r[0])]));
   return{R:R.map(([q,g,y])=>[q,g,y-E[key(q)]+m]),vif:x?A*B/(A+B)/x:99}}
 const YW={energy:'Je energie',mood:'Je stemming',tens:'Je spanning',sleep:'Je slaapscore'};
-function links(mine=true){return mem('links'+mine,()=>verbanden(mine))}
-function verbanden(mine){const q=Q(),h0=hid(),tk=h0&&S.conf.trial.k,T0=add(today(),-364),k=Object.keys(q).filter(d=>d>=T0&&d<=today()).sort(),C=[],P=d=>q[add(d,-1)],c=(id,f,y,ja,nee,o={})=>{if(h0&&(y===h0||o.y===h0||id===tk||o.e===tk))return;C.push({id,f,v:typeof y==='string'?d=>q[d][y]:y,y:typeof y==='string'?y:null,w:o.w||YW[y],ja,nee,...o})},fill=bek;
+/* De app kijkt niet elke dag, maar op vaste momenten: het einde van elke volle maand. Wie een jaar lang elke dag kijkt, ziet vroeg of laat altijd iets toevalligs.
+   Een verband telt pas (ja) als het er op 2 maandeinden na elkaar stond, in dezelfde richting. Alleen op het laatste maandeinde is wacht. Nagerekend in tests/verbanden.js */
+const maandEind=(n=0)=>{const d=D(today());return ds(new Date(d.getFullYear(),d.getMonth()-n,0))};
+function links(mine=true){return mem('links'+mine,()=>{const tot=maandEind(),A=vb(mine,tot),B=vb(mine,maandEind(1)).G,G=A.G.map(x=>{if(x.st!=='ja')return x;const w=B.find(y=>y.vraag===x.vraag);return w?.st==='ja'&&w.a>w.b===x.a>x.b?x:{...x,st:'wacht'}});return{n:A.n,tot,G,L:G.filter(x=>x.st==='ja').sort((a,b)=>b.s-a.s).slice(0,8)}})}
+/* alle vergelijkingen over het jaar tot en met dag E */
+function verbanden(mine,E){const q=Q(),h0=hid(),tk=h0&&S.conf.trial.k,T0=add(E,-364),k=Object.keys(q).filter(d=>d>=T0&&d<=E).sort(),C=[],P=d=>q[add(d,-1)],c=(id,f,y,ja,nee,o={})=>{if(h0&&(y===h0||o.y===h0||id===tk||o.e===tk))return;C.push({id,f,v:typeof y==='string'?d=>q[d][y]:y,y:typeof y==='string'?y:null,w:o.w||YW[y],ja,nee,...o})},fill=bek;
   const e=d=>P(d)?telt(P(d)):null,t=(d,g)=>fill(P(d))&&asked(TKEY[g],add(d,-1))?!!P(d).tag?.includes(g):null,Z={z:1};
   const sl=d=>q[d].sleep==null?null:q[d].sleep>=4,mv=x=>x?.mv||x?.rest?!!x.mv?.length:null,xh=(id,x,d)=>fill(x)&&asked(id,d)?!!x.x?.[id]:null,nm=Object.fromEntries(extras().map(x=>[x[0],x[1]]));
   for(const v of['energy','mood','tens'])c('sleep',sl,v,'na een goede nacht','na een mindere nacht');
@@ -562,18 +569,19 @@ function verbanden(mine){const q=Q(),h0=hid(),tk=h0&&S.conf.trial.k,T0=add(today
       for(const a of KF[id]||[]){const E=EX[a]||xx(a);if(E)c(id,E[0],d=>{const v=H(d);return v==null?null:+v},E[1],E[2],{p:naam,w:n,e:a,z:E[3]})}}}
   /* alleen vergelijkingen met genoeg dagen in beide groepen tellen mee voor de grens. Dat hangt niet af van de scores zelf */
   const G=[];for(const o of C){const R=[];for(const d of k){const y=o.v(d),g=o.f(d);if(y!=null&&g!=null)R.push([d,!!g,+y])}const v=vlak(R),na=R.filter(x=>x[1]).length,g=o.p?14:9;if(na>g&&R.length-na>g&&(!o.p||R.filter(x=>x[2]).length>5)){const wk=o.id==='work'||o.e==='work',s=soort(v,d=>(wk?'':(q[d].work==null?'':q[d].work>1)+'|'+isWe(d))+'|'+dagslaap(q[d]));G.push({...o,R:s.R,vif:s.vif,V:v,wk})}}
-  const n=G.length,z=zFor(n),L=G.filter(o=>mine||!o.own).map(({id,R,V,vif,wk,ja,nee,w,y,p,z:zd,e})=>{const kies=(R,j)=>R.filter(x=>x[1]===j).map(x=>x[2]),A=kies(R,true),B=kies(R,false),g=gap(A,B,echo(R)*vif),a=avg(A),b=avg(B),m=g.m(z),d=Math.abs(g.d),yes=d>=(p?.1:.3)&&d>m,pc=v=>nf(v*100,0)+'%';
+  /* 1,5: afgesteld in tests/verbanden.js, zodat hooguit ongeveer 10% van de mensen in een jaar ooit een onterecht verband ziet */
+  const n=G.length,z=zFor(n*1.5),L=G.filter(o=>mine||!o.own).map(({id,R,V,vif,wk,ja,nee,w,y,p,z:zd,e})=>{const kies=(R,j)=>R.filter(x=>x[1]===j).map(x=>x[2]),A=kies(R,true),B=kies(R,false),g=gap(A,B,echo(R)*vif),a=avg(A),b=avg(B),m=g.m(z),d=Math.abs(g.d),yes=d>=(p?.1:.3)&&d>m,pc=v=>nf(v*100,0)+'%';
     /* zag je het wel zonder gelijke dagen te vergelijken? Dan zeggen we erbij dat het door werk, weekend of overdag slapen kan komen */
     const ruw=gap(kies(V,true),kies(V,false),echo(V)),weg=!yes&&Math.abs(ruw.d)>=(p?.1:.3)&&Math.abs(ruw.d)>ruw.m(z);
     return{id,e,p,y,zd:zd&&id!=='work'&&e!=='work'&&id!=='cyc'&&e!=='cyc',gelijk:!wk,ja,w,a,b,na:A.length,nb:B.length,lo:Math.max(0,d-m),hi:d+m,s:m?d/m:9,st:yes?'ja':weg?'weg':d+g.m(1.645)<(p?.15:.5)?'klein':'nog',vraag:`${w} ${ja}`,
       t:p?`${w} komt ${a>b?'vaker':'minder vaak'} voor ${ja} (${pc(a)} van de dagen) dan ${nee} (${pc(b)}).`:`${w} is ${a>b?'hoger':'lager'} ${ja} (${nf(a)}) dan ${nee} (${nf(b)}).`}});
-  return{n,G:L,L:L.filter(x=>x.st==='ja').sort((a,b)=>b.s-a.s).slice(0,8)}}
+  return{n,G:L}}
 /* hoe zeker is een verband, in gewone taal */
 const zeker=x=>`Het echte verschil ligt waarschijnlijk tussen ${x.p?`${nf(x.lo*100,0)} en ${nf(Math.min(1,x.hi)*100,0)} procentpunt`:`${nf(x.lo)} en ${nf(x.hi)} punt`}.`;
 function linkHtml(x,i){const id='vb'+i;return`<details data-d="${id}" ${U.open[id]?'open':''}><summary><span>${esc(x.t)}</span></summary><p>${x.na} dagen vergeleken met ${x.nb} andere. ${zeker(x)}</p>${x.gelijk?`<p class="mut">De app vergeleek ${on('work')?'werkdagen met werkdagen, vrije dagen met vrije dagen en ':''}weekends met weekends. De cijfers zijn daarop aangepast.</p>`:''}<p class="mut">${x.zd?'Beide gaan over dezelfde dag. Misschien had je eerst een goede of mindere dag, en kwam dit daarna.':'De volgorde klopt, maar iets anders kan beide veroorzaken.'}</p>${wet(x.id)}</details>`}
-function linksHtml(){const{n,G,L}=links(),h=hid(),rij=(s,t)=>{const l=G.filter(x=>x.st===s);return l.length?`<div><b>${t}</b><ul>${l.map(x=>`<li>${esc(x.vraag)}</li>`).join('')}</ul></div>`:''},kl=G.filter(x=>x.st==='klein').length;
-  return`<section id="vbs"><h2>Wat hangt samen?</h2>${L.length?`${[[false,'De volgorde is duidelijk'],[true,'Samen op dezelfde dag, oorzaak onbekend']].map(([z,t])=>{const l=L.map((x,i)=>[x,i]).filter(x=>!!x[0].zd===z);return l.length?`<div><h3>${t}</h3>${l.map(x=>linkHtml(...x)).join('')}</div>`:''}).join('')}<p class="mut">Deze verschillen zijn groter dan je door toeval verwacht. Het blijven verbanden, geen bewijs. Tik erop voor de zekerheid en het onderzoek.</p>`:`<p>${n?'Nog geen duidelijk verband gevonden. Dat kan ook aan het aantal dagen liggen: een verschil van een halve punt zie je vaak pas na een half jaar.':'Hiervoor zijn minstens 10 dagen van elke soort nodig, bijvoorbeeld 10 goede en 10 mindere nachten.'}</p>`}${h?`<p class="mut">Alles over je ${NM[h]} blijft weg zolang je proef loopt.</p>`:''}
-  ${n?`<details data-d="vbn" ${U.open.vbn?'open':''}><summary>Wat keek de app na?<span class="cnt">${G.length}</span></summary><p class="mut">Je laatste jaar. Hoe meer vergelijkingen, hoe strenger de app is, anders vindt ze altijd wel iets.</p>${rij('weg','Kan door je werk, het weekend of slaap overdag komen')}${rij('klein','Hooguit een klein verschil')}${rij('nog','Nog te onzeker om iets te zeggen')}</details>`:''}</section>`}
+function linksHtml(){const{n,G,L,tot}=links(),dg={day:'numeric',month:'long'},h=hid(),rij=(s,t)=>{const l=G.filter(x=>x.st===s);return l.length?`<div><b>${t}</b><ul>${l.map(x=>`<li>${esc(x.vraag)}</li>`).join('')}</ul></div>`:''},kl=G.filter(x=>x.st==='klein').length;
+  return`<section id="vbs"><h2>Wat hangt samen?</h2>${L.length?`${[[false,'De volgorde is duidelijk'],[true,'Samen op dezelfde dag, oorzaak onbekend']].map(([z,t])=>{const l=L.map((x,i)=>[x,i]).filter(x=>!!x[0].zd===z);return l.length?`<div><h3>${t}</h3>${l.map(x=>linkHtml(...x)).join('')}</div>`:''}).join('')}<p class="mut">Deze verschillen zijn groter dan je door toeval verwacht. Het blijven verbanden, geen bewijs. Tik erop voor de zekerheid en het onderzoek.</p>`:`<p>${n?'Nog geen duidelijk verband gevonden. Dat kan ook aan het aantal dagen liggen: een verschil van een halve punt zie je vaak pas na een jaar.':'Hiervoor zijn minstens 10 dagen van elke soort nodig, bijvoorbeeld 10 goede en 10 mindere nachten.'}</p>`}<p class="mut">De app kijkt 1 keer per maand, nu tot ${fd(tot,dg)}. De volgende keer is na ${fd(maandEind(-1),dg)}. Een verband staat hier pas als het 2 keer na elkaar duidelijk was. Zo zie je minder toeval.</p>${h?`<p class="mut">Alles over je ${NM[h]} blijft weg zolang je proef loopt.</p>`:''}
+  ${n?`<details data-d="vbn" ${U.open.vbn?'open':''}><summary>Wat keek de app na?<span class="cnt">${G.length}</span></summary><p class="mut">Je laatste jaar. Hoe meer vergelijkingen, hoe strenger de app is, anders vindt ze altijd wel iets.</p>${rij('wacht','Nog even afwachten, dit was nog maar 1 keer duidelijk')}${rij('weg','Kan door je werk, het weekend of slaap overdag komen')}${rij('klein','Hooguit een klein verschil')}${rij('nog','Nog te onzeker om iets te zeggen')}</details>`:''}</section>`}
 /* proef op jezelf: weken met (A) en gewone weken (B), per 2 weken geloot. lag 1: het gevolg zie je pas de dag erna.
    Er is 1 hoofdvraag per proef, vooraf vastgelegd, dus geen strenge Z zoals bij de verbanden.
    ZT is met verzonnen proeven afgesteld op ongeveer 5% valse uitslagen, ook als dagen op elkaar lijken */
