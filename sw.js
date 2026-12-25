@@ -1,6 +1,6 @@
 /* Laat de app openen zonder internet. Opent altijd meteen de bewaarde versie en haalt op de achtergrond de nieuwste op voor de volgende keer.
    Hier staan alleen bestanden van de app, nooit je gegevens. */
-const NAAM = 'sport-tracker', BESTANDEN = ['./', 'taal-en.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
+const NAAM = 'sport-tracker', BESTANDEN = ['./', 'taal-en.js', 'voorbeeld.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'lettertypes/barlow-400.woff2', 'lettertypes/barlow-500.woff2', 'lettertypes/barlow-600.woff2', 'lettertypes/barlow-condensed-700.woff2'];
 const adres = p => new URL(p, self.registration.scope).href;
 
