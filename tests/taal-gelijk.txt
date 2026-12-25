@@ -113,96 +113,38 @@ Stop
 , © WHO,
 CC BY NC SA 3.0 IGO
 Scott, 2021
-Zhang, 2024
 Hickman, 2024
-Sin, 2020
-Triantafillou, 2019
 Li, 2025
-Messman, 2024
-Fang, 2021
-Barber, 2023
 Slavish, 2021
-Sin, 2017
 Gardiner, 2025
-Dora, 2023
-Lydon, 2016
-Gardiner, 2023
-Spadola, 2019
 Cochrane, 2021
-Iao, 2021
 Duan, 2021
 Zhong, 2025
-He, 2020
 Souabni, 2022
-Cochrane, 2026
-Noetel, 2024
-Pearce, 2022
 CoCA, 2026
-Loy, 2013
-WHO, 2020
-richtlijn
-Garcia, 2023
 Haddad, 2017
-Zouhal, 2021
-Saw, 2016
-Duignan, 2020
-Nutrition Reviews, 2025
 Tavakoly, 2025
-Hoge Gezondheidsraad, 2025
-Gezond Leven
 Masento, 2014
-Ghaemi, 2024
 Bot, 2019
-Vyas, 2023
 Wendsche, 2017
-Karabinski, 2021
-Wang, 2023
-Holt Lunstad, 2010
 Peng, 2025
 Weinstein, 2023
 Witzel, 2023
-Bolger, 1989
 Coventry, 2021
-White, 2019
 Mazzucchelli, 2010
-Tilden, 2020
 Mak, 2023
-Bone, 2022
 May, 2025
-Lemahieu, 2025
-Pieh, 2025
-Pedersen, 2022
 Galante, 2021
-Goyal, 2014
-Fincham, 2023
 Guo, 2023
-Reinhold, 2018
-Frattaroli, 2006
-Ullrich, 2002
-Pellegrino, 2018
 Holsteen, 2020
-Mostofsky, 2020
 Lateef, 2024
-Houle, 2012
 Wang, 2018
 Liu, 2020
-Afolalu, 2018
 Gerhart, 2017
 Clancy, 2020
 Palmer, 2023
-Pires, 2016
-Castelo, 2025
-Pierson, 2021
 Romans, 2012
-Hantsoo, 2022
 Cuijpers, 2023
-Cuijpers, 2021
-Harkin, 2016
-Michie, 2009
-Topp, 2015
-Ashwell, 2012
-Smit, 2023
-JMIR Mental Health, 2026
 <b>{0}</b><br>{1}
 Claude
 Gemini
