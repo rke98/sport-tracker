@@ -3,7 +3,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 module.exports = function laad(namen) {
   let s = fs.readFileSync(process.env.APP || path.join(__dirname, '..', 'index.html'), 'utf8');
   s = s.slice(s.indexOf('<script>\n{') + 10, s.lastIndexOf('}\n</script>'));
-  const start = s.indexOf('maat();if(ht())');
+  const start = s.indexOf('maat();if(EN)');
   if (start < 0) throw Error('Het einde van de app ziet er anders uit');
   s = s.slice(0, start);
   const niets = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : niets(), apply: () => niets(), set: () => true });
