@@ -61,7 +61,8 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 36. Beslist: 1 ding tegelijk. Een focus is er alleen als er geen stap loopt of klaarstaat (`focZien`). Bij "Iets anders" kies je zelf uit de andere stappen (`stapC`).
 37. Eigen woorden (dagboek, doelen, namen van eigen vinkjes, een eigen focus) staan nooit in het verslag zonder dagboek (`tNaam`, `focNaam`). Let daarop bij alles wat je aan `report` of `known` toevoegt.
 38. Klaar: land (`conf.land`, `LAND`, `WEEKEND`, `isWe`, `landHtml`), zonder keuze België. In Qatar, Saoedi Arabië en de buurlanden is het weekend vrijdag en zaterdag, en daar houdt `verbanden` rekening mee. De week begint overal op maandag, want de sleutels van weken hangen daaraan vast. Er staan bewust geen telefoonnummers van hulplijnen meer in de app (`HULP`), want die verschillen per land.
-39. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
+39. Klaar: melding in de gewone browser (`safHtml`, `thuis`, `IOS`), alleen op iPhone en iPad en alleen als de app niet vanaf het beginscherm geopend is. Safari wist gegevens na 7 dagen zonder bezoek, een app op het beginscherm niet. Die heeft een eigen opslag: gegevens gaan alleen mee met een backup. De uitleg staat ook in `UIT` bij Opties (`HOE`).
+40. Later: energie van morgen voorspellen, en die alleen tonen als ze beter raadt dan het gemiddelde.
 
 ## Regels
 * Alle teksten in het Nederlands, kort en zonder streepjes.
