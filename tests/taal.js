@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const map = path.join(__dirname, '..'), H = fs.readFileSync(path.join(map, 'index.html'), 'utf8');
 const s = H.slice(H.indexOf('<script>\n{') + 9, H.lastIndexOf('</script>'));
-const RAUW = ['TAGS', 'CTX', 'SPORT', 'SPIER', 'OUD', 'WHY', 'FI', 'FOCI', 'FOK'];
+const RAUW = ['TAGS', 'CTX', 'SPT', 'SPIER', 'OUD', 'WHY'];
 /* de echte kern() en delen() uit de app */
 const { kern, delen } = new Function(s.slice(s.indexOf('const kern='), s.indexOf('const plan=')) + ';return{kern,delen}')();
 

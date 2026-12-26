@@ -71,6 +71,7 @@ globalThis.VOORBEELD = (vandaag, { add, wd, mon }, taal) => {
       ['Getekend op een terras. Iemand kwam kijken en we raakten aan de praat.', 'Drew at a café. Someone came to look and we got talking.', x => x.soc],
       ['Niets gepland en toch een volle dag. Zo wil ik me thuis ook voelen.', 'Nothing planned and still a full day. I want to feel like this at home too.']]
   };
+  const ANDERS = [['Mijn tekeningen', 'My drawings'], ['De keuken', 'The kitchen'], ['Een boek dat ik lees', 'A book I am reading'], ['Plannen voor de zomer', 'Plans for the summer']];
   /* toeval met een vast begin: wie het voorbeeld 2 keer opent op dezelfde dag, ziet 2 keer hetzelfde */
   let z = 43; const R = () => { z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const G = () => Math.sqrt(-2 * Math.log(R() || 1e-9)) * Math.cos(6.2831853 * R()), k5 = x => Math.max(1, Math.min(5, Math.round(x))), kans = p => R() < p, een = l => l[Math.floor(R() * l.length)];
@@ -100,25 +101,24 @@ globalThis.VOORBEELD = (vandaag, { add, wd, mon }, taal) => {
     if (kans(.035) || reis && kans(.1)) continue;
     const goedEten = hoe('eat', d, [.4, .7, .55]) * (druk(d) ? .6 : 1), food = { veg: kans(goedEten) ? 3 : kans(.8) ? 2 : 1 };
     for (const [k, p] of [['frt', goedEten + .1], ['gra', .55], ['nut', .25], ['leg', .15], ['fish', .18], ['prot', .7], ['red', .2], ['proc', .18], ['fast', druk(d) ? .2 : avond ? .22 : .04], ['much', .1]]) if (kans(p)) food[k] = true;
-    if (avond && kans(.25) || vrij && kans(.3)) food.free = true;
-    const th = []; if (werk && kans(druk(d) ? .9 : .4)) th.push('work'); if (oma(d) || kans(.12)) th.push('fam'); if (soc && kans(.3)) th.push('friend'); if (zk) th.push('health'); if (!th.length) th.push('none');
+    const eigen = avond && kans(.25) || vrij && kans(.3), th = []; if (werk && kans(druk(d) ? .9 : .4)) th.push('work'); if (oma(d) || kans(.12)) th.push('fam'); if (soc && kans(.3)) th.push('friend'); if (zk) th.push('health'); if (eigen && th.length < 2) th.push('other'); if (!th.length) th.push('none');
     const tag = []; if (kans(.55)) tag.push('Genoeg water'); if (alc) tag.push('Alcohol'); if (soc) tag.push('Tijd met anderen'); if (buiten) tag.push('Buiten geweest'); if (zk) tag.push('Ziek'); if (reis) tag.push('Op reis');
-    const o = days[d] = { d, vk: true, sleep, energy, mood, tens, tb: uur(bed), tu: uur(uit), bed: bed >= 1380 ? 2 : bed > 720 ? 1 : 3, work: werk ? (kans(.08) ? 2 : 3) : 1, th: th.slice(0, 2), food, snack, ...(tag.length ? { tag } : {}), ...(soc && kans(.8) ? { con: mood > 3 ? een([2, 3, 3]) : een([1, 2, 2]) } : {}), ...(caf ? { x: { caf: true } } : {}) };
+    const o = days[d] = { d, vk: true, sleep, energy, mood, tens, tb: uur(bed), tu: uur(uit), bed: bed >= 1380 ? 2 : bed > 720 ? 1 : 3, work: werk ? (kans(.08) ? 2 : 3) : 1, th: th.slice(0, 2), ...(th.indexOf('other') > -1 ? { tho: ANDERS[i % ANDERS.length][taalI] } : {}), food, snack, ...(tag.length ? { tag } : {}), ...(soc && kans(.8) ? { con: mood > 3 ? een([2, 3, 3]) : een([1, 2, 2]) } : {}), ...(caf ? { x: { caf: true } } : {}) };
     if (mv) { const r = R(), t = reis ? 'Wandelen' : r < .4 ? 'Wandelen' : r < .7 ? 'Hardlopen' : r < .85 ? 'Kracht' : r < .95 || w < 5 ? 'Fietsen' : 'Hiken'; o.mv = [{ t, min: t === 'Hiken' ? een([120, 180]) : t === 'Hardlopen' ? een([30, 30, 45]) : t === 'Wandelen' ? een([30, 30, 45, 60]) : een([45, 60]), z: t === 'Wandelen' ? 3 : een([5, 5, 7]) }]; } else o.rest = true;
     const x = { werk, soc, buiten, laat, avond, w, sleep, energy, t: o.mv?.[0].t, min: o.mv?.[0].min };
     const s = oma(d) ? 'oma' : druk(d) ? 'druk' : reis ? 'weg' : mood > 3 ? 'goed' : mood < 3 ? 'slecht' : 'gewoon';
     if (s in rij) { const n = s === 'oma' ? 6 : s === 'druk' ? 7 : 4, van = s === 'oma' ? 15 : s === 'druk' ? 26 : 14; const t = T[s][rij[s]]; if (rij[s] < n && i - vorige >= van / n - 1.2 && (!t[2] || t[2](x))) { o.note = T[s][rij[s]++][taalI]; vorige = i; } }
     else if (kans(i > 270 ? .45 : .38)) { const t = zin(s, x, i); if (t) { o.note = t; vorige = i; } }
   }
-  for (let w = mon(begin); w <= vandaag; w = add(w, 7)) {
+  for (let w = mon(begin); add(w, 6) <= vandaag; w = add(w, 7)) {
     const l = [0, 1, 2, 3, 4, 5, 6].map(i => days[add(w, i)]).filter(Boolean); if (l.length < 4) continue; const m = k => l.reduce((a, d) => a + d[k], 0) / l.length;
-    weeks[w] = { d: w, fit: k5(m('energy') + .3 * G()), weight: Math.round((74.5 + .4 * G()) * 10) / 10, ...(add(w, 6) <= vandaag ? { guess: { mood: k5(m('mood') + .5 * G()), tens: k5(m('tens') + .5 * G()), sleep: k5(m('sleep') + .5 * G()) } } : {}) };
+    weeks[w] = { d: w, weight: Math.round((74.5 + .4 * G()) * 10) / 10, guess: { mood: k5(m('mood') + .5 * G()), tens: k5(m('tens') + .5 * G()), sleep: k5(m('sleep') + .5 * G()) } };
     const p = {}; if (in_(w, week(30), week(21))) p.akeuken = een([1, 2, 3, 3]); if (w >= week(12) && !druk(w)) p.atekenen = een([2, 2, 3]); if (Object.keys(p).length) weeks[w].prog = p;
   }
-  for (let d = begin; d <= vandaag; d = add(d, 1)) if (d.slice(8) === '09') {
+  for (let d = begin; d <= vandaag; d = add(d, 1)) if (add(d, 1).slice(8) === '01') {
     const l = Array.from({ length: 14 }, (_, i) => days[add(d, -i)]).filter(Boolean); if (l.length < 7) continue; const m = l.reduce((a, x) => a + (x.mood + x.energy + 6 - x.tens) / 3, 0) / l.length;
     months[d.slice(0, 7)] = { d: d.slice(0, 7) + '-01', waist: Math.round((84 + .5 * G()) * 2) / 2, who: { ...Object.fromEntries([...'abcde'].map(k => [k, Math.max(0, Math.min(5, Math.round(1.7 * (m - 1.4) + .5 * G())))])), on: d } };
   }
-  return { days, weeks, months, stappen, conf: { seen: true, ik: ['Ik ben 36 en werk op kantoor. T. is een collega, L. een goede vriendin en M. mijn broer. Ik wil leren om vaker nee te zeggen.', 'I am 36 and work in an office. T. is a colleague, L. a good friend and M. my brother. I want to learn to say no more often.'][taalI], goal: 3, free: 3, parts: { caf: [[begin]] }, trials: [proef], step: nu,
+  return { days, weeks, months, stappen, conf: { seen: true, ik: ['Ik ben 36 en werk op kantoor. T. is een collega, L. een goede vriendin en M. mijn broer. Ik wil leren om vaker nee te zeggen.', 'I am 36 and work in an office. T. is a colleague, L. a good friend and M. my brother. I want to learn to say no more often.'][taalI], goal: 3, parts: { caf: [[begin]] }, trials: [proef], step: nu,
     aims: [{ id: 'akeuken', t: ['De keuken schilderen', 'Paint the kitchen'][taalI], s: ['Zaterdag verf kiezen', 'Choose the paint on Saturday'][taalI], start: week(30), end: week(21), ok: true }, { id: 'atekenen', t: ['Elke week iets tekenen', 'Draw something every week'][taalI], s: ['Schetsboek op de keukentafel leggen', 'Put the sketchbook on the kitchen table'][taalI], start: week(12) }] } };
 };
