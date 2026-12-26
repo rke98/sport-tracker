@@ -119,6 +119,6 @@ globalThis.VOORBEELD = (vandaag, { add, wd, mon }, taal) => {
     const l = Array.from({ length: 14 }, (_, i) => days[add(d, -i)]).filter(Boolean); if (l.length < 7) continue; const m = l.reduce((a, x) => a + (x.mood + x.energy + 6 - x.tens) / 3, 0) / l.length;
     months[d.slice(0, 7)] = { d: d.slice(0, 7) + '-01', waist: Math.round((84 + .5 * G()) * 2) / 2, who: { ...Object.fromEntries([...'abcde'].map(k => [k, Math.max(0, Math.min(5, Math.round(1.7 * (m - 1.4) + .5 * G())))])), on: d } };
   }
-  return { days, weeks, months, stappen, conf: { seen: true, goal: 3, free: 3, parts: { caf: [[begin]] }, trials: [proef], step: nu,
+  return { days, weeks, months, stappen, conf: { seen: true, ik: ['Ik ben 36 en werk op kantoor. T. is een collega, L. een goede vriendin en M. mijn broer. Ik wil leren om vaker nee te zeggen.', 'I am 36 and work in an office. T. is a colleague, L. a good friend and M. my brother. I want to learn to say no more often.'][taalI], goal: 3, free: 3, parts: { caf: [[begin]] }, trials: [proef], step: nu,
     aims: [{ id: 'akeuken', t: ['De keuken schilderen', 'Paint the kitchen'][taalI], s: ['Zaterdag verf kiezen', 'Choose the paint on Saturday'][taalI], start: week(30), end: week(21), ok: true }, { id: 'atekenen', t: ['Elke week iets tekenen', 'Draw something every week'][taalI], s: ['Schetsboek op de keukentafel leggen', 'Put the sketchbook on the kitchen table'][taalI], start: week(12) }] } };
 };
