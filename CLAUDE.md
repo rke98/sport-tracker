@@ -105,4 +105,4 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 * Ontwerp voor een scherm van 390 pixels breed. Knoppen minstens 44 pixels hoog. Licht en donker moeten allebei leesbaar zijn.
 * Zet nooit persoonlijke gegevens, backups of sleutels in de map of op GitHub.
 * Doe 1 stap per keer. Leg in gewone taal uit wat je veranderde en hoe ik het test.
-* Test na elke wijziging: invullen, herladen, en kijken of alles er nog staat.
+* Test na elke wijziging: invullen, herladen, en kijken of alles er nog staat. Test in de tijdzone van België, niet alleen in UTC (`node tests/tijdzone.js`, en `timezoneId` in Playwright): een dagnummer moet altijd een heel getal zijn (`dnr`).
