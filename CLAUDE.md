@@ -96,7 +96,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
    * Terugblik toont alleen. Moet je je week nog schatten, dan staat daar een knop naar Vandaag.
    * Beslist door de gebruiker: weg zijn de keuze voor enkel 4 vragen, hoe fit je je voelt per week, de focus van de week en bewust genoten. De oude antwoorden blijven in de backup. Een oude dag met bewust genoten telt nu als een gewone dag.
    * Bij Iets anders (wat je bezighield) schrijf je wat het was (`bezig`, `tho`). Het zijn eigen woorden, dus alleen met het dagboek mee in het verslag.
-   * Er staat geen stip meer op het knopje van Opties. Vroeger betekende die: maak een backup. Nu staat dat in woorden onderaan bij Vandaag (`bkOld`): na een week invullen zonder backup, of als de laatste ouder is dan 30 dagen.
+   * Er staat geen stip meer op het knopje van Opties. Vroeger betekende die: maak een backup. Nu staat dat in woorden onderaan bij Vandaag (`bkOld`): na een week invullen zonder backup, of als de laatste ouder is dan 14 dagen.
    * `render` geeft een keuzelijst de aandacht niet terug, anders gaat ze op de iPhone weer open.
    * Bouwstenen: `vak` (vraag met knoppen), `vijf` (5 blaadjes), `schuif` (aan en uit), `det` (onthoudt of een stuk open staat), `dagW` (dag of dagen). Gebruik die in plaats van een nieuwe opmaak. Het verslag en de CSV zijn per deel geschreven (`report`, `dagR`, `wkR`, `mndR`, `KOL`, `KOLK`). Een nieuwe kolom in de CSV komt in allebei.
 57. Klaar, nog te bekijken op een iPhone: alles uit de grote controle van december 2026.
