@@ -48,6 +48,9 @@ bed
 time
 theme
 keep
+zorg
+laatst
+praat
 mv
 split
 eat
