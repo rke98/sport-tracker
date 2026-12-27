@@ -1,149 +1,232 @@
-/* Een verzonnen persoon die een jaar invulde, tot en met vandaag. Alles hier is bedacht. De app laadt dit bestand alleen als je het voorbeeld opent, en bewaart er niets van.
-   Elk stukje dagboek staat er in 2 talen, met soms wanneer het past: [Nederlands, Engels, voorwaarde]. In de laatste 3 maanden komt geen stukje 2 keer voor. */
+/* Een verzonnen man van 41 die een jaar invulde, tot en met vandaag. Alles hier is bedacht. De app laadt dit bestand alleen als je het voorbeeld opent, en bewaart er niets van.
+   De laatste 13 weken zijn een vast verhaal, dag per dag: CIJFERS en VERHAAL horen bij elkaar, op de weekdag na. De maanden ervoor komen uit een model met toeval, met stukjes uit VROEGER.
+   Alles staat er in 2 talen, zonder feestdagen of seizoenen, want het voorbeeld opent op elke datum. */
 globalThis.VOORBEELD = (vandaag, { add, wd, mon }, taal) => {
-  const T = {
-    goed: [
-      ['Lang gewandeld met L. en daarna soep gegeten bij haar thuis. Veel gelachen. Ik kwam lichter thuis dan ik vertrok.', 'Long walk with L., then soup at her place. We laughed a lot. I came home lighter than I left.', x => !x.werk && x.soc && x.t === 'Wandelen'],
-      ['Eindelijk de berging opgeruimd. Daarna een uur zitten tekenen, zonder op mijn telefoon te kijken.', 'Finally cleared out the storage room. Then sat drawing for an hour, without looking at my phone.', x => !x.werk && !x.soc],
-      ['Gaan lopen in het park. Eerst geen zin, daarna veel meer energie.', 'Went for a run in the park. Did not feel like it at first, much more energy afterwards.', x => x.t === 'Hardlopen'],
-      ['Mijn ouders op bezoek. Gezellig, en ik was er met mijn hoofd ook echt bij.', 'My parents came over. It was nice, and my mind was really there too.', x => !x.werk && x.soc],
-      ['Goed gesprek met T. over het project. Ik zei wat ik dacht en er werd geluisterd.', 'Good talk with T. about the project. I said what I thought and was listened to.', x => x.werk],
-      ['Rustige dag. Koffie in de zon en wat getekend aan de keukentafel. Meer had ik niet nodig.', 'Quiet day. Coffee in the sun and some drawing at the kitchen table. I did not need more than that.', x => !x.werk && !x.soc],
-      ['Gekookt voor vrienden. Iedereen bleef tot laat hangen, moe maar blij.', 'Cooked for friends. Everyone stayed late, tired but happy.', x => x.soc && x.avond],
-      ['Vroeg wakker en uitgerust. Alles ging vandaag wat makkelijker.', 'Woke up early and rested. Everything was a bit easier today.', x => x.sleep > 3 && !x.laat],
-      ['Gebeld met L. Ze vroeg hoe het echt ging, en ik heb het ook echt verteld.', 'Phone call with L. She asked how I was really doing, and I really told her.'],
-      ['Nee gezegd tegen een extra taak op het werk. Dat voelde raar, maar vooral goed.', 'Said no to an extra task at work. That felt odd, but mostly good.', x => x.werk],
-      ['Naar de markt geweest en verse groenten gehaald. Fijn om niets te moeten.', 'Went to the market for fresh vegetables. Nice not to have to do anything.', x => !x.werk],
-      ['Een hele avond getekend. Ik vergat de tijd, en dat gebeurt me zelden.', 'Spent a whole evening drawing. I lost track of time, which rarely happens to me.', x => !x.soc],
-      ['Compliment gekregen over mijn presentatie. Ik merkte dat ik het deze keer ook geloofde.', 'Got a compliment on my presentation. I noticed that this time I believed it.', x => x.werk],
-      ['Regenwandeling met T. in de pauze. Doorweekt terug en toch vrolijk.', 'Walk in the rain with T. during the break. Came back soaked and still cheerful.', x => x.werk && x.soc && x.t === 'Wandelen'],
-      ['De tekening voor L. afgemaakt en gegeven. Ze was er stil van.', 'Finished the drawing for L. and gave it to her. It left her speechless.', x => x.soc],
-      ['Uitgeslapen, ontbijt op bed, boek uitgelezen. Zo mag een zondag vaker zijn.', 'Slept in, breakfast in bed, finished my book. Sundays can be like this more often.', x => x.w === 6],
-      ['Met de buren gepraat aan de voordeur. Tien minuten, en toch bleef het de hele dag hangen.', 'Chatted with the neighbours at the front door. Ten minutes, yet it stayed with me all day.', x => x.soc],
-      ['Langer gelopen dan ooit. Trots, en vanavond lekker loom op de bank.', 'My longest run ever. Proud, and pleasantly sluggish on the couch tonight.', x => x.t === 'Hardlopen' && x.min > 30]],
-    gewoon: [
-      ['Gewone dag. Vergadering in de voormiddag, daarna goed kunnen doorwerken.', 'Ordinary day. Meeting in the morning, then got a good stretch of work done.', x => x.werk],
-      ['Thuis gewerkt. Te weinig buiten geweest, dat merk ik wel.', 'Worked from home. Too little time outside, and I notice it.', x => x.werk && !x.buiten],
-      ['Boodschappen, wassen, wat gelezen. Niets bijzonders, maar wel rustig.', 'Groceries, laundry, some reading. Nothing special, but calm.', x => !x.werk],
-      ['Druk op het werk, maar \'s avonds lekker gekookt.', 'Busy at work, but cooked something nice in the evening.', x => x.werk],
-      ['Veel gepraat vandaag, vooral over praktische dingen. Weinig over hoe het gaat.', 'Talked a lot today, mostly about practical things. Little about how things are.', x => x.soc],
-      ['De dag was voorbij voor ik het doorhad. Morgen wil ik een echte pauze nemen.', 'The day was over before I knew it. Tomorrow I want to take a real break.', x => x.werk],
-      ['Wat moe begonnen, na de middag ging het beter. Een blokje om hielp.', 'Started a bit tired, better in the afternoon. A walk around the block helped.', x => x.t === 'Wandelen' && x.energy < 4],
-      ['Mijn broer M. belde. Hij vroeg of ik zaterdag kan helpen. Ik heb gezegd dat ik erover nadenk.', 'My brother M. called. He asked if I can help on Saturday. I said I would think about it.', x => x.w < 5],
-      ['Afspraak bij de tandarts, alles in orde. Daarna boodschappen en vroeg gegeten.', 'Dentist appointment, all fine. Then groceries and an early dinner.', x => x.w < 5],
-      ['Een serie gekeken en niet veel gedaan. Dat was ook goed.', 'Watched a series and did not do much. That was fine too.', x => !x.soc && !x.t],
-      ['Lange dag met veel kleine dingen. Niets fout, niets echt leuk.', 'Long day with many small things. Nothing wrong, nothing really fun.', x => x.werk],
-      ['Collega ziek, dus wat overgenomen. Viel mee.', 'Colleague was ill, so I took over some work. It was not too bad.', x => x.werk],
-      ['Stil in huis. Ik had zin om iemand te bellen, maar heb het niet gedaan.', 'Quiet at home. I felt like calling someone, but did not.', x => !x.soc],
-      ['Trein had vertraging, dus een halfuur gelezen op het perron. Eigenlijk wel fijn.', 'Train was delayed, so I read on the platform for half an hour. Quite nice, actually.', x => x.werk],
-      ['Papieren geregeld die al weken bleven liggen. Opgelucht, niet meer dan dat.', 'Sorted out paperwork that had been lying around for weeks. Relieved, nothing more.', x => !x.soc],
-      ['Restjes gegeten, plantjes verpot, op tijd in bed.', 'Ate leftovers, repotted some plants, in bed on time.', x => !x.soc]],
-    slecht: [
-      ['Slecht geslapen en de hele dag moe. Kortaf geweest tegen T., dat zit me dwars.', 'Slept badly and tired all day. I was short with T., and that bothers me.', x => x.sleep < 3 && x.werk],
-      ['M. gezegd dat ik zaterdag kom helpen, terwijl ik eigenlijk wou rusten. Nu ben ik boos op mezelf.', 'Told M. I will come and help on Saturday, while I really wanted to rest. Now I am angry with myself.', x => x.w < 5],
-      ['Weinig gedaan vandaag en me daar schuldig over gevoeld.', 'Did little today and felt guilty about it.', x => !x.werk && !x.t],
-      ['Hoofd zat vol. Nergens echt aan toegekomen.', 'My head was full. Did not really get to anything.'],
-      ['Weer ja gezegd op iets waar ik geen tijd voor heb. Waarom doe ik dat toch?', 'Said yes again to something I have no time for. Why do I keep doing that?', x => x.werk],
-      ['Ruzie over iets kleins. Het ging eigenlijk over iets anders, denk ik.', 'Argument about something small. I think it was really about something else.'],
-      ['Afspraak met L. afgezegd omdat ik te moe was. Nu mis ik haar.', 'Cancelled on L. because I was too tired. Now I miss her.', x => !x.soc && x.energy < 4],
-      ['De hele dag het gevoel dat ik achterliep. Ook thuis kon ik het niet loslaten.', 'Felt behind all day. Could not let go of it at home either.', x => x.werk],
-      ['Te lang op mijn telefoon gezeten en te laat gaan slapen. Vandaag betaal ik ervoor.', 'Too long on my phone and too late to bed. Today I am paying for it.', x => x.laat && x.sleep < 4],
-      ['Regen, geen puf en niemand gezien. Zo\'n dag.', 'Rain, no energy and saw nobody. One of those days.', x => !x.soc && !x.t],
-      ['M. was teleurgesteld dat ik niet kon. Ik voel me er nog altijd schuldig over.', 'M. was disappointed that I could not make it. I still feel guilty about it.']],
-    druk: [
-      ['De deadline is een week vervroegd. Ik heb niets gezegd in de vergadering, terwijl ik wist dat het niet kan.', 'The deadline was moved up a week. I said nothing in the meeting, although I knew it is not possible.', x => x.werk],
-      ['Tot acht uur gewerkt. Wakker gelegen met lijstjes in mijn hoofd.', 'Worked until eight. Lay awake with lists in my head.', x => x.werk],
-      ['Ik heb het werk van een collega erbij genomen. Niemand vroeg of dat kon, en ik zei ook niets.', 'I took on a colleague\'s work as well. Nobody asked if that was possible, and I did not say anything either.', x => x.werk],
-      ['Middag overgeslagen, hoofdpijn tegen de avond. Morgen neem ik pauze, zeg ik elke dag.', 'Skipped lunch, headache by the evening. Tomorrow I will take a break, I say every day.', x => x.werk],
-      ['T. vroeg of het nog gaat. Ik zei ja. Dat was niet waar.', 'T. asked if I was still coping. I said yes. That was not true.', x => x.werk],
-      ['Vandaag bijna geen woord gezegd dat niet over het werk ging.', 'Hardly said a word today that was not about work.', x => x.werk],
-      ['Eindelijk opgeleverd. Ik had blij moeten zijn, maar ik was vooral leeg.', 'Finally delivered. I should have been happy, but mostly I was empty.', x => x.werk]],
-    oma: [
-      ['Telefoon van mama: oma is gevallen en ligt in het ziekenhuis. Meteen gaan kijken. Ze is zo klein in dat bed.', 'Call from mum: grandma fell and is in hospital. Went to see her right away. She looks so small in that bed.'],
-      ['Bij oma geweest. Ze herkende me, maar was snel moe. In de auto kwamen de tranen.', 'Visited grandma. She recognised me, but tired quickly. In the car the tears came.'],
-      ['Gewerkt, naar het ziekenhuis, thuis, slapen. Meer is er niet.', 'Work, hospital, home, sleep. That is all there is.', x => x.werk],
-      ['Met M. aan oma\'s bed gezeten. Voor het eerst in lang geen gedoe tussen ons.', 'Sat at grandma\'s bedside with M. For the first time in ages there was no friction between us.'],
-      ['De dokter is voorzichtig positief. Ik merk nu pas hoe gespannen ik was.', 'The doctor is cautiously positive. Only now do I notice how tense I was.'],
-      ['Oma mag naar huis. Ze vroeg of ik nog teken. Dat raakte me.', 'Grandma can go home. She asked if I still draw. That touched me.']],
-    weg: [
-      ['Eerste dag weg. Het duurt altijd even voor mijn hoofd ook op reis is.', 'First day away. It always takes a while before my mind is travelling too.'],
-      ['Lange wandeling langs de kust. Vier uur niet aan het werk gedacht.', 'Long walk along the coast. Did not think about work for four hours.', x => !!x.t],
-      ['Getekend op een terras. Iemand kwam kijken en we raakten aan de praat.', 'Drew at a café. Someone came to look and we got talking.', x => x.soc],
-      ['Niets gepland en toch een volle dag. Zo wil ik me thuis ook voelen.', 'Nothing planned and still a full day. I want to feel like this at home too.']]
-  };
-  /* wat het meest bezighield, per onderwerp */
-  const BEZIG = {
-    oma: [['Oma in het ziekenhuis', 'Grandma in hospital'], ['Hoe het met oma gaat', 'How grandma is doing']], druk: [['De deadline', 'The deadline'], ['Of het project op tijd af raakt', 'Whether the project will be done in time'], ['Het overleg van morgen', 'The meeting tomorrow']],
-    work: [['Het overleg met T.', 'The meeting with T.'], ['Een mail die ik nog moet beantwoorden', 'An email I still have to answer'], ['Hoe ik mijn week moet plannen', 'How to plan my week'], ['Mijn presentatie', 'My presentation']],
-    fam: [['Een gesprek met M.', 'A talk with M.'], ['Het verjaardagsfeest van mama', 'Mum\'s birthday party'], ['Wat papa zei aan de telefoon', 'What dad said on the phone']],
-    friend: [['Het verhaal van L.', 'What L. told me'], ['Een oude vriend die ik al lang niet zag', 'An old friend I have not seen in ages']], health: [['Ziek zijn', 'Being ill']],
-    other: [['Mijn tekeningen', 'My drawings'], ['De keuken', 'The kitchen'], ['Een boek dat ik lees', 'A book I am reading'], ['Waar we op vakantie naartoe gaan', 'Where to go on holiday']] };
-  /* iets om te onthouden: elk 1 keer, op de eerste dag die past vanaf dag n van het jaar */
-  const ONTHOUD = [[9, 'L.: "Je mag ook gewoon moe zijn."', 'L.: "You are allowed to just be tired."', x => x.soc], [31, 'De buurjongen vroeg of ik een echte kunstenaar ben.', 'The boy next door asked if I am a real artist.'], [58, 'Eerste dag zonder jas.', 'First day without a coat.', x => x.buiten], [83, 'M. die van zijn stoel viel van het lachen.', 'M. falling off his chair laughing.', x => x.soc], [112, 'Zin uit mijn boek: je hoeft niet alles te dragen wat je optilt.', 'Line from my book: you do not have to carry everything you pick up.'], [140, 'Oma: "Rimpels zijn gewoon lachen dat is blijven staan."', 'Grandma: "Wrinkles are just laughter that stayed."'], [168, 'Tot elf uur buiten gezeten. Niemand keek op zijn telefoon.', 'Sat outside until eleven. Nobody looked at their phone.', x => x.soc], [195, 'De geur van dennen na de regen.', 'The smell of pine after the rain.', x => x.buiten], [221, 'De keuken is af. Hij is geler dan gepland en ik vind het mooi.', 'The kitchen is done. It is yellower than planned and I like it.'], [262, 'T. zei: "Zonder jou was dit niet gelukt."', 'T. said: "This would not have worked without you."', x => x.werk], [301, 'Oma heeft mijn tekening boven haar bed gehangen.', 'Grandma hung my drawing above her bed.'], [338, 'Zelf nee gezegd, en de wereld draaide gewoon door.', 'I said no myself, and the world just kept turning.'], [356, 'Sneeuw op weg naar huis. Iedereen op de tram werd stil.', 'Snow on the way home. Everyone on the tram went quiet.']];
-  let ont = 0;
+  /* per dag: slaap energie stemming spanning, naar bed, opgestaan, werk snacks groente contact, eten, extra's (w water, a alcohol, s mensen, o buiten), vinkjes (c cafeïne, b scherm in bed, r ruzie, h hoofdpijn, f gezin, e eigen uur), beweging. Leeg is niet ingevuld */
+  const CIJFERS = [
+    '3343 2325 0630 3220 gpc w cbf x|3252 2355 0645 3323 fgnp wso bfe P90|2333 2340 0630 3330 fgpr x b x|2324 2350 0645 3320 gip wo rh x|3252 2320 0640 3120 gs a b x|3433 0005 0745 1132 fgpm aso rhf W45|4342 0000 0745 1130 fglip wo fe x',
+    '5443 2240 0625 3330 fg w cb x|3252 2340 0645 3120 f wa ce W45|3233 2310 0630 2110 glp w ch x|4332 2310 0635 3220 glpm x cb x|3334 2345 0630 3120 gp a h x|3333 0000 0735 1221 fpc was brf x|3332 0000 0820 1230 fgiprcm wo fe W45',
+    '3334 2305 0640 3310 fgpr o cb x|3334 2350 0620 3120 fgrc x b W60|3334 2345 0630 3220 gpc w brf x|3333 0000 0630 3320 m o cb x|4324 2305 0640 3320 m wa b x|2341 0010 0745 1223 nr so hfe W45|3333 2340 0740 1320 gnp x bf x',
+    '3344 2320 0625 3212 fgip ws cbf x|4344 2310 0645 3330 gnpr w ce x|3334 2240 0630 3110 gp w f x|3233 2320 0640 3330 fgls o cb L45|3534 2330 0630 3130 gr w cbf x|3322 0025 0755 1320 gps a bhf x|3342 0010 0740 1210 gnlipcs wo bhf L30',
+    '3233 2355 0635 3130 fim w b x|4343 2335 0645 3320 fgnpc x f x|3333 2345 0625 3230 fps x cf x|3324 0000 0625 3220 fprc w br x|3324 0010 0645 3130 glp a brf x|3342 0015 0800 1120 prc o fe x|4333 2330 0815 1230 fgip wo f x',
+    '4452 2255 0640 3120 fs x e x|4342 2240 0635 3323 gnc wso ce P90|3343 2340 0635 3220 np o bf x|3441 0025 0820 1220 prm x b x|3341 0025 0745 1320 fgprc wa b x|3342 0015 0745 1213 fipc was bf x|2232 2350 0750 1220 npc wo bhf W60',
+    '3434 0010 0645 3320 fp w cbrf x|3251 2340 0630 3133 lp so cfe P90|4441 2255 0655 1330 fgnipr wo he F60|4543 2315 0635 3120 gpr ao cb L30|3423 2355 0630 3330 f wa cbr x|3441 0040 0800 1333 fprc aso bf W60|',
+    '3433 2350 0630 3130 fgnip wo b x|3333 2345 0635 3210 l w b x|4533 2320 0700 2320 fgn o cb x|4352 0010 0650 3233 f so cb L45|3343 2300 0640 3110 fnps ao b W45||4342 2350 0745 1210 lp w bhf x',
+    '4434 2300 0630 3330 x w br x|3243 2345 0640 3212 prm so cbfe P90|3325 2320 0625 2220 gnp wa cre x|3433 2215 0635 3120 pr w e x|3444 2230 0635 3120 fglp w e W45|3433 2315 0715 1131 gp waso bhf F60|3332 2345 0700 1330 pc wo bf x',
+    '4334 2335 0630 3120 gp x cb x|2244 2355 0635 3220 gnprm wo e P90|3433 2320 0645 2220 gp w x x|3434 2320 0640 3330 gnp o cb L30|2234 0010 0650 3330 r a x W60|4333 2305 0745 1120 lm wo bhf x|3334 0015 0745 1110 gc o bf F45',
+    '3423 0020 0620 3210 gc w br x|3242 2335 0640 3232 fgnpr so ce P90|4443 2255 0620 3320 fgns w cb W45|2332 2355 0635 3221 fgliprc wso b L45|3424 0020 0640 3220 lpc a cbr W60|3442 0035 0735 1230 fc x hf x|3333 2355 0705 1220 fgiprc wo f F45',
+    '3333 0005 0635 3130 gps x br W45|4433 2330 0635 3121 gpm so cbe P90|3343 2320 0630 2130 gp wa bf x|2223 0000 0650 3220 frm x cb x|3324 0020 0640 3230 gprcs ao br x|3442 0025 0755 1130 gpcm o bhf x|3332 0010 0710 1120 fgrc w bf W45',
+    '3333 2330 0640 3320 nlipr o bf x|4243 2325 0640 3233 lp so cfe P90|3324 2255 0625 2320 gp w cr x|3241 0000 0820 1230 fgr x f x|3332 0000 0655 1230 ir wa rf x|3342 2350 0740 1230 g wao bf x|3241 2355 0735 1122 nrc wso bf L30'];
+  /* nummer van de dag (0 is de eerste maandag), dagboek, wat bezighield, iets om te onthouden: telkens Nederlands en dan Engels */
+  const VERHAAL = [
+    [0, 'Eerste maandag met het hele team samen. Vlotte dag, al vragen ze me alles. Thuis nog mails gedaan tot half elf omdat het overdag niet lukte.', 'First Monday with the whole team together. Smooth day, although they ask me everything. Did emails at home until half past ten because there was no time during the day.', 'De planning van het team', 'The team planning'],
+    [1, 'Padel met B. en de mannen. Verloren en goed gelachen. S. sliep al toen ik thuiskwam. Ik voel me altijd wat schuldig als ik een avond weg ben.', 'Padel with B. and the guys. Lost and had a good laugh. S. was asleep when I got home. I always feel a bit guilty when I am out for an evening.'],
+    [2, 'Moe. Lange vergadering, en \'s avonds nog op de zetel met mijn telefoon blijven hangen. Ik weet eigenlijk niet wat ik gekeken heb.', 'Tired. Long meeting, and in the evening I got stuck on the couch with my phone. I do not really know what I was watching.'],
+    [3, 'Uitgevallen tegen N. over zijn schoenen in de gang. Zijn schoenen! Hij werd heel stil. Dat is het werk dat ik mee naar huis neem. Sorry gezegd aan zijn bed.', 'Snapped at N. about his shoes in the hallway. His shoes! He went very quiet. That is the work I take home with me. Said sorry at his bedside.', 'Of ik wel een goede vader ben', 'Whether I am a good father'],
+    [4, 'Goed teamoverleg, eindelijk zit de taakverdeling juist. Pizza met de kinderen. E. viel in slaap op mijn arm.', 'Good team meeting, the division of tasks is finally right. Pizza with the children. E. fell asleep on my arm.', '', '', 'E.: "Papa, jij bent zacht als je niet werkt."', 'E.: "Daddy, you are soft when you are not working."'],
+    [5, 'Buren op bezoek. Woorden met S. in de keuken over wie er moest afwassen. Belachelijk. Te veel aan mijn hoofd van het werk. Hoofdpijn heel de namiddag.', 'Neighbours came over. Words with S. in the kitchen about who had to do the dishes. Ridiculous. Too much on my mind from work. Headache all afternoon.'],
+    [6, 'Een uur in de garage aan de oude fiets gewerkt. Niemand had iets nodig. Daarna met E. een hut gebouwd van dekens. Ik was er echt bij.', 'Worked on the old bike in the garage for an hour. Nobody needed anything. Then built a hut out of blankets with E. I was really there.', 'De fiets van papa', 'Dad\'s bike'],
+    [7, 'Goed geslapen, voor een keer. Productieve dag. Deze week moet ik papa bellen.', 'Slept well, for once. Productive day. I have to call dad this week.'],
+    [8, 'Met N. naar zijn training gewandeld en terug. Hij praat meer als we stappen dan aan tafel. Glas wijn met S.', 'Walked with N. to his training and back. He talks more when we walk than at the table. Glass of wine with S.'],
+    [9, 'Hoofdpijn. Ik moet echt minder koffie drinken, daar slaap ik zo slecht van.', 'Headache. I really have to drink less coffee, that is why I sleep so badly.'],
+    [10, 'Gewone dag. Thuis gewerkt, de was gedaan tussen 2 vergaderingen. Ik moet papa nog bellen.', 'Ordinary day. Worked from home, did the laundry between 2 meetings. I still have to call dad.', 'Papa', 'Dad'],
+    [11, 'W. zei dat we op de grote offerte ingaan. Drie weken. Ik zei meteen dat het lukt. In de auto dacht ik: hoe dan?', 'W. said we are going for the big tender. Three weeks. I said right away that we can do it. In the car I thought: but how?', 'De offerte', 'The tender'],
+    [12, 'Feestje bij vrienden van S. Op de terugweg ruzie over niets. Ik was moe van de week.', 'Party at friends of S. Argued about nothing on the way back. I was tired from the week.'],
+    [13, 'Bos met de kinderen en stokken geraapt. \'s Avonds nog een uur alleen gelezen. Mooie dag eigenlijk.', 'Woods with the children, gathering sticks. Read on my own for an hour in the evening. A lovely day, really.', '', '', 'N. die de mooiste stok bewaart voor opa', 'N. keeping the best stick for grandpa'],
+    [14, 'Start offerte. Iedereen kijkt naar mij. Tot half zeven gebleven.', 'Start of the tender. Everyone looks at me. Stayed until half past six.', 'De offerte', 'The tender'],
+    [15, 'Padel afgezegd. S. deed gisteren alles alleen, ik kan niet weer een avond weg zijn. Uiteindelijk zat ik gewoon naast haar op mijn telefoon.', 'Cancelled padel. S. did everything alone yesterday, I cannot be out for an evening again. In the end I just sat next to her on my phone.', 'De offerte', 'The tender'],
+    [16, 'E. wou niet slapen en ik heb geroepen. Ze huilde. Het is die offerte, ik sta strak. S. zal wel vinden dat ik het slecht doe.', 'E. would not go to sleep and I shouted. She cried. It is that tender, I am wound up. S. probably thinks I am doing it all wrong.', 'Dat ik geroepen heb', 'That I shouted'],
+    [17, 'Ik moet het team meer vragen, maar tegen dat ik het uitgelegd heb is het zelf sneller gedaan. Niets gegeten tussen de middag.', 'I have to ask the team more, but by the time I have explained it, it is quicker to do it myself. Skipped lunch.', 'De offerte', 'The tender'],
+    [18, 'K. vroeg of hij iets kon overnemen. Ik zei dat het wel gaat. Eigenlijk had hij het perfect gekund.', 'K. asked if he could take something over. I said I was fine. He could have done it perfectly well.', 'De offerte', 'The tender'],
+    [19, 'Markt met S. en de kinderen, daarna twee uur in de garage. De fiets rijdt weer. Zo rustig in mijn hoofd was het in weken niet.', 'Market with S. and the children, then two hours in the garage. The bike works again. My head has not been this quiet in weeks.', '', '', 'De eerste rit op papa zijn fiets', 'The first ride on dad\'s bike'],
+    [20, 'Regen. Spelletjes gespeeld maar met een half oog op mijn mail. S. zei: je bent er wel, maar je bent er niet.', 'Rain. Played games but with half an eye on my email. S. said: you are here, but you are not here.', 'Wat S. zei', 'What S. said'],
+    [21, 'Lunch met K., goed gebabbeld. Hij heeft ook jonge kinderen en slaapt ook slecht. Ik moet papa bellen.', 'Lunch with K., good chat. He has young children too and also sleeps badly. I have to call dad.'],
+    [22, 'Padel weer afgezegd, S. zal wel moe zijn. Wel een uur gelezen in bad.', 'Cancelled padel again, S. is probably tired. Did read in the bath for an hour.', 'De offerte', 'The tender'],
+    [23, 'Tot laat vergaderd. Ik ben zo iemand die alles zelf wil nakijken. Dat weet ik ook wel.', 'Meetings until late. I am the kind of person who wants to check everything himself. I do know that.'],
+    [24, 'Gaan lopen in de regen, moest er even uit. Beter.', 'Went for a run in the rain, had to get out for a bit. Better.'],
+    [25, 'Veel energie vandaag, bijna opgedraaid. B. stuurde een bericht of ik nog leef. Ik moet eens iets met hem afspreken.', 'Lots of energy today, almost hyper. B. sent a message asking if I am still alive. I have to meet up with him some time.', 'B.', 'B.'],
+    [26, 'Slechte nacht, hoofdpijn heel de dag. Kinderen naar zwemles gebracht. Ik zat er als een zak bij.', 'Bad night, headache all day. Took the children to their swimming lesson. I just sat there like a sack.'],
+    [27, 'Gelopen met N. op de fiets naast mij. Hij vertelde over een jongen die hem pest op school. Ik heb gewoon geluisterd.', 'Went running with N. on his bike next to me. He told me about a boy who bullies him at school. I just listened.', 'N. en die jongen op school', 'N. and that boy at school'],
+    [28, 'Laatste week offerte. Weinig te zeggen, moe.', 'Last week of the tender. Not much to say, tired.', 'De offerte', 'The tender'],
+    [29, 'Derde keer padel afgezegd. S. zal wel blij zijn dat ik thuis ben. We hebben elk op onze telefoon gezeten.', 'Cancelled padel for the third time. S. is probably glad that I am home. We each sat on our own phone.'],
+    [30, 'Ik slaap gewoon slecht, altijd al. Dat zal de koffie zijn. Morgen geen koffie.', 'I just sleep badly, always have. It must be the coffee. No coffee tomorrow.', 'De offerte', 'The tender'],
+    [31, 'Geroepen tegen N. omdat hij zijn huiswerk niet vond. Nadien stond ik in de badkamer en dacht: wie is die man. Drukte op het werk is geen excuus.', 'Shouted at N. because he could not find his homework. Afterwards I stood in the bathroom and thought: who is that man. Being busy at work is no excuse.', 'Dat ik mijn vader hoor als ik roep', 'That I hear my father when I shout'],
+    [32, 'Offerte ingediend. Iedereen blij. Ik ging naar huis en maakte ruzie met S. over de vakantieplanning. Ik had blij moeten zijn.', 'Tender submitted. Everyone happy. I went home and argued with S. about the holiday plans. I should have been happy.'],
+    [33, 'Uitgeslapen en gerommeld in de garage. Verkleedfeest met de kinderen in de straat. N. had mij geschminkt.', 'Slept in and pottered about in the garage. Dress up party with the children in the street. N. had painted my face.', '', '', 'N.: "Zo ben je een lieve zombie."', 'N.: "Like this you are a sweet zombie."'],
+    [34, 'Naar het graf van mama met papa en de kinderen. Papa zei niet veel. Ik ook niet. We lijken op elkaar.', 'To mum\'s grave with dad and the children. Dad did not say much. Neither did I. We are alike.', 'Papa alleen in dat huis', 'Dad alone in that house'],
+    [35, 'Een uur vroeger gestopt en gelezen in de zetel met de deur toe. S. nam de kinderen. Wat een luxe.', 'Stopped an hour early and read in the armchair with the door closed. S. took the children. What a luxury.'],
+    [36, 'Eindelijk weer padel. B. vroeg hoe het gaat en ik zei: druk. Hij zei: dat zeg je al sinds je promotie.', 'Padel again at last. B. asked how I was and I said: busy. He said: you have been saying that since your promotion.', 'Wat B. zei', 'What B. said', 'B.: "Dat zeg je al sinds je promotie."', 'B.: "You have been saying that since your promotion."'],
+    [37, 'Rustige dag. We hebben de offerte binnen! Taart op het werk.', 'Quiet day. We won the tender! Cake at work.'],
+    [38, 'Eerste vrije dag. Gisteren tot twaalf uur op mijn telefoon gezeten, waarom eigenlijk. Pannenkoeken gebakken.', 'First day off. On my phone until midnight yesterday, why even. Made pancakes.'],
+    [39, 'Zwembad met de kinderen. Niets gemoeten. \'s Avonds film met S., ze viel in slaap tegen mij.', 'Swimming pool with the children. Nothing I had to do. Film with S. in the evening, she fell asleep against me.'],
+    [40, 'H. en haar gezin op bezoek. Ze vroeg wanneer ik papa nog gezien had. Ik moet hem bellen.', 'H. and her family came over. She asked when I last saw dad. I have to call him.', 'Papa', 'Dad'],
+    [41, 'Slecht geslapen, hoofdpijn. Morgen weer werken. Ik zie ertegenop en dat vind ik erg van mezelf.', 'Slept badly, headache. Back to work tomorrow. I dread it, and I do not like that about myself.'],
+    [42, 'Te laat gaan slapen en de hele dag kort. \'s Avonds geroepen omdat ze niet aan tafel kwamen. Sorry gezegd, weer.', 'Went to bed too late and was short with everyone all day. Shouted in the evening because they did not come to the table. Said sorry, again.', 'Dat ik geroepen heb', 'That I shouted'],
+    [43, 'Padel. Gewonnen! Thuis nog tien minuten bij E. gezeten die wakker was. Topdag.', 'Padel. Won! At home I sat with E. for ten minutes, she was awake. Great day.', '', '', 'E. die fluistert om N. niet wakker te maken', 'E. whispering so as not to wake N.'],
+    [44, 'Vrije dag. Alleen gaan fietsen, twee uur wind. Hoofdpijn weg tegen de middag.', 'Day off. Went cycling on my own, two hours of wind. Headache gone by noon.'],
+    [45, 'Heel goed bezig vandaag. K. heeft de presentatie gedaan en hij deed het beter dan ik.', 'Going really well today. K. gave the presentation and he did it better than I do.', 'K.', 'K.'],
+    [46, 'Ruzie met S. Zij zei dat ik altijd zucht. Ik zucht niet. Ik ben gewoon moe van het werk.', 'Argument with S. She said I am always sighing. I do not sigh. I am just tired from work.', 'Of ik zucht', 'Whether I sigh'],
+    [47, 'Wandeling met vrienden en de kinderen. Nadien friet. Laat gaan slapen.', 'Walk with friends and the children. Chips afterwards. Went to bed late.'],
+    [49, 'Druk maar te doen. Ik moet iets afspreken met B. buiten de padel.', 'Busy but manageable. I have to do something with B. outside padel.'],
+    [50, 'Padel overgeslagen. N. had een toets de dag erna en ik vond dat ik thuis moest zijn. Hij had mij niet nodig, hij kende het al.', 'Skipped padel. N. had a test the next day and I felt I had to be home. He did not need me, he already knew it.'],
+    [51, 'Goede dag, veel gedaan gekregen. Weinig te vertellen.', 'Good day, got a lot done. Not much to tell.'],
+    [52, 'Gelopen met K. in de pauze. Daar moet ik een gewoonte van maken. Goed gelachen.', 'Went running with K. at lunch. I have to make a habit of that. Had a good laugh.'],
+    [53, 'Vroeg gestopt en met E. naar de bib gewandeld. Ze telt alle honden. Elf.', 'Stopped early and walked to the library with E. She counts all the dogs. Eleven.', '', '', 'Elf honden', 'Eleven dogs'],
+    [55, 'Rustige zondag, hoofdpijn. Papa gebeld, hij nam niet op.', 'Quiet Sunday, headache. Called dad, he did not pick up.', 'Papa', 'Dad'],
+    [56, 'E. heeft koorts. Wie blijft er thuis, dat werd meteen ruzie. S. zal wel denken dat mijn werk altijd voorgaat.', 'E. has a fever. Who stays home, that became an argument at once. S. probably thinks my work always comes first.', 'E. haar koorts', 'E.\'s fever'],
+    [57, 'Bijna niet gaan padellen omdat E. ziek is. S. duwde me buiten. Achteraf blij.', 'Almost did not go to padel because E. is ill. S. pushed me out of the door. Glad I went.', 'E.', 'E.'],
+    [58, 'Papa van de ladder gevallen. Pols gebroken en een nacht in het ziekenhuis. Gesnauwd tegen S. aan de telefoon. Daarna H. gebeld en gevraagd of zij de nacht kon doen. Ze zei meteen ja.', 'Dad fell off the ladder. Broken wrist and a night in hospital. Snapped at S. on the phone. Then called H. and asked if she could do the night. She said yes at once.', 'Papa', 'Dad'],
+    [59, 'Papa thuis geholpen. Aan W. gevraagd of ik deze week van thuis mocht werken. Geen probleem, zei hij. Een uur geslapen in de namiddag, vroeg in bed.', 'Helped dad at his place. Asked W. if I could work from home this week. No problem, he said. Slept for an hour in the afternoon, early to bed.', 'Papa', 'Dad'],
+    [60, 'B. gevraagd om mee papa zijn gordijnen te hangen. Hij stond er binnen het uur. Papa lachte met ons. Wandelingetje gemaakt met hem.', 'Asked B. to help hang dad\'s curtains. He was there within the hour. Dad laughed at us. Went for a little walk with him.', '', '', 'Papa: "Jullie zijn nog altijd twee kwajongens."', 'Dad: "You two are still a pair of rascals."'],
+    [61, 'Papa bij ons gegeten. Hij en N. hebben uren aan de fiets zitten prutsen.', 'Dad ate at our place. He and N. tinkered with the bike for hours.', '', '', 'Papa en N. onder die fiets', 'Dad and N. under that bike'],
+    [62, 'Boodschappen voor papa, zijn was, onze was. Het gaat, zolang ik niet te ver vooruit denk.', 'Groceries for dad, his laundry, our laundry. It works, as long as I do not think too far ahead.'],
+    [63, 'Druk op het werk en om vijf uur naar papa. Ik ben gespannen maar niet kwaad, dat is nieuw.', 'Busy at work and to dad at five. I am tense but not angry, that is new.', 'Hoe lang papa nog alleen kan wonen', 'How long dad can go on living alone'],
+    [64, 'Slecht geslapen. Toch gaan padellen, B. kwam me halen. Verloren. Goed dat ik ging.', 'Slept badly. Went to padel anyway, B. came to pick me up. Lost. Good that I went.'],
+    [65, 'K. gevraagd of hij het overleg met de klant wil doen. Hij straalde. Waarom vraag ik dat niet vaker.', 'Asked K. if he wants to do the meeting with the client. He beamed. Why do I not ask that more often.', 'K.', 'K.'],
+    [66, 'Gelopen tussen het werk en papa. H. en ik hebben een schema gemaakt, zij doet het weekend.', 'Ran between work and dad. H. and I made a schedule, she does the weekend.'],
+    [67, 'Weinig geslapen, kapot. Kinderen lief. Ik moet alles zelf in gang houden, zo voelt het.', 'Slept little, worn out. Children were sweet. I have to keep everything going myself, that is how it feels.', 'Papa zijn verzekering', 'Dad\'s insurance'],
+    [68, 'Schoolfeest. E. stond vooraan en zong alles mee. Hoofdpijn, maar mooi.', 'School party. E. stood at the front and sang along with everything. Headache, but lovely.', '', '', 'E. die na het lied buigt voor 1 persoon: mij', 'E. bowing after the song to 1 person: me'],
+    [69, 'Fietstocht. Papa kan zijn arm weer wat gebruiken. Ik ben er nog niet gerust in.', 'Bike ride. Dad can use his arm a bit again. I am not at ease about it yet.', 'Papa', 'Dad'],
+    [70, 'Zes uur geslapen. Geroepen tegen N. over zijn jas. Papa gaat beter en nu pas val ik stil. Het zal de stress van het werk zijn.', 'Slept six hours. Shouted at N. about his coat. Dad is doing better and only now do I come to a stop. It must be the stress of work.', 'Waarom ik roep', 'Why I shout'],
+    [71, 'Padel, zoals altijd achteraf blij. S. vroeg of het leuk was en ik zei dat ik me schuldig voelde. Ze keek raar.', 'Padel, glad afterwards as always. S. asked if it was fun and I said I felt guilty. She gave me a funny look.'],
+    [72, 'Gewandeld in de pauze. Fijn gesprek met N. over die jongen op school, het is opgelost. Hij heeft het zelf gedaan.', 'Walked at lunch. Nice talk with N. about that boy at school, it is sorted. He did it himself.', '', '', 'N.: "Ik heb het gewoon gevraagd."', 'N.: "I just asked."'],
+    [73, 'Slecht geslapen. Lopen met K. in de pauze. Daarna ging het.', 'Slept badly. Run with K. at lunch. Better after that.'],
+    [74, 'Te laat in bed door dom filmpjes kijken. Ruzie met S. over geld. Of over iets anders. Ik was de hele dag al geladen van het werk.', 'Too late to bed because of stupid videos. Argument with S. about money. Or about something else. I had been on edge from work all day.', 'Dat we alleen nog regelen', 'That all we do is arrange things'],
+    [75, 'Hoofdpijn. De kinderkamer geverfd. S. en ik hebben de hele dag alleen over wie wat doet gepraat.', 'Headache. Painted the children\'s room. S. and I talked all day about who does what and nothing else.'],
+    [76, 'Aan S. gevraagd of ze het erg vindt als ik ga padellen. Ze zei: ik heb liever dat je gaat en vrolijk thuiskomt dan dat je blijft en zucht. Daar moet ik over nadenken.', 'Asked S. if she minds when I go to padel. She said: I would rather you go and come home cheerful than stay and sigh. I have to think about that.', 'Wat S. zei', 'What S. said'],
+    [77, 'Kort lontje. E. morste melk en ik riep. Vijf uur en half geslapen voor mijn gevoel. Ik moet eens naar die koffie kijken.', 'Short fuse. E. spilled milk and I shouted. Slept five and a half hours, it felt like. I have to look into that coffee.', 'Dat ik geroepen heb', 'That I shouted'],
+    [78, 'Padel. Vrolijk thuisgekomen, zoals gevraagd. S. lachte.', 'Padel. Came home cheerful, as requested. S. laughed.', '', '', 'S. die lacht als ik binnenkom', 'S. laughing when I walk in'],
+    [79, 'Glas wijn met S., echt gepraat. Ze mist ons, zei ze. Niet mij, ons.', 'Glass of wine with S., really talked. She misses us, she said. Not me, us.', 'Ons', 'Us'],
+    [80, 'Slecht geslapen. Alles tegelijk op het werk, iedereen wil het voor het einde van de maand.', 'Slept badly. Everything at once at work, everyone wants it before the end of the month.', 'De afsluiting', 'The deadline'],
+    [81, 'Laat nog zitten scrollen, dan kort geslapen, dan geroepen tegen de kinderen in de auto. Drukte op het werk.', 'Scrolling until late, then a short night, then shouted at the children in the car. Busy at work.', 'Dat ik geroepen heb', 'That I shouted'],
+    [82, 'Eindelijk weekend. Hoofdpijn natuurlijk. Naar de winkel met N.', 'Weekend at last. Headache of course. To the shops with N.'],
+    [83, 'Wandeling met iedereen. Papa kon niet mee. Ik moet hem bellen.', 'Walk with everyone. Dad could not come. I have to call him.'],
+    [84, 'Rustige maandag. S. zal wel denken dat ik weer te veel hooi op mijn vork neem met het feest voor papa.', 'Quiet Monday. S. probably thinks I am taking on too much again with the party for dad.'],
+    [85, 'Padel. B. en ik bleven hangen. Hij heeft het moeilijk sinds zijn scheiding, zei hij. Dat wist ik niet eens.', 'Padel. B. and I stayed on. He has been struggling since his divorce, he said. I did not even know.', 'B.', 'B.'],
+    [86, 'Ruzie over het feest voor papa. Ik wou alles zelf doen en was dan kwaad dat ik alles zelf deed.', 'Argument about the party for dad. I wanted to do everything myself and then I was angry that I did everything myself.', 'Het feest', 'The party'],
+    [87, 'Papa werd 75. H. en alle kinderen aan tafel. Iedereen bracht iets mee, S. had dat geregeld. Het was veel gezelliger dan mijn plan.', 'Dad turned 75. H. and all the children at the table. Everyone brought something, S. had arranged that. It was much nicer than my plan.', '', '', 'Papa die zijn glas heft op mama', 'Dad raising his glass to mum'],
+    [88, 'Moe en kort. Woorden met S. bij het opruimen. Niet zwaar, wel jammer.', 'Tired and short. Words with S. while tidying up. Not serious, but a pity.'],
+    [89, 'Niets gedaan. Puzzel met E. en N., vijfhonderd stukken. Er ontbreekt er een.', 'Did nothing. Puzzle with E. and N., five hundred pieces. One is missing.', '', '', 'Een puzzel van 499 stukken', 'A puzzle of 499 pieces'],
+    [90, 'Vroeg gaan lopen. B. en zijn dochter kwamen soep eten. Dat had ik maanden geleden moeten doen.', 'Went for an early run. B. and his daughter came for soup. I should have done that months ago.', 'B.', 'B.']];
+  /* losse stukjes voor de maanden ervoor: [Nederlands, Engels, wanneer het past]. Elk stukje komt hooguit 1 keer voor */
+  const VROEGER = [
+    ['Padel met B. en daarna nog een halfuur nagepraat op de parking. Daar kan ik een week op teren.', 'Padel with B. and then half an hour of talking in the car park. That keeps me going for a week.', x => x.mv === 'Padel'],
+    ['Een uur in de garage gerommeld. Niets afgekregen en toch content.', 'An hour of pottering in the garage. Finished nothing and still happy.', x => x.eigen && x.mv !== 'Padel'],
+    ['Gelopen langs het water. Onderweg een oplossing gevonden voor de planning, zonder te zoeken.', 'Ran along the water. Found a solution for the planning on the way, without looking for one.', x => x.mv === 'Hardlopen'],
+    ['Met S. blijven zitten na het eten, de kinderen al in bed. Over niets gepraat en dat was precies goed.', 'Stayed at the table with S. after dinner, children already in bed. Talked about nothing and that was just right.', x => x.mood > 3],
+    ['N. scoorde zijn eerste doelpunt. Hij keek meteen naar mij.', 'N. scored his first goal. He looked at me straight away.', x => x.w > 4 && x.mood > 3],
+    ['Papa bezocht. We hebben de haag geschoren en weinig gezegd. Zo doen wij dat.', 'Visited dad. We trimmed the hedge and said little. That is how we do it.', x => x.w > 4 && x.soc],
+    ['Met S. gaan eten, zonder kinderen. Ze lachte zoals vroeger.', 'Went out for dinner with S., without the children. She laughed like she used to.', x => x.w > 3 && x.soc && x.mood > 3],
+    ['Vroeg gestopt met werken en de kinderen van school gehaald. E. liep de hele weg achteruit.', 'Finished work early and picked up the children from school. E. walked backwards all the way.', x => x.werk && x.mood > 3],
+    ['Boek uitgelezen in 2 avonden. Dat was lang geleden.', 'Finished a book in 2 evenings. It has been a while.', x => x.eigen && x.mv !== 'Padel'],
+    ['Gewone werkdag, op tijd thuis, samen gekookt. Meer moet dat niet zijn.', 'Ordinary working day, home on time, cooked together. It does not have to be more than that.', x => x.werk],
+    ['B. kwam helpen met het tuinhuis. Meer gelachen dan gewerkt.', 'B. came to help with the shed. More laughing than working.', x => x.bouw && x.w > 4 && x.soc],
+    ['Lange dag, veel telefoon. Thuis kon ik het wel afsluiten.', 'Long day, many calls. I was able to leave it behind at home.', x => x.werk],
+    ['Alles stond klaar voor de week en we waren op tijd in bed. Zo makkelijk kan het zijn.', 'Everything was ready for the week and we were in bed on time. It can be that easy.', x => x.w === 6],
+    ['Kwaad geworden op N. om niets. Daarna samen naar buiten gegaan, dat hielp ons allebei.', 'Got angry with N. about nothing. Then we went outside together, which helped us both.', x => x.ruzie],
+    ['Woorden met S. over de planning. Een uur later hebben we het uitgepraat.', 'Words with S. about the schedule. We talked it out an hour later.', x => x.ruzie],
+    ['Prikkelbaar vandaag. Ik weet niet goed waarom.', 'Irritable today. I am not sure why.', x => x.ruzie],
+    ['Slecht geslapen, toch gaan lopen. Dat was de juiste keuze.', 'Slept badly, went for a run anyway. That was the right choice.', x => x.sleep < 4 && x.mv === 'Hardlopen'],
+    ['Traag op gang gekomen. Na de middag ging het beter.', 'Slow start. It got better in the afternoon.', x => x.energy < 3],
+    ['Moe, en dat was ook gewoon goed. Vroeg gaan slapen.', 'Tired, and that was fine too. Went to bed early.', x => x.energy < 3 && !x.eigen],
+    ['Een mindere dag zonder reden. Morgen opnieuw.', 'An off day for no reason. Try again tomorrow.', x => x.mood < 4],
+    ['Mama zou vandaag jarig geweest zijn. Papa gebeld, we zwegen vooral samen.', 'Today would have been mum\'s birthday. Called dad, mostly we were silent together.', x => x.mood < 4],
+    ['Druk, maar het soort druk waar ik van hou.', 'Busy, but the kind of busy I like.', x => x.werk && x.energy > 3],
+    ['Regen, dus een kaartspel. E. speelt vals en iedereen doet alsof we het niet zien.', 'Rain, so a card game. E. cheats and we all pretend not to notice.', x => x.w > 4],
+    ['Met K. geluncht. Goeie kerel, daar zit veel in.', 'Lunch with K. Good guy, there is a lot in him.', x => x.werk && x.soc],
+    ['Niets gepland en toch een volle dag. Zo mag een zondag zijn.', 'Nothing planned and still a full day. Sundays may be like this.', x => x.w === 6 && x.mood > 3],
+    ['Laat gewerkt en het gemerkt aan mijn humeur. Morgen op tijd stoppen.', 'Worked late and noticed it in my mood. Finish on time tomorrow.', x => x.werk && x.mood < 4],
+    ['H. aan de telefoon gehad. Ze vindt dat ik te weinig over mama praat. Misschien heeft ze gelijk.', 'Had H. on the phone. She thinks I talk too little about mum. Maybe she is right.', x => !x.werk],
+    ['Fietstocht met de kinderen, 14 kilometer en 3 keer stoppen voor een koek.', 'Bike ride with the children, 14 kilometres and 3 stops for a biscuit.', x => x.w > 4 && x.buiten],
+    ['De planning klopte, iedereen content. Ik ook eigenlijk.', 'The planning was right, everyone happy. Me too, really.', x => x.werk && x.mood > 3],
+    ['Een avond alleen thuis. Muziek opgezet en meegezongen. Niemand die het hoorde.', 'An evening home alone. Put on music and sang along. Nobody heard it.', x => x.eigen && x.mv !== 'Padel'],
+    ['Het tuinhuis is af! S. en ik hebben er op een krat iets gedronken.', 'The shed is finished! S. and I had a drink in it, sitting on a crate.', x => x.af, 1],
+    ['Gekookt voor vrienden, tot laat gebleven. Moe en blij.', 'Cooked for friends, everyone stayed late. Tired and happy.', x => x.w > 3 && x.soc],
+    ['Een echte pauze genomen, gaan stappen. Raar hoe weinig dat kost.', 'Took a real break and went for a walk. Odd how little that costs.', x => x.werk && x.buiten],
+    ['N. vroeg waarom grote mensen altijd moe zijn. Goede vraag.', 'N. asked why grown ups are always tired. Good question.', x => x.energy < 4]];
+  const WEG = [
+    ['Eerste dag weg. Mijn hoofd is er nog niet helemaal.', 'First day away. My mind is not quite there yet.'],
+    ['Hele dag in het water met de kinderen. Mijn telefoon lag in de kamer en ik miste hem niet.', 'In the water with the children all day. My phone was in the room and I did not miss it.'],
+    ['Vroeg gaan wandelen terwijl iedereen sliep. Dat uur is van mij.', 'Went for an early walk while everyone was asleep. That hour is mine.'],
+    ['S. en ik op het terras tot de lichten uitgingen.', 'S. and I on the terrace until the lights went out.'],
+    ['Laatste avond. Ik wil dit gevoel mee naar huis nemen.', 'Last evening. I want to take this feeling home with me.']];
+  const HOUD = [[20, 'E.: "Mag ik later ook moe zijn van het werk?"', 'E.: "Can I be tired from work too when I grow up?"'], [52, 'Papa die de tuinslang op zichzelf richt.', 'Dad pointing the hose at himself.'], [95, 'N. en B. die samen winnen van mij.', 'N. and B. teaming up and beating me.'], [131, 'S.: "Je bent leuker als je gelopen hebt."', 'S.: "You are nicer after a run."'], [178, 'De geur van zonnecrème in de auto.', 'The smell of sun cream in the car.'], [226, 'W.: "Dit zag ik in jou al lang."', 'W.: "I have seen this in you for a long time."']];
+  const BEZIG = [['De planning', 'The planning'], ['Het tuinhuis', 'The shed'], ['Iets dat N. zei', 'Something N. said'], ['Een boek', 'A book'], ['Papa', 'Dad'], ['Een mail van W.', 'An email from W.'], ['Waar we op vakantie gaan', 'Where to go on holiday']];
   /* toeval met een vast begin: wie het voorbeeld 2 keer opent op dezelfde dag, ziet 2 keer hetzelfde */
-  let z = 43; const R = () => { z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  let z = 11; const R = () => { z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const G = () => Math.sqrt(-2 * Math.log(R() || 1e-9)) * Math.cos(6.2831853 * R()), k5 = x => Math.max(1, Math.min(5, Math.round(x))), kans = p => R() < p, een = l => l[Math.floor(R() * l.length)];
-  const uur = m => { m = (Math.round(m / 5) * 5 + 1440) % 1440; return String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-  const taalI = taal === 'en' ? 1 : 0, ma = mon(vandaag), week = n => add(ma, -7 * n), begin = add(vandaag, -364);
-  /* wat er dat jaar gebeurde, in weken voor deze week */
-  const stappen = [{ k: 'bed', y: 'sleep', n: 5, van: 44, tot: 40 }, { k: 'bed', y: 'sleep', n: 5, van: 40, tot: 36, ronde: 2 }, { k: 'eat', y: 'energy', n: 5, van: 27, tot: 23 }, { k: 'mv', y: 'mood', n: 4, van: 22, tot: 18 }, { k: 'mv', y: 'mood', n: 4, van: 18, tot: 14, ronde: 2 }].map(s => ({ ...s, van: week(s.van), tot: week(s.tot) }));
-  const proef = { k: 'caf', q: 'sleep', ja: false, t: ['Cafeïne na 14 uur', 'Caffeine after 2 pm'][taalI], start: week(34), plan: 'ABBAAB' }, nu = { k: 'out', y: 'mood', n: 5, r: .43, start: week(2), ronde: 1 };
-  const in_ = (d, a, b) => d >= a && d <= b, druk = d => in_(d, week(11), add(week(8), 4)), oma = d => in_(d, add(week(7), 1), add(week(5), 2)), ziek = d => in_(d, add(week(47), 1), add(week(47), 5)) || in_(d, add(week(16), 2), add(week(16), 4));
-  const stap = (k, d) => stappen.find(s => s.k === k && d >= s.van && d < s.tot) || nu.k === k && d >= nu.start, na = (k, d) => stappen.some(s => s.k === k && d >= s.tot), hoe = (k, d, [voor, bij, erna]) => stap(k, d) ? bij : na(k, d) ? erna : voor;
-  const pw = d => { const i = Math.floor(Math.round((Date.parse(d) - Date.parse(proef.start)) / 864e5) / 7); return i >= 0 && i < 6 ? proef.plan[i] : ''; };
-  const days = {}, weeks = {}, months = {}, op = {}; let g = {}, traag = 0, vorige = -9;
-  /* het stukje dat het langst geleden is en bij de dag past. Past er geen, dan bleef het dagboek die dag leeg */
-  const zin = (s, x, i) => { const l = T[s], o = op[s] ??= l.map((_, n) => (n * 7 + Math.floor(R() * 5)) % l.length - 999); let b = -1; l.forEach((t, n) => { if ((!t[2] || t[2](x)) && i - o[n] > 95 && (b < 0 || o[n] < o[b])) b = n; }); if (b < 0) return; o[b] = i; return l[b][taalI]; };
-  /* de vaste verhalen staan in volgorde */
-  const rij = { druk: 0, oma: 0, weg: 0 };
-  for (let i = 0; i < 365; i++) {
-    const d = add(begin, i), w = wd(d), vrij = d.slice(5) >= '07-10' && d.slice(5) <= '07-23' && !druk(d) && !oma(d) || d.slice(5) >= '12-24' || d.slice(5) === '01-01', reis = vrij && d.slice(5, 7) === '07', zk = ziek(d), avond = w === 4 || w === 5;
-    traag = .9 * traag + .16 * G();
-    const werk = w < 5 && !vrij && !zk && !kans(.03), laat = kans(hoe('bed', d, [avond ? .75 : .45, avond ? .4 : .12, avond ? .6 : .2])), bed = laat ? 5 + R() * 80 : 1440 - 80 + R() * 70, uit = werk ? 405 + R() * 25 : 480 + R() * 70 + (laat ? 25 : 0);
-    const sleep = k5(3.7 + .3 * traag - (g.alc ? .6 : 0) - (laat ? .45 : 0) - (g.tens > 3 ? .5 : 0) - (g.caf ? .4 : 0) - (zk ? 1 : 0) + .65 * G());
-    const soc = !zk && kans(druk(d) ? .1 : w > 4 || vrij ? .65 : .28), mv = !zk && kans(hoe('mv', d, [.33, .62, .42]) * (druk(d) ? .5 : 1)), buiten = mv || kans(nu.start <= d ? .75 : w > 4 || vrij ? .6 : .25);
-    const tens = k5(2.3 + (werk ? .4 : 0) + (druk(d) ? 1.1 : 0) + (oma(d) ? .9 : 0) - (vrij ? .5 : 0) - .3 * traag - (mv ? .2 : 0) + .7 * G());
-    const energy = k5(3.1 + .3 * traag + .5 * (sleep - 3.3) + (g.mv ? .15 : 0) - (zk ? 1.2 : 0) - (druk(d) ? .3 : 0) + .55 * G());
-    const mood = k5(3.6 + .45 * traag + .2 * (sleep - 3.3) + (soc ? .45 : 0) + (mv ? .2 : 0) - .25 * (tens - 2.5) - (zk ? .6 : 0) - (oma(d) ? .9 : 0) - (druk(d) ? .7 : 0) + (vrij ? .6 : 0) + .5 * G());
-    const alc = !zk && kans(avond ? .6 : vrij ? .4 : .1), caf = !zk && kans(pw(d) === 'A' ? .05 : werk ? .5 : .2), snack = kans(druk(d) ? .45 : .2) ? 3 : kans(.5) ? 2 : 1; g = { alc, tens, caf, mv };
-    if (kans(.035) || reis && kans(.1)) continue;
-    const goedEten = hoe('eat', d, [.4, .7, .55]) * (druk(d) ? .6 : 1), food = { veg: kans(goedEten) ? 3 : kans(.8) ? 2 : 1 };
-    for (const [k, p] of [['frt', goedEten + .1], ['gra', .55], ['nut', .25], ['leg', .15], ['fish', .18], ['prot', .7], ['red', .2], ['proc', .18], ['fast', druk(d) ? .2 : avond ? .22 : .04], ['much', .1]]) if (kans(p)) food[k] = true;
-    const eigen = avond && kans(.25) || vrij && kans(.3), th = []; if (werk && kans(druk(d) ? .9 : .4)) th.push('work'); if (oma(d) || kans(.12)) th.push('fam'); if (soc && kans(.3)) th.push('friend'); if (zk) th.push('health'); if (eigen && th.length < 2) th.push('other'); if (!th.length) th.push('none');
-    const tag = []; if (kans(.55)) tag.push('Genoeg water'); if (alc) tag.push('Alcohol'); if (soc) tag.push('Tijd met anderen'); if (buiten) tag.push('Buiten geweest'); if (zk) tag.push('Ziek'); if (reis) tag.push('Op reis');
-    const o = days[d] = { d, vk: true, sleep, energy, mood, tens, tb: uur(bed), tu: uur(uit), bed: bed >= 1380 ? 2 : bed > 720 ? 1 : 3, work: werk ? (kans(.08) ? 2 : 3) : 1, food, snack, ...(tag.length ? { tag } : {}), ...(soc && kans(.8) ? { con: mood > 3 ? een([2, 3, 3]) : een([1, 2, 2]) } : {}), ...(caf ? { x: { caf: true } } : {}) };
-    if (mv) { const r = R(), t = reis ? 'Wandelen' : r < .4 ? 'Wandelen' : r < .7 ? 'Hardlopen' : r < .85 ? 'Kracht' : r < .95 || w < 5 ? 'Fietsen' : 'Hiken'; o.mv = [{ t, min: t === 'Hiken' ? een([120, 180]) : t === 'Hardlopen' ? een([30, 30, 45]) : t === 'Wandelen' ? een([30, 30, 45, 60]) : een([45, 60]), z: t === 'Wandelen' ? 3 : een([5, 5, 7]) }]; } else o.rest = true;
-    /* wat bezighield is een open vraag. Soms bleef ze leeg */
-    const bz = th[0] === 'none' ? null : BEZIG[oma(d) ? 'oma' : druk(d) && werk ? 'druk' : th[0]]; if (!bz) o.th = ['none']; else if (i % 5) { o.th = ['other']; o.tho = bz[i % bz.length][taalI]; }
-    const x = { werk, soc, buiten, laat, avond, w, sleep, energy, t: o.mv?.[0].t, min: o.mv?.[0].min };
-    const k = ONTHOUD[ont]; if (k && i >= k[0] && (!k[3] || k[3](x))) { o.keep = k[1 + taalI]; ont++; }
-    const s = oma(d) ? 'oma' : druk(d) ? 'druk' : reis ? 'weg' : mood > 3 ? 'goed' : mood < 3 ? 'slecht' : 'gewoon';
-    if (s in rij) { const n = s === 'oma' ? 6 : s === 'druk' ? 7 : 4, van = s === 'oma' ? 15 : s === 'druk' ? 26 : 14; const t = T[s][rij[s]]; if (rij[s] < n && i - vorige >= van / n - 1.2 && (!t[2] || t[2](x))) { o.note = T[s][rij[s]++][taalI]; vorige = i; } }
-    else if (kans(i > 270 ? .45 : .38)) { const t = zin(s, x, i); if (t) { o.note = t; vorige = i; } }
+  const uur = m => { m = (Math.round(m / 5) * 5 + 1440) % 1440; return String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }, gem = l => l.reduce((a, b) => a + b, 0) / l.length;
+  const en = taal === 'en' ? 1 : 0, week = n => add(mon(vandaag), -7 * n), begin = add(vandaag, -364), start = week(12), baas = week(16);
+  const ETEN = { f: 'frt', g: 'gra', n: 'nut', l: 'leg', i: 'fish', p: 'prot', r: 'red', c: 'proc', s: 'fast', m: 'much' }, EXTRA = { w: 'Genoeg water', a: 'Alcohol', s: 'Tijd met anderen', o: 'Buiten geweest' }, VINK = { c: 'caf', b: 'bedscr', r: 'row', h: 'head', f: 'fam', e: 'oeigenuur' }, SPORT = { P: ['Padel', 5], L: ['Hardlopen', 5], W: ['Wandelen', 3], F: ['Fietsen', 3] };
+  /* wat er dat jaar gebeurde, in weken voor deze week. De stappen gingen over bewegen en eten, de proef over cafeïne */
+  const stappen = [{ k: 'mv', y: 'mood', n: 4, van: 44, tot: 40 }, { k: 'eat', y: 'energy', n: 4, van: 39, tot: 35 }, { k: 'mv', y: 'mood', n: 4, van: 24, tot: 20 }].map(s => ({ ...s, van: week(s.van), tot: week(s.tot) }));
+  const proef = { k: 'caf', q: 'sleep', ja: false, t: ['Cafeïne na 14 uur', 'Caffeine after 2 pm'][en], start: week(33), plan: 'ABBAAB' }, nu = { k: 'bed', y: 'sleep', n: 5, r: .4, start: week(2), ronde: 1 };
+  const in_ = (d, a, b) => d >= a && d <= b, weg = d => in_(d, add(week(23), 5), add(week(21), 6)), ziek = d => in_(d, add(week(41), 1), add(week(41), 3)), pw = d => { const i = Math.floor(Math.round((Date.parse(d) - Date.parse(proef.start)) / 864e5) / 7); return i >= 0 && i < 6 ? proef.plan[i] : ''; };
+  const days = {}, weeks = {}, months = {};
+  const zet = (d, o) => { days[d] = { d, vk: true, ...o, bed: +o.tb.slice(0, 2) < 12 ? 3 : o.tb >= '23:00' ? 2 : 1 }; };
+  /* de maanden ervoor. De nacht hangt af van de avond ervoor, en ruzie van de nacht */
+  const vrg = VROEGER.map((t, i) => [t[0], t[1], t[2], i, t[3]]), op = new Set(); let g = { eigen: 1, tens: 2 }, traag = 0, vorige = -9, houd = 0, wg = 0;
+  for (let i = 0, d = begin; d < start; d = add(d, 1), i++) {
+    const w = wd(d), na = d >= baas, vrij = weg(d), zk = ziek(d), werk = w < 5 && !vrij && !zk; traag = .85 * traag + .15 * G();
+    const padel = w === 1 && !vrij && !zk && kans(na ? .5 : .8), loop = !padel && !zk && (w === 3 || w === 6) && kans(.5), eigen = padel || kans(na ? .15 : w > 4 || vrij ? .6 : .4), scherm = kans(eigen ? .2 : .75), alc = !zk && kans(w === 4 || w === 5 || vrij ? .55 : .08), caf = werk && kans(pw(d) === 'A' ? .06 : .55);
+    const bed = 1366 + (g.eigen ? 0 : 30) + (g.scherm ? 20 : 0) + (w > 4 || vrij ? 25 : 0) + 17 * G(), uit = werk ? 395 + 9 * G() : 465 + 18 * G(), uren = (uit + 1440 - bed) / 60;
+    const sleep = k5(3.5 + .75 * (uren - 7.2) - (g.tens > 3 ? .4 : 0) - (g.alc ? .35 : 0) - (zk ? 1 : 0) + .3 * traag + .5 * G()), ruzie = kans(uren < 6.7 ? .4 : uren < 7 ? .16 : .05), soc = !zk && (kans(na ? w > 4 ? .4 : .1 : w > 4 ? .55 : .2) || padel && kans(.75)), buiten = padel || loop || !zk && kans(w > 4 || vrij ? .65 : .3);
+    const tens = k5(2.2 + (werk ? .45 : 0) - (vrij ? .5 : 0) + (ruzie ? .7 : 0) - (eigen ? .3 : 0) + (na ? .3 : 0) - .3 * traag + .6 * G()), energy = k5(3.2 + .55 * (sleep - 3) + (g.mv ? .15 : 0) - (zk ? 1.2 : 0) + .3 * traag + .5 * G());
+    const mood = k5(3.75 + .2 * (sleep - 3) + (soc ? .35 : 0) - (ruzie ? .95 : 0) + (eigen ? .3 : 0) - (na ? .2 : 0) - (zk ? .6 : 0) + (vrij ? .4 : 0) - .2 * (tens - 2.5) + .35 * traag + .45 * G());
+    g = { eigen, scherm, tens, alc, mv: padel || loop }; if (kans(.025)) continue;
+    const stapEt = stappen.some(s => s.k === 'eat' && in_(d, s.van, s.tot)), food = { veg: kans(stapEt ? .7 : .45) ? 3 : kans(.8) ? 2 : 1 };
+    for (const [k, p] of [['frt', stapEt ? .75 : .5], ['gra', .5], ['nut', .2], ['leg', .15], ['fish', .18], ['prot', .7], ['red', .25], ['proc', .3], ['fast', w === 4 ? .3 : .05], ['much', .12]]) if (kans(p)) food[k] = true;
+    const tag = []; if (kans(.5)) tag.push('Genoeg water'); if (alc) tag.push('Alcohol'); if (soc) tag.push('Tijd met anderen'); if (buiten) tag.push('Buiten geweest'); if (zk) tag.push('Ziek'); if (vrij) tag.push('Op reis');
+    const x = {}; if (caf) x.caf = true; if (scherm) x.bedscr = true; if (ruzie) x.row = true; if (kans(w === 5 ? .2 : .05)) x.head = 1; if (w > 4 || vrij || kans(.35)) x.fam = true; if (eigen) x.oeigenuur = true;
+    const stapMv = stappen.some(s => s.k === 'mv' && in_(d, s.van, s.tot)), t = padel ? 'P' : loop ? 'L' : !zk && kans(stapMv ? .4 : w > 4 || vrij ? .35 : .1) ? een(['W', 'W', 'F']) : '', o = { sleep, energy, mood, tens, tb: uur(bed), tu: uur(uit), work: werk ? kans(.08) ? 2 : 3 : 1, food, snack: kans(.25) ? 3 : kans(.5) ? 2 : 1, ...(tag.length ? { tag } : {}), ...(soc ? { con: mood > 3 ? een([2, 3, 3]) : een([1, 2]) } : {}), ...(Object.keys(x).length ? { x } : {}) };
+    if (t) o.mv = [{ t: SPORT[t][0], min: t === 'P' ? 90 : een(t === 'L' ? [30, 30, 45] : [45, 60]), z: SPORT[t][1] }]; else o.rest = true;
+    const f = { w, werk, sleep, energy, mood, soc, buiten, eigen, ruzie, mv: o.mv?.[0].t, bouw: in_(d, week(38), week(28)), af: w > 4 && in_(d, week(28), add(week(27), 6)) };
+    if (vrij) { if (wg < 5 && i - vorige > 2) { o.note = WEG[wg++][en]; vorige = i; } }
+    else if (i - vorige > (ruzie || f.af ? 1 : 4)) { const k = vrg.filter(t => !op.has(t[3]) && t[2](f)); if (k.length) { const t = k.find(t => t[4]) || een(k); op.add(t[3]); o.note = t[en]; vorige = i; } }
+    if (i % 5 === 2) { o.th = ['other']; o.tho = BEZIG[(i / 5 | 0) % BEZIG.length][en]; } else o.th = ['none'];
+    if (houd < HOUD.length && i >= HOUD[houd][0] && mood > 3) o.keep = HOUD[houd++][1 + en];
+    zet(d, o);
   }
-  /* het weekgesprek: wat gaf en wat kostte energie. Zonder toeval, zodat de rest van het jaar hetzelfde blijft */
-  const GAF = { druk: [['Vroeg naar bed op vrijdag', 'Going to bed early on Friday'], ['Weinig. Een korte wandeling op zondag', 'Not much. A short walk on Sunday']], oma: [['Dat M. er was', 'That M. was there'], ['Even stil in de tuin zitten', 'Sitting quietly in the garden for a while']], gewoon: [['Tekenen zonder plan', 'Drawing without a plan'], ['Bellen met L.', 'Calling L.'], ['Een lange wandeling in het bos', 'A long walk in the woods'], ['Dat ik nee zei tegen extra werk', 'Saying no to extra work'], ['Koken voor vrienden', 'Cooking for friends']] };
-  const NAM = { druk: [['Elke dag tot laat werken', 'Working late every day'], ['Dat ik niets zeg als het te veel is', 'Not saying anything when it is too much']], oma: [['De onzekerheid over oma', 'Not knowing how grandma will be'], ['Alles tegelijk moeten regelen', 'Having to arrange everything at once']], gewoon: [['Slecht slapen door laat op te blijven', 'Sleeping badly after staying up late'], ['Te veel overleg op 1 dag', 'Too many meetings in one day'], ['Piekeren over dingen die nog niet gebeurd zijn', 'Worrying about things that have not happened yet'], ['Een avond scrollen op mijn telefoon', 'An evening of scrolling on my phone']] };
-  const LIG = { druk: [['Bellen met L.', 'Calling L.'], ['Zeggen dat het te veel is', 'Saying that it is too much']], oma: [['Mijn schetsboek', 'My sketchbook'], ['Antwoorden op berichten van vrienden', 'Replying to messages from friends']], gewoon: [['Een moeilijk gesprek met M.', 'A difficult talk with M.'], ['De belastingbrief', 'The tax letter'], ['Een afspraak maken bij de dokter', 'Making a doctor\'s appointment'], ['Mijn mails van vorige week', 'My emails from last week'], ['De berging opruimen', 'Clearing out the storage room']] };
-  let nw = 0;
+  /* de laatste 13 weken, zoals ze hierboven staan */
+  CIJFERS.join('|').split('|').forEach((r, i) => {
+    const d = add(start, i); if (!r || d > vandaag) return; const [a, tb, tu, b, e, t, v, m] = r.split(' '), tijd = s => s.slice(0, 2) + ':' + s.slice(2), l = (s, M) => s === 'x' ? [] : [...s].map(k => M[k]), tag = l(t, EXTRA), x = l(v, VINK), T = VERHAAL.find(t => t[0] === i) || [], o = { sleep: +a[0], energy: +a[1], mood: +a[2], tens: +a[3], tb: tijd(tb), tu: tijd(tu), work: +b[0], snack: +b[1], food: { veg: +b[2], ...Object.fromEntries(l(e, ETEN).map(k => [k, true])) } };
+    if (tag.length) o.tag = tag; if (x.length) o.x = Object.fromEntries(x.map(k => [k, k === 'head' ? 1 : true])); if (+b[3]) o.con = +b[3]; if (m === 'x') o.rest = true; else o.mv = [{ t: SPORT[m[0]][0], min: +m.slice(1), z: SPORT[m[0]][1] }];
+    if (T[1 + en]) o.note = T[1 + en]; if (T[3 + en]) { o.th = ['other']; o.tho = T[3 + en]; } else o.th = ['none']; if (T[5 + en]) o.keep = T[5 + en]; zet(d, o);
+  });
+  /* het weekgesprek van de laatste 13 weken: eigen keuzes, lukte het, verbonden, wat gaf, wat kostte, wat liet ik liggen, papa gebeld */
+  const GESPREK = [
+    [2, 2, 2, 'Padel met B.', 'Padel with B.', 'Mails in de avond', 'Emails in the evening', 'Papa bellen', 'Calling dad', 2],
+    [2, 2, 2, 'Het bos', 'The woods', '', '', 'Papa bellen', 'Calling dad', 1],
+    [1, 2, 1, 'Een namiddag in de garage', 'An afternoon in the garage', 'De offerte', 'The tender', 'Iets afspreken met B.', 'Meeting up with B.', 1],
+    [1, 2, 1, 'Lopen', 'Running', 'Vergaderingen tot laat', 'Meetings until late', 'Papa bellen', 'Calling dad', 1],
+    [1, 3, 1, 'Dat de offerte binnen is', 'That the tender is done', 'Het geroep thuis', 'The shouting at home', 'Een avond met S.', 'An evening with S.', 1],
+    [3, 3, 2, 'Vrije dagen', 'Days off', '', '', 'Iets afspreken met B.', 'Meeting up with B.', 2],
+    [2, 2, 2, 'Alleen fietsen', 'Cycling on my own', 'De avonden', 'The evenings', 'Een avond met S.', 'An evening with S.', 1],
+    [2, 3, 2, 'Lopen met K.', 'Running with K.', '', '', 'Papa bezoeken', 'Visiting dad', 2],
+    [1, 2, 3, 'Dat iedereen hielp', 'That everyone helped', 'De zorg om papa', 'Worrying about dad', '', '', 1],
+    [1, 2, 2, 'Dat B. me kwam halen', 'That B. came to pick me up', 'Alles tegelijk', 'Everything at once', '', '', 2],
+    [2, 2, 2, 'Praten met N.', 'Talking with N.', 'Te weinig slaap', 'Too little sleep', 'Een avond met S.', 'An evening with S.', 1],
+    [2, 2, 2, 'Het gesprek met S.', 'The talk with S.', 'De drukte op het werk', 'How busy work was', 'De belastingbrief', 'The tax letter', 2],
+    [2, 2, 3, 'Dat iedereen iets meebracht', 'That everyone brought something', 'Alles zelf willen doen', 'Wanting to do everything myself', '', '', 1]];
+  const GAF = [['Padel', 'Padel'], ['Een avond met een boek', 'An evening with a book'], ['Werken aan het tuinhuis', 'Working on the shed'], ['Tijd met S.', 'Time with S.'], ['Buiten met de kinderen', 'Outside with the children'], ['Op tijd in bed', 'Going to bed on time']], NAM = [['Te veel vergaderingen', 'Too many meetings'], ['Een slechte nacht', 'A bad night'], ['Het verkeer', 'Traffic'], ['Kinderen die niet willen slapen', 'Children who will not sleep']];
+  let n = 0;
   for (let w = mon(begin); add(w, 6) <= vandaag; w = add(w, 7)) {
-    const l = [0, 1, 2, 3, 4, 5, 6].map(i => days[add(w, i)]).filter(Boolean); if (l.length < 4) continue; const m = k => l.reduce((a, d) => a + d[k], 0) / l.length;
-    weeks[w] = { d: w, weight: Math.round((74.5 + .4 * G()) * 10) / 10, guess: { mood: k5(m('mood') + .5 * G()), tens: k5(m('tens') + .5 * G()), sleep: k5(m('sleep') + .5 * G()) } };
-    const p = {}; if (in_(w, week(30), week(21))) p.akeuken = een([1, 2, 3, 3]); if (w >= week(12) && !druk(w)) p.atekenen = een([2, 2, 3]); if (Object.keys(p).length) weeks[w].prog = p;
-    const h = add(w, 3), t = oma(h) ? 'oma' : druk(h) ? 'druk' : 'gewoon', d3 = v => v > 3.6 ? 3 : v > 2.6 ? 2 : 1, met = l.filter(d => d.tag?.includes('Tijd met anderen')).length; nw++;
-    weeks[w].nood = { a: d3(6.2 - m('tens')), c: d3(m('energy') + .5), r: met > 2 ? 3 : met ? 2 : 1 };
-    if (nw % 4) weeks[w].gaf = GAF[t][nw % GAF[t].length][taalI]; if (nw % 3) weeks[w].nam = NAM[t][nw % NAM[t].length][taalI]; if (nw % 3 === 1) weeks[w].lig = LIG[t][nw % LIG[t].length][taalI];
+    const l = [0, 1, 2, 3, 4, 5, 6].map(i => days[add(w, i)]).filter(Boolean); if (l.length < 4) continue; const m = k => gem(l.map(d => d[k])), i = Math.round((Date.parse(w) - Date.parse(start)) / 6048e5), q = i >= 0 ? GESPREK[i] : null; n++;
+    /* hij schat zijn week meestal zwaarder dan ze was */
+    const o = weeks[w] = { d: w, weight: Math.round((84.4 + (q ? .3 : 0) + .3 * G()) * 10) / 10, guess: { mood: k5(m('mood') - (n % 4 ? .7 : 0)), tens: k5(m('tens') + .2), sleep: k5(m('sleep') - (n % 2 ? .6 : 0)) } };
+    if (q) { o.nood = { a: q[0], c: q[1], r: q[2] }; [['gaf', 3], ['nam', 5], ['lig', 7]].forEach(([k, j]) => { if (q[j]) o[k] = q[j + en]; }); o.prog = { apapabel: q[9] }; }
+    else { const met = l.filter(d => d.tag?.includes('Tijd met anderen')).length, e = l.filter(d => d.x?.oeigenuur).length; o.nood = { a: e > 3 ? 3 : e > 1 ? 2 : 1, c: m('energy') > 3.2 ? 3 : 2, r: met > 2 ? 3 : met ? 2 : 1 }; if (n % 3) o.gaf = GAF[n % GAF.length][en]; if (n % 2) o.nam = NAM[n % NAM.length][en]; if (in_(w, week(38), week(27))) o.prog = { atuinhuis: een([1, 2, 3, 3]) }; }
   }
   for (let d = begin; d <= vandaag; d = add(d, 1)) if (add(d, 1).slice(8) === '01') {
-    const l = Array.from({ length: 14 }, (_, i) => days[add(d, -i)]).filter(Boolean); if (l.length < 7) continue; const m = l.reduce((a, x) => a + (x.mood + x.energy + 6 - x.tens) / 3, 0) / l.length;
-    months[d.slice(0, 7)] = { d: d.slice(0, 7) + '-01', waist: Math.round((84 + .5 * G()) * 2) / 2, who: { ...Object.fromEntries([...'abcde'].map(k => [k, Math.max(0, Math.min(5, Math.round(1.7 * (m - 1.4) + .5 * G())))])), on: d }, vlot: { w: m < 3.1 ? 1 : m < 3.7 ? 2 : 3, t: m < 2.9 ? 1 : m < 3.9 ? 2 : 3, o: m < 3.2 ? 1 : m < 3.5 ? 2 : 3 } };
+    const l = Array.from({ length: 14 }, (_, i) => days[add(d, -i)]).filter(Boolean); if (l.length < 7) continue; const m = gem(l.map(x => (x.mood + x.energy + 6 - x.tens) / 3)), na = d >= baas;
+    months[d.slice(0, 7)] = { d: d.slice(0, 7) + '-01', waist: Math.round((94 + .5 * G()) * 2) / 2, who: { ...Object.fromEntries([...'abcde'].map((k, i) => [k, k5(1.75 * (m - 1.35) - (i === 1 || i === 3 ? .4 : 0) + .4 * G())])), on: d }, vlot: { w: m > 3.1 ? 3 : 2, t: na ? m < 3.2 ? 1 : 2 : m > 3.5 ? 3 : 2, o: na ? m < 3 ? 1 : 2 : 3 } };
   }
   /* zorgen: [weken geleden, wat, kwam het uit, hoe ging het]. En een lijst van De laatste keer dat, met hoeveel dagen geleden */
-  const zorg = [[34, 'Dat het etentje met M. op ruzie uitloopt', 'That dinner with M. will end in a fight', 1], [27, 'Dat ik de verkeerde kleur kies voor de keuken', 'That I will pick the wrong colour for the kitchen', 2, 1], [22, 'Dat de vlucht wordt afgelast', 'That the flight will be cancelled', 1], [16, 'Dat T. vindt dat ik te weinig doe', 'That T. thinks I do too little', 1], [11, 'Dat de deadline niet haalbaar is', 'That the deadline is not realistic', 3, 1], [7, 'Dat oma niet meer thuis kan wonen', 'That grandma can no longer live at home', 1], [4, 'Dat mijn presentatie misloopt', 'That my presentation will go wrong', 1], [1, 'Dat het gesprek met mijn baas moeilijk wordt', 'That the talk with my boss will be difficult']]
-    .map(([n, a, b, uit, hoe], i) => ({ id: 'z' + i, t: taalI ? b : a, d: add(vandaag, -7 * n), op: add(vandaag, 14 - 7 * n), ...(uit ? { uit, ...(hoe ? { hoe } : {}), on: add(vandaag, 14 - 7 * n) } : {}) }));
-  const keer = [['Een oude vriend gebeld', 'Called an old friend', [310, 201, 92]], ['Iets voor het eerst gedaan', 'Did something for the first time', [289, 166, 47]], ['Hard gelachen', 'Laughed out loud', [240, 151, 88, 30, 6]], ['In zee gezwommen', 'Swam in the sea', [159]], ['Nee gezegd', 'Said no', [71, 26]]]
-    .map(([a, b, l], i) => ({ id: 'k' + i, t: taalI ? b : a, start: begin, l: l.map(n => add(vandaag, -n)).sort() }));
-  return { days, weeks, months, stappen, conf: { zorg, keer, seen: true, ik: ['Ik ben 36 en werk op kantoor. T. is een collega, L. een goede vriendin en M. mijn broer. Ik wil leren om vaker nee te zeggen.', 'I am 36 and work in an office. T. is a colleague, L. a good friend and M. my brother. I want to learn to say no more often.'][taalI], goal: 3, parts: { caf: [[begin]] }, trials: [proef], step: nu,
-    aims: [{ id: 'akeuken', t: ['De keuken schilderen', 'Paint the kitchen'][taalI], s: ['Zaterdag verf kiezen', 'Choose the paint on Saturday'][taalI], start: week(30), end: week(21), ok: true }, { id: 'atekenen', t: ['Elke week iets tekenen', 'Draw something every week'][taalI], s: ['Schetsboek op de keukentafel leggen', 'Put the sketchbook on the kitchen table'][taalI], start: week(12) }] } };
+  const zorg = [[30, 'Dat het tuinhuis nooit afraakt', 'That the shed will never be finished', 1], [18, 'Dat ze iemand anders kiezen als teamleider', 'That they will choose someone else as team leader', 1], [12, 'Dat ik geen goede teamleider ben', 'That I am not a good team leader', 1], [11, 'Dat we de offerte niet op tijd af krijgen', 'That we will not finish the tender in time', 1], [10, 'Dat K. weggaat omdat ik te weinig tijd heb', 'That K. will leave because I have too little time', 1], [9, 'Dat er een fout in de offerte staat', 'That there is a mistake in the tender', 2, 1], [8, 'Dat ik na de vrije dagen niet kan volgen', 'That I cannot keep up after my days off', 1], [6, 'Dat W. merkt dat K. beter presenteert', 'That W. will notice K. is better at presenting', 1], [4, 'Dat papa niet meer alleen kan wonen', 'That dad can no longer live alone', 1], [3, 'Dat ik de afsluiting op het werk niet haal', 'That I will not make the deadline at work', 1], [1, 'Dat het feest voor papa tegenvalt', 'That the party for dad will be a letdown']]
+    .map(([n, a, b, uit, hoe], i) => ({ id: 'z' + i, t: en ? b : a, d: add(vandaag, -7 * n), op: add(vandaag, 14 - 7 * n), ...(uit ? { uit, ...(hoe ? { hoe } : {}), on: add(vandaag, 14 - 7 * n) } : {}) }));
+  const keer = [['Papa gewoon bezocht, zonder reden', 'Visited dad for no reason', [315, 231, 133]], ['Met S. met z\'n tweeën weg', 'Out with S., just the two of us', [316, 246, 197]], ['Met B. iets gedaan buiten de padel', 'Did something with B. outside padel', [295, 212, 127]], ['Hulp gevraagd', 'Asked for help', [283]]]
+    .map(([a, b, l], i) => ({ id: 'k' + i, t: en ? b : a, start: begin, l: [...l.map(n => add(vandaag, -n)), ...(i === 3 ? [58, 59, 60, 65] : i === 2 ? [90] : []).map(n => add(start, n)).filter(d => d <= vandaag)].sort() }));
+  return { days, weeks, months, stappen, conf: { zorg, keer, seen: true, goal: 3, own: [{ id: 'oeigenuur', t: ['Een uur voor mezelf', 'An hour to myself'][en] }], parts: Object.fromEntries(Object.values(VINK).map(k => [k, [[begin]]])), trials: [proef], step: nu,
+    ik: ['Ik ben 41 en werk als planner bij een bouwbedrijf. Sinds een maand of 4 ben ik teamleider, daar was ik heel blij mee. S. is mijn vrouw, N. is 9 en E. is 6. B. is mijn oudste vriend, H. is mijn zus. Mijn moeder is 2 jaar geleden gestorven, papa woont alleen. K. zit in mijn team en W. is mijn baas. Ik ben een slechte slaper, waarschijnlijk door de koffie. Door de drukte op het werk ben ik thuis kortaf, en dat wil ik echt niet meer.', 'I am 41 and work as a planner at a construction company. I became team leader about 4 months ago and was very happy about it. S. is my wife, N. is 9 and E. is 6. B. is my oldest friend, H. is my sister. My mother died 2 years ago, dad lives alone. K. is on my team and W. is my boss. I am a bad sleeper, probably because of the coffee. Being busy at work makes me short with people at home, and I really do not want that any more.'][en],
+    aims: [{ id: 'atuinhuis', t: ['Het tuinhuis bouwen', 'Build the shed'][en], s: ['Zaterdag het hout bestellen', 'Order the wood on Saturday'][en], start: week(38), end: week(27), ok: true }, { id: 'apapabel', t: ['Elke week papa bellen', 'Call dad every week'][en], s: ['Op zondag na het eten', 'On Sunday after dinner'][en], start }] } };
 };
