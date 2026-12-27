@@ -122,6 +122,11 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
    * De laatste keer dat (`keerHtml`, `KEER`, `gele`, `keerJ`): hooguit 10 dingen, wat het langst geleden is bovenaan. Bewust zonder rood, doel of punten. Je ziet het terug bij Jaar.
    * Zorgen, de lijst en de 2 open vragen zijn eigen woorden: alleen met het dagboek mee in het verslag. De 3 antwoorden van het weekgesprek gaan altijd mee. Alles staat in de CSV.
    * Er staat geen zin uit onderzoek bij, want de bronnen waren hier niet te openen. Zet er pas een bij als je de studie zelf las (kandidaat voor zorgen: LaFreniere en Newman 2020, doi 10.1016/j.beth.2019.07.003).
+60. Klaar, nog te bekijken op een iPhone: dagen terugkijken, na een melding van de gebruiker over het voorbeeld van 1 jaar.
+   * De kaart van een dag (`dagK`, bij Week, Maand en Laatste 12 weken) toont alles van die dag: eerst wat je schreef, dan slaap tot en met de extra's (`dagD`). Met pijltjes naar de dag ervoor en erna (`kdn`), binnen de week of maand op het scherm. Een nieuw deel van je dag hoort dus ook in `dagD`.
+   * Vroeger zat die kaart bij Maand achter de tabs onderaan, en leek een tik niets te doen. Nu schuift het scherm na een tik op een bloem net genoeg op (`zieDag`). Test op 390 bij 797 pixels, zo hoog is het scherm vanaf het beginscherm.
+   * Een vorige dag die klaar is, opent bij Vandaag met dezelfde lijst ("Zo was deze dag"), met de kaartjes om aan te passen eronder.
+   * `sw.js` vernieuwt de app, `taal-en.js` en `voorbeeld.js` altijd samen, of geen van de 3. Vroeger bleef het voorbeeld 1 keer achter.
 
 ## Regels
 * Schrijf alle teksten in het Nederlands, kort en zonder streepjes, en zet de Engelse vertaling in `taal-en.js` (punt 48).

@@ -16,10 +16,13 @@ self.addEventListener('fetch', e => {
   const q = e.request, thuis = adres('./'), kaal = q.url.split(/[?#]/)[0];
   const sleutel = kaal === adres('index.html') ? thuis : kaal;
   if (q.method !== 'GET' || !BESTANDEN.some(p => adres(p) === sleutel)) return;
+  /* de app, de Engelse woorden en het voorbeeld horen bij elkaar: open je de app, dan worden ze samen vernieuwd, of geen van de 3.
+     Vroeger werd het voorbeeld pas vernieuwd als je het opende, en dan zag je nog 1 keer het oude */
+  const samen = sleutel === thuis ? ['./', 'taal-en.js', 'voorbeeld.js'].map(adres) : [sleutel];
   const nieuw = (async () => {
-    const r = await fetch(sleutel, { cache: 'no-cache' });
-    if (r.ok && !r.redirected) await (await caches.open(NAAM)).put(sleutel, r.clone());
-    return r;
+    const l = await Promise.all(samen.map(u => fetch(u, { cache: 'no-cache' })));
+    if (l.every(r => r.ok && !r.redirected)) { const c = await caches.open(NAAM); await Promise.all(l.map((r, i) => c.put(samen[i], r.clone()))); }
+    return l[0];
   })();
   e.waitUntil(nieuw.catch(() => {}));
   e.respondWith((async () => await (await caches.open(NAAM)).match(sleutel) || nieuw)());
