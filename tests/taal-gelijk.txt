@@ -47,6 +47,7 @@ none
 bed
 time
 theme
+keep
 mv
 split
 eat
