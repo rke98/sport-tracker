@@ -1733,7 +1733,7 @@ globalThis.WOORDEN = Object.assign(Object.create(null), {
 "Dit eet ik niet": "I do not eat this",
 "De app vraagt er dan niet naar.": "The app will then not ask about it.",
 "Aantal minuten": "Number of minutes",
-"Nog een keer {0}": "{0} once more",
+"Nog een keer {0}": "Once more: {0}",
 "Toegevoegd": "Added",
 "Gemiddeld over de maand": "Average over the month",
 "Je bord van deze maand": "Your plate this month",
