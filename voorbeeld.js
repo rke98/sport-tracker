@@ -195,40 +195,40 @@ globalThis.VOORBEELD = (vandaag, { add, wd, mon }, taal) => {
     if (tag.length) o.tag = tag; if (x.length) o.x = Object.fromEntries(x.map(k => [k, k === 'head' ? 1 : true])); if (+b[3]) o.con = +b[3]; if (m === 'x') o.rest = true; else o.mv = [{ t: SPORT[m[0]][0], min: +m.slice(1), z: SPORT[m[0]][1] }];
     if (T[1 + en]) o.note = T[1 + en]; if (T[3 + en]) { o.th = ['other']; o.tho = T[3 + en]; } else o.th = ['none']; if (T[5 + en]) o.keep = T[5 + en]; zet(d, o);
   });
-  /* het weekgesprek van de laatste 13 weken: eigen keuzes, lukte het, verbonden, wat gaf, wat kostte, wat liet ik liggen, papa gebeld */
+  /* het weekgesprek van de laatste 13 weken: eigen keuzes, lukte het, verbonden, wat gaf, wat kostte, papa gebeld */
   const GESPREK = [
-    [2, 2, 2, 'Padel met B.', 'Padel with B.', 'Mails in de avond', 'Emails in the evening', 'Papa bellen', 'Calling dad', 2],
-    [2, 2, 2, 'Het bos', 'The woods', '', '', 'Papa bellen', 'Calling dad', 1],
-    [1, 2, 1, 'Een namiddag in de garage', 'An afternoon in the garage', 'De offerte', 'The tender', 'Iets afspreken met B.', 'Meeting up with B.', 1],
-    [1, 2, 1, 'Lopen', 'Running', 'Vergaderingen tot laat', 'Meetings until late', 'Papa bellen', 'Calling dad', 1],
-    [1, 3, 1, 'Dat de offerte binnen is', 'That the tender is done', 'Het geroep thuis', 'The shouting at home', 'Een avond met S.', 'An evening with S.', 1],
-    [3, 3, 2, 'Vrije dagen', 'Days off', '', '', 'Iets afspreken met B.', 'Meeting up with B.', 2],
-    [2, 2, 2, 'Alleen fietsen', 'Cycling on my own', 'De avonden', 'The evenings', 'Een avond met S.', 'An evening with S.', 1],
-    [2, 3, 2, 'Lopen met K.', 'Running with K.', '', '', 'Papa bezoeken', 'Visiting dad', 2],
-    [1, 2, 3, 'Dat iedereen hielp', 'That everyone helped', 'De zorg om papa', 'Worrying about dad', '', '', 1],
-    [1, 2, 2, 'Dat B. me kwam halen', 'That B. came to pick me up', 'Alles tegelijk', 'Everything at once', '', '', 2],
-    [2, 2, 2, 'Praten met N.', 'Talking with N.', 'Te weinig slaap', 'Too little sleep', 'Een avond met S.', 'An evening with S.', 1],
-    [2, 2, 2, 'Het gesprek met S.', 'The talk with S.', 'De drukte op het werk', 'How busy work was', 'De belastingbrief', 'The tax letter', 2],
-    [2, 2, 3, 'Dat iedereen iets meebracht', 'That everyone brought something', 'Alles zelf willen doen', 'Wanting to do everything myself', '', '', 1]];
+    [2, 2, 2, 'Padel met B.', 'Padel with B.', 'Mails in de avond', 'Emails in the evening', 2],
+    [2, 2, 2, 'Het bos', 'The woods', '', '', 1],
+    [1, 2, 1, 'Een namiddag in de garage', 'An afternoon in the garage', 'De offerte', 'The tender', 1],
+    [1, 2, 1, 'Lopen', 'Running', 'Vergaderingen tot laat', 'Meetings until late', 1],
+    [1, 3, 1, 'Dat de offerte binnen is', 'That the tender is done', 'Het geroep thuis', 'The shouting at home', 1],
+    [3, 3, 2, 'Vrije dagen', 'Days off', '', '', 2],
+    [2, 2, 2, 'Alleen fietsen', 'Cycling on my own', 'De avonden', 'The evenings', 1],
+    [2, 3, 2, 'Lopen met K.', 'Running with K.', '', '', 2],
+    [1, 2, 3, 'Dat iedereen hielp', 'That everyone helped', 'De zorg om papa', 'Worrying about dad', 1],
+    [1, 2, 2, 'Dat B. me kwam halen', 'That B. came to pick me up', 'Alles tegelijk', 'Everything at once', 2],
+    [2, 2, 2, 'Praten met N.', 'Talking with N.', 'Te weinig slaap', 'Too little sleep', 1],
+    [2, 2, 2, 'Het gesprek met S.', 'The talk with S.', 'De drukte op het werk', 'How busy work was', 2],
+    [2, 2, 3, 'Dat iedereen iets meebracht', 'That everyone brought something', 'Alles zelf willen doen', 'Wanting to do everything myself', 1]];
   const GAF = [['Padel', 'Padel'], ['Een avond met een boek', 'An evening with a book'], ['Werken aan het tuinhuis', 'Working on the shed'], ['Tijd met S.', 'Time with S.'], ['Buiten met de kinderen', 'Outside with the children'], ['Op tijd in bed', 'Going to bed on time']], NAM = [['Te veel vergaderingen', 'Too many meetings'], ['Een slechte nacht', 'A bad night'], ['Het verkeer', 'Traffic'], ['Kinderen die niet willen slapen', 'Children who will not sleep']];
   let n = 0;
   for (let w = mon(begin); add(w, 6) <= vandaag; w = add(w, 7)) {
     const l = [0, 1, 2, 3, 4, 5, 6].map(i => days[add(w, i)]).filter(Boolean); if (l.length < 4) continue; const m = k => gem(l.map(d => d[k])), i = Math.round((Date.parse(w) - Date.parse(start)) / 6048e5), q = i >= 0 ? GESPREK[i] : null; n++;
     /* hij schat zijn week meestal zwaarder dan ze was */
     const o = weeks[w] = { d: w, weight: Math.round((84.4 + (q ? .3 : 0) + .3 * G()) * 10) / 10, guess: { mood: k5(m('mood') - (n % 4 ? .7 : 0)), tens: k5(m('tens') + .2), sleep: k5(m('sleep') - (n % 2 ? .6 : 0)) } };
-    if (q) { o.nood = { a: q[0], c: q[1], r: q[2] }; [['gaf', 3], ['nam', 5], ['lig', 7]].forEach(([k, j]) => { if (q[j]) o[k] = q[j + en]; }); o.prog = { apapabel: q[9] }; }
+    if (q) { o.nood = { a: q[0], c: q[1], r: q[2] }; [['gaf', 3], ['nam', 5]].forEach(([k, j]) => { if (q[j]) o[k] = q[j + en]; }); o.prog = { apapabel: q[7] }; }
     else { const met = l.filter(d => d.tag?.includes('Tijd met anderen')).length, e = l.filter(d => d.x?.oeigenuur).length; o.nood = { a: e > 3 ? 3 : e > 1 ? 2 : 1, c: m('energy') > 3.2 ? 3 : 2, r: met > 2 ? 3 : met ? 2 : 1 }; if (n % 3) o.gaf = GAF[n % GAF.length][en]; if (n % 2) o.nam = NAM[n % NAM.length][en]; if (in_(w, week(38), week(27))) o.prog = { atuinhuis: een([1, 2, 3, 3]) }; }
   }
   for (let d = begin; d <= vandaag; d = add(d, 1)) if (add(d, 1).slice(8) === '01') {
     const l = Array.from({ length: 14 }, (_, i) => days[add(d, -i)]).filter(Boolean); if (l.length < 7) continue; const m = gem(l.map(x => (x.mood + x.energy + 6 - x.tens) / 3)), na = d >= baas;
-    months[d.slice(0, 7)] = { d: d.slice(0, 7) + '-01', waist: Math.round((94 + .5 * G()) * 2) / 2, who: { ...Object.fromEntries([...'abcde'].map((k, i) => [k, k5(1.75 * (m - 1.35) - (i === 1 || i === 3 ? .4 : 0) + .4 * G())])), on: d }, vlot: { w: m > 3.1 ? 3 : 2, t: na ? m < 3.2 ? 1 : 2 : m > 3.5 ? 3 : 2, o: na ? m < 3 ? 1 : 2 : 3 } };
+    months[d.slice(0, 7)] = { d: d.slice(0, 7) + '-01', waist: Math.round((94 + .5 * G()) * 2) / 2, who: { ...Object.fromEntries([...'abcde'].map((k, i) => [k, k5(1.75 * (m - 1.35) - (i === 1 || i === 3 ? .4 : 0) + .4 * G())])), on: d }, kon: m > 3.4 ? 1 : m > 2.9 ? 2 : 3 };
   }
   /* zorgen: [weken geleden, wat, kwam het uit, hoe ging het]. En een lijst van De laatste keer dat, met hoeveel dagen geleden */
   const zorg = [[30, 'Dat het tuinhuis nooit afraakt', 'That the shed will never be finished', 1], [18, 'Dat ze iemand anders kiezen als teamleider', 'That they will choose someone else as team leader', 1], [12, 'Dat ik geen goede teamleider ben', 'That I am not a good team leader', 1], [11, 'Dat we de offerte niet op tijd af krijgen', 'That we will not finish the tender in time', 1], [10, 'Dat K. weggaat omdat ik te weinig tijd heb', 'That K. will leave because I have too little time', 1], [9, 'Dat er een fout in de offerte staat', 'That there is a mistake in the tender', 2, 1], [8, 'Dat ik na de vrije dagen niet kan volgen', 'That I cannot keep up after my days off', 1], [6, 'Dat W. merkt dat K. beter presenteert', 'That W. will notice K. is better at presenting', 1], [4, 'Dat papa niet meer alleen kan wonen', 'That dad can no longer live alone', 1], [3, 'Dat ik de afsluiting op het werk niet haal', 'That I will not make the deadline at work', 1], [1, 'Dat het feest voor papa tegenvalt', 'That the party for dad will be a letdown']]
     .map(([n, a, b, uit, hoe], i) => ({ id: 'z' + i, t: en ? b : a, d: add(vandaag, -7 * n), op: add(vandaag, 14 - 7 * n), ...(uit ? { uit, ...(hoe ? { hoe } : {}), on: add(vandaag, 14 - 7 * n) } : {}) }));
   const keer = [['Papa gewoon bezocht, zonder reden', 'Visited dad for no reason', [315, 231, 133]], ['Met S. met z\'n tweeën weg', 'Out with S., just the two of us', [316, 246, 197]], ['Met B. iets gedaan buiten de padel', 'Did something with B. outside padel', [295, 212, 127]], ['Hulp gevraagd', 'Asked for help', [283]]]
     .map(([a, b, l], i) => ({ id: 'k' + i, t: en ? b : a, start: begin, l: [...l.map(n => add(vandaag, -n)), ...(i === 3 ? [58, 59, 60, 65] : i === 2 ? [90] : []).map(n => add(start, n)).filter(d => d <= vandaag)].sort() }));
-  return { days, weeks, months, stappen, conf: { zorg, keer, seen: true, goal: 3, own: [{ id: 'oeigenuur', t: ['Een uur voor mezelf', 'An hour to myself'][en] }], parts: Object.fromEntries(Object.values(VINK).map(k => [k, [[begin]]])), trials: [proef], step: nu,
+  return { days, weeks, months, stappen, conf: { zorg, keer, groot: [[add(vandaag, -735), 'Mama gestorven', 'Mum died'], [baas, 'Teamleider geworden', 'Became team leader']].map(([d, a, b], i) => ({ id: 'g' + i, d, t: en ? b : a })), seen: true, goal: 3, own: [{ id: 'oeigenuur', t: ['Een uur voor mezelf', 'An hour to myself'][en] }], parts: Object.fromEntries(Object.values(VINK).map(k => [k, [[begin]]])), trials: [proef], step: nu,
     ik: ['Ik ben 41 en werk als planner bij een bouwbedrijf. Sinds een maand of 4 ben ik teamleider, daar was ik heel blij mee. S. is mijn vrouw, N. is 9 en E. is 6. B. is mijn oudste vriend, H. is mijn zus. Mijn moeder is 2 jaar geleden gestorven, papa woont alleen. K. zit in mijn team en W. is mijn baas. Ik ben een slechte slaper, waarschijnlijk door de koffie. Door de drukte op het werk ben ik thuis kortaf, en dat wil ik echt niet meer.', 'I am 41 and work as a planner at a construction company. I became team leader about 4 months ago and was very happy about it. S. is my wife, N. is 9 and E. is 6. B. is my oldest friend, H. is my sister. My mother died 2 years ago, dad lives alone. K. is on my team and W. is my boss. I am a bad sleeper, probably because of the coffee. Being busy at work makes me short with people at home, and I really do not want that any more.'][en],
     aims: [{ id: 'atuinhuis', t: ['Het tuinhuis bouwen', 'Build the shed'][en], s: ['Zaterdag het hout bestellen', 'Order the wood on Saturday'][en], start: week(38), end: week(27), ok: true }, { id: 'apapabel', t: ['Elke week papa bellen', 'Call dad every week'][en], s: ['Op zondag na het eten', 'On Sunday after dinner'][en], start }] } };
 };
