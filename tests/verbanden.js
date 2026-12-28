@@ -35,8 +35,8 @@ let ooit = 0, vroeger = 0, keer = 0, aantal = 0; const wat = {};
 for (let i = 0; i < N; i++) {
   persoon(i % 2, 0); let gezien = false, los = false;
   for (let m = 1; m <= 12; m++) {
-    const r = na(m), fout = r.L.length > 0; aantal = Math.max(aantal, r.n);
-    if (fout) { keer++; gezien = true; r.L.forEach(x => wat[x.vraag] = (wat[x.vraag] || 0) + 1); }
+    const r = na(m), alle = [...r.L, ...r.Z], fout = alle.length > 0; aantal = Math.max(aantal, r.n);
+    if (fout) { keer++; gezien = true; alle.forEach(x => wat[x.vraag] = (wat[x.vraag] || 0) + 1); }
     if (r.G.some(x => x.st === 'ja' || x.st === 'wacht')) los = true;
   }
   ooit += gezien; vroeger += los;
