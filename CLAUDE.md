@@ -5,7 +5,7 @@ Heette eerst Sport tracker. De opslag, de cache en de backup heten van binnen no
 Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, met een dagboek. Eén gebruiker, op een iPhone, geopend vanaf het beginscherm (Safari, "Zet op beginscherm").
 
 ## Doel
-* Bewustwording, geen exacte wetenschap. Punt 65 is de laatste grote ronde: staat er in een ouder punt iets anders, dan geldt punt 65.
+* Bewustwording, geen exacte wetenschap. Punt 65 en 66 zijn de laatste rondes: staat er in een ouder punt iets anders, dan gelden die.
 * Invullen kost hooguit 1 minuut per dag. Elke nieuwe vraag moet haar tijd waard zijn.
 * De app werkt zonder Claude, zonder account en zonder internet.
 
@@ -31,7 +31,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 6. Klaar: stemming, spanning en dagboek. Het oude vinkje "Veel stress" wordt bij het laden spanning 4 (`old`).
 7. Klaar: wachtwoord op de backup (`lock`, `unlock`, `askPw`). Backup versie 2 is versie 1 met een slot eromheen; versie 1 zonder wachtwoord moet blijven werken. Het wachtwoord wordt nergens bewaard. De CSV heeft geen wachtwoord.
 8. Klaar: "Wat hangt samen" kijkt ook naar stemming en spanning.
-9. Klaar: signalen (`signals`, `blind`, `guessing`) en onderzoek erbij (punt 23). Laatste 14 dagen tegenover de 10 weken ervoor. `LIM` is met verzonnen dagen afgesteld op 1 tot 2 valse meldingen per jaar. Geen diagnose. Zet alleen onderzoek in de app dat je hebt nagekeken, met een link.
+9. Klaar: signalen (`signals`, `blind`, `guessing`). Laatste 14 dagen tegenover de 10 weken ervoor. `LIM` is met verzonnen dagen afgesteld op 1 tot 2 valse meldingen per jaar. Geen diagnose. Zet alleen onderzoek in de app dat je hebt nagekeken, met een link.
 10. Klaar: proef op jezelf (`TRIALS`, `trialRes`, `trialHtml`). Gelote weken of dagen met en zonder (punt 65), 1 hoofdvraag vooraf, geen tussenstanden. `ZT` is met verzonnen proeven afgesteld op hooguit ongeveer 5% valse uitslagen. Verschillen de proefweken en de gewone weken minder dan 25 procentpunt, dan is er geen uitslag. Lukt het nu al bijna elke dag, dan zegt de app vooraf dat een uitslag niet waarschijnlijk is (`proefK`).
 11. Klaar: Maand vernieuwd. Persoonlijke doelen (`aims`, `aimHtml`, `aimEnd`), hooguit 3 tegelijk, met elke week 1 tik per doel. Doelen gaan net als het dagboek alleen mee in het verslag als de gebruiker daarvoor kiest.
 12. Vernieuwd in punt 62: verslag voor AI met vaste vragen (`RULES`, `known`, `talkHtml`). Dagboek en doelen gaan alleen mee als de gebruiker daarvoor kiest. Tijdens een proef vraagt het verslag om geen tussenstand.
@@ -45,8 +45,8 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
 20. Klaar: belasting per week, minuten maal zwaarte (`belast`, `loads`, `loadHtml`), en "Per dag van de week" (`weekdays`, `wdHtml`) met dezelfde toets als bij Verbanden, over een half jaar.
 21. Klaar: zoeken in je dagboek (`zoek`, `kaal`), onderaan bij Dag. Overzicht korter: "Hoe vaak?" toont er 5, "Werk en vrij" staat bij Verbanden.
 22. Klaar: nieuw uiterlijk. Alles staat in rijen die je uitklapt: `vouw` en `lijst` (Dag ziet er anders uit, zie punt 55). De bloem (`bloem`, `blad`, `tuin`) toont je dag: 1 blad per deel, van een klein knopje (slecht) tot een vol blad (top). Geef elke tekening een vaste maat, anders blaast de iPhone ze op. De koppen (`kop`) tonen geen stand van zaken, wel het jaartal. Kleuren `--c1` tot `--c5` horen bij slaap, energie, gevoel, bewegen en eten, en zijn nagerekend op kleurenblindheid. `KL` geeft elke rij een kleur via haar icoon.
-23. Klaar: onderzoek in 1 zin (`STUDIES`, `wet`, `WK`, `SW`). Bij een verband, stap, signaal, proef, je belasting en het dagboek staat 1 zin uit onderzoek met 1 link. De vroegere lijst "Wat zegt onderzoek?" met 45 onderwerpen is weg, want bijna niemand leest die (staat nog in git, voor december 2026). `STUDIES` heeft per onderdeel: [zin, bron, link]. De link ondersteunt precies die zin, liefst een overzicht van veel studies. Spreken studies elkaar tegen of is er weinig bekend, dan zegt de zin dat, zonder advies. `WK` verwijst een onderdeel zonder eigen zin door. Een nieuw vinkje krijgt ook een zin, nagekeken en met een link. Kijk elke bron na op de lijst van Retraction Watch (laatst: december 2026, geen treffers). De richtlijnen voor bewegen en eten staan met hun link bij Opties, Over Howday.
-24. Klaar: zekerheid tonen. Elk verband klapt open met het aantal dagen, de marge (`zeker`), hoe er vergeleken is en het onderzoek. "Wat keek de app na?" toont ook wat niets opleverde. Klachten worden vergeleken met mogelijke oorzaken (`KF`). Woorden als beter of minder in week en overzicht alleen als `anders` dat toelaat.
+23. Vervangen door punt 66: onderzoek in 1 zin bij elk verband, elk signaal en elke proef. `STUDIES` en `wet` bestaan nog alleen voor een stap die uit onderzoek komt. De oude lijst staat in git. De richtlijnen voor bewegen en eten staan met hun link bij Opties, Over Howday.
+24. Klaar: zekerheid tonen. Elk verband klapt open met het aantal dagen, de marge (`zeker`) en hoe er vergeleken is. "Wat keek de app na?" toont ook wat niets opleverde. Klachten worden vergeleken met mogelijke oorzaken (`KF`). Woorden als beter of minder in week en overzicht alleen als `anders` dat toelaat.
 25. Klaar: een lopende proef verklapt zichzelf niet. `links`, `signals`, `blind`, `known` en de weekschatting slaan de hoofdvraag over (`hid`). Alleen de melding dat je stemming al een tijd laag is blijft altijd staan, voor de veiligheid.
 26. Klaar: eigen proef (`ownTrial`, `EL`, `tOf`) met elk vinkje uit Gewoontes, Leven of van jezelf, 6, 8 of 12 weken. Niet met medicatie, roken of klachten.
 27. Klaar: uitleg bij de start (`UIT`, `startHtml`), ook bij Opties. Tot 4 uur 's nachts hoort bij de dag ervoor (`today`). 's Ochtends is alleen slaap genoeg (`ochtend`). Alles wissen bij Opties (`wisja`).
@@ -85,7 +85,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
    * Week: 7 bloemen in een vaas (`boeket`, `BKT`), Maand: `tuin`. Tik op een dag (`kd`, `U.kd`, `kiesD`) en de kaart eronder (`dagK`) toont die dag, met een knop om hem te openen. Moet je eerst je week raden, dan staat er geen boeket.
    * Jaar (`V.jaar`, `jaarT`, `maandV`): hoe hoger de bloem, hoe beter die maand voelde (van 1,5 tot 4,5). Beste en Zwaarste staan er alleen als `jaar` ze geeft, dus als het geen toeval is.
    * Toen en nu (`toenNu`, `toenT`, `toenHtml`): de bloem van deze maand met een stippellijn voor vorige maand, uit `mrep`. Heeft deze maand nog geen 7 dagen, dan de maand ervoor. De hoofdvraag van een lopende proef heeft geen blad.
-   * Verbanden (`vbS`, `vbL`, `kortV`, `STD`): in bloei is duidelijk (`links`), in de knop is een indruk vanaf 75%, pas gezaaid vanaf 50%. Tik op een verband (`U.vb`, `verbHtml`) en je ziet 2 bloemen naast elkaar, met de zekerheid en het onderzoek. Aan het rekenen is niets veranderd.
+   * Verbanden (`vbS`, `vbL`, `kortV`, `STD`): in bloei is duidelijk (`links`), in de knop is een indruk vanaf 75%, pas gezaaid vanaf 50%. Tik op een verband (`U.vb`, `verbHtml`) en je ziet 2 bloemen naast elkaar, met de zekerheid. Aan het rekenen is niets veranderd.
    * Verslag (`talkHtml`): zie punt 64.
    * Tekeningen in de kop staan in `.tek`, met `--h` (hoogte) en `--r` (breedte gedeeld door hoogte). Het witte vel schuift er 26 pixels over, zet daar dus niets belangrijks.
    * Beslist: het antwoord van AI komt niet terug in de app.
@@ -178,6 +178,15 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
    * Rapport voor AI: bovenaan staat dat een AI geen rapport maakt als ik schrijf dat ik niet meer wil leven, met de hulplijn (`NOODR`). Laat dat bovenaan staan. Houdt stand mag alleen bij 15 dagen per groep en een halve punt verschil in elke helft. Met minder dan 45 dagen: 2 tot 3 bladzijden en hooguit 1 vondst. Kopiëren kan vanaf 14 dagen. De bladzijde om te delen maakt een AI alleen op vraag. Grote veranderingen gaan zonder dagboek alleen met hun datum mee.
    * `tests/toeval.js` werkt ook zonder argumenten. De uitleg staat bovenaan in het bestand.
    * Hier niet te doen: toestemming van de WHO om de WHO 5 in een app in de App Store te gebruiken, advies van een jurist over medische hulpmiddelen, een psycholoog die de teksten bij een zware tijd nakijkt, accounts, een automatische backup, eigen meldingen en Apple Health.
+
+66. Klaar, nog te bekijken op een iPhone: verbanden die iets nieuws zeggen, gevraagd door de gebruiker in december 2026. Die vond de verbanden te voor de hand liggend, en de gekozen studies weinig waard omdat andere ze kunnen tegenspreken.
+   * Wat bijna iedereen kan raden (`LOG`, `logisch`: beter slapen en meer energie, werken en meer spanning) staat bij Verbanden dichtgeklapt onder Wat je wellicht al wist (`wist`), het grootste verschil eerst, en komt nooit op Vandaag. Komt er een vergelijking bij in `verbanden`, zet ze dan ook in `LOG` of `VERW` als de uitkomst te raden is.
+   * Nieuw is Minder dan je zou denken (`VERW`, `minder`): wat veel mensen verwachten, maar bij jou hooguit een halve punt verschil geeft (`st` klein). Nagerekend: een echt verschil van 0,7 punt staat er in 1 van 239 gevallen toch in, een van 0,5 punt in 8%. Er staat bij dat dit niet over je gezondheid gaat, laat dat staan. Gaat iets de andere kant op dan verwacht (`tegen`), dan zegt het scherm dat.
+   * Op het scherm van 1 verband staan de uitzonderingen (`uit`): op hoeveel mindere dagen het toch goed ging, met de vraag wat er toen anders was.
+   * In de eerste 60 ingevulde dagen staat een eerste indruk er pas vanaf 70% (`drem`), daarna vanaf 50%. Bij 39 verzonnen gebruikers klopte in de eerste 2 maanden maar 4 van 16 indrukken rond 50 tot 60%.
+   * Beslist: geen studies meer bij verbanden, signalen, proeven, belasting en dagboek. Alleen een stap die nog niet uit je eigen dagen komt, toont haar bron, met erbij dat een andere studie iets anders kan vinden. In de tekst voor AI staan geen studies meer, alleen de richtlijnen. Een AI zoekt ze zelf op, ook studies die iets anders vinden, en anders laat ze onderzoek weg.
+   * Wat gekozen is, heeft een tint en een rand (`.on`), zonder vinkje op de hoek. De namen rond de bloem bij Overzicht staan elk even ver van de punt van haar blad (`toenT`).
+   * Aan het rekenen (`verbanden`, `links`, `kans`) is niets veranderd: `tests/verbanden.js` geeft precies hetzelfde als ervoor.
 
 ## Regels
 * Schrijf alle teksten in het Nederlands, kort en zonder streepjes, en zet de Engelse vertaling in `taal-en.js` (punt 48).
