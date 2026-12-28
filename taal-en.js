@@ -1817,4 +1817,5 @@ globalThis.WOORDEN = Object.assign(Object.create(null), {
 "Het gaat over {0} tot {1}, met {2} van {3} dagen ingevuld.": "It covers {0} to {1}, with {2} of {3} days filled in.",
 "Oudere cijfers in de gegevens zijn er om te vergelijken.": "Older numbers in the data are there for comparison.",
 "Daarna krijgt elke vondst een eigen stuk. De kop is de vondst zelf. Toon wat je zag met datums en aantallen, 1 grafiek, en wat er nog achter kan zitten. Zeg in 1 zin hoe zeker het is: op hoeveel dagen het steunt, en wat je verwacht als ik het nog eens 3 maanden bijhoud.": "Then every finding gets its own part. The heading is the finding itself. Show what you saw with dates and counts, 1 chart, and what else could be behind it. Say in 1 sentence how certain it is: how many days it rests on, and what you expect if I keep track for another 3 months.",
+"1 keer": "1 time",
 });
