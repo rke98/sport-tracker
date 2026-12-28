@@ -163,7 +163,9 @@ globalThis.VOORBEELD = (vandaag, { add, wd, mon }, taal) => {
   const proef = { k: 'caf', q: 'sleep', ja: false, t: ['Cafeïne na 14 uur', 'Caffeine after 2 pm'][en], start: week(33), plan: 'ABBAAB' }, nu = { k: 'bed', y: 'sleep', n: 5, r: .4, start: week(2), ronde: 1 };
   const in_ = (d, a, b) => d >= a && d <= b, weg = d => in_(d, add(week(23), 5), add(week(21), 6)), ziek = d => in_(d, add(week(41), 1), add(week(41), 3)), pw = d => { const i = Math.floor(Math.round((Date.parse(d) - Date.parse(proef.start)) / 864e5) / 7); return i >= 0 && i < 6 ? proef.plan[i] : ''; };
   const days = {}, weeks = {}, months = {};
-  const zet = (d, o) => { days[d] = { d, vk: true, ...o, bed: +o.tb.slice(0, 2) < 12 ? 3 : o.tb >= '23:00' ? 2 : 1 }; };
+  /* hoelang hij wakker lag volgt uit hoe hij sliep, met wat afwisseling. Geen toeval, anders verschuift de rest van het voorbeeld */
+  const wakker = (d, s) => { const j = Math.abs(Math.round((Date.parse(d) - Date.parse(start)) / 864e5)); return [4, j % 3 ? 3 : 4, j % 4 ? 2 : 3, j % 3 ? 1 : 2, 1][s - 1]; };
+  const zet = (d, o) => { days[d] = { d, vk: true, wak: wakker(d, o.sleep), ...o, bed: +o.tb.slice(0, 2) < 12 ? 3 : o.tb >= '23:00' ? 2 : 1 }; };
   /* de maanden ervoor. De nacht hangt af van de avond ervoor, en ruzie van de nacht */
   const vrg = VROEGER.map((t, i) => [t[0], t[1], t[2], i, t[3]]), op = new Set(); let g = { eigen: 1, tens: 2 }, traag = 0, vorige = -9, houd = 0, wg = 0;
   for (let i = 0, d = begin; d < start; d = add(d, 1), i++) {
