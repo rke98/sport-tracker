@@ -9,7 +9,7 @@ module.exports = function laad(namen) {
   const niets = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : niets(), apply: () => niets(), set: () => true });
   const klok = { nu: +new Date(2026, 11, 31, 20) };
   class Datum extends Date { constructor(...a) { a.length ? super(...a) : super(klok.nu); } static now() { return klok.nu; } }
-  const c = { document: { getElementById: niets, querySelector: niets, addEventListener() {}, body: {}, documentElement: niets() }, navigator: {}, addEventListener() {}, location: { hash: '' }, history: {}, matchMedia: () => ({}), setTimeout() {}, clearTimeout() {}, queueMicrotask() {}, crypto: {}, console, Date: Datum };
+  const c = { document: { getElementById: niets, querySelector: niets, addEventListener() {}, body: {}, documentElement: niets() }, navigator: {}, addEventListener() {}, location: { hash: '' }, history: {}, matchMedia: () => ({}), setTimeout() {}, setInterval() {}, clearTimeout() {}, queueMicrotask() {}, crypto: {}, console, Date: Datum };
   vm.createContext(c);
   vm.runInContext(`(()=>{${s}\nglobalThis.App={S,vers(){QC=null},${namen}}})()`, c);
   /* dag: op welke dag (jaar, maand, dag) opent de app? */
