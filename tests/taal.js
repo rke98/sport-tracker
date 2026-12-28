@@ -52,8 +52,9 @@ if (require.main === module) {
   const W = globalThis.WOORDEN, gaten = t => [...new Set(t.match(/\{\d\}/g) || [])].sort().join();
   /* ids en woorden die in beide talen gelijk zijn */
   const gelijk = new Set(fs.readFileSync(path.join(__dirname, 'taal-gelijk.txt'), 'utf8').split('\n').filter(Boolean));
-  const mist = [...nodig].filter(k => !(k in W) && !gelijk.has(k)), over = Object.keys(W).filter(k => !nodig.has(k)), fout = Object.keys(W).filter(k => gaten(k) !== gaten(W[k])), streep = Object.keys(W).filter(k => /[-–—]/.test(W[k]));
-  for (const [naam, l] of [['Nog niet vertaald', mist], ['Niet meer gebruikt', over], ['Een gat ontbreekt', fout], ['Met een streepje', streep]]) { console.log(naam + ': ' + l.length); l.forEach(k => console.log('  ' + k)); }
+  const keer = {}; for (const m of fs.readFileSync(path.join(map, 'taal-en.js'), 'utf8').matchAll(/^("(?:[^"\\]|\\.)*"): /gm)) keer[m[1]] = (keer[m[1]] || 0) + 1;
+  const dubbel = Object.keys(keer).filter(k => keer[k] > 1), mist = [...nodig].filter(k => !(k in W) && !gelijk.has(k)), over = Object.keys(W).filter(k => !nodig.has(k)), fout = Object.keys(W).filter(k => gaten(k) !== gaten(W[k])), streep = Object.keys(W).filter(k => /[-–—]/.test(W[k]));
+  for (const [naam, l] of [['Nog niet vertaald', mist], ['Niet meer gebruikt', over], ['Een gat ontbreekt', fout], ['Staat er dubbel', dubbel], ['Met een streepje', streep]]) { console.log(naam + ': ' + l.length); l.forEach(k => console.log('  ' + k)); }
   console.log(nodig.size + ' teksten nagekeken');
-  process.exit(mist.length || fout.length ? 1 : 0);
+  process.exit(mist.length || fout.length || dubbel.length ? 1 : 0);
 }
