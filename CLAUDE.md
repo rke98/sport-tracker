@@ -53,7 +53,7 @@ Alles staat in IndexedDB `sport-tracker` (`load`, `save`, `flush`, `put`). Herno
 * **`S.weeks["2026-12-21"]`** (sleutel is de maandag): weight, prog (per doel 1 tot 3), guess (geschatte mood, tens, sleep, of skip), nood (weekvragen a, c, r), gaf en nam (wat energie gaf en kostte)
 * **`S.months["2026-12"]`**: waist, shoulder, chest, arm, thigh, photo, kon (dagen dat iets niet lukte, 1 tot 4)
 * **`S.conf`**
-  * Instellingen: goal, seen, land, lang, her (herinnering), hq, bkl, wil (je eigen vraag: energy, sleep, tens of mood), inv (wanneer je invult: 1 's avonds, 2 's ochtends over gisteren, 3 wisselt), rust (even geen doelen), nietgw (vergeten dagen waar Laat maar op stond), nee (wat je nooit eet), parts (per onderdeel de perioden dat het aan stond), own (eigen extra's)
+  * Instellingen: goal, seen, land, lang, her (herinnering), hq, bkl, wil (je eigen vraag: energy, sleep, tens of mood), inv (wanneer je invult: 1 's avonds, 2 's ochtends over gisteren, 3 wisselt), rust (even geen doelen), nietgw (vergeten dagen waar Laat maar op stond), hoe (hoe vaak je iets al doet, per proef, 1 tot 3), pnee (sinds wanneer geen voorstel voor een proef), nee (wat je nooit eet), parts (per onderdeel de perioden dat het aan stond), own (eigen extra's)
   * Doelen en stap: aims, step, steps, nostep. Proef: trial, trials
   * Eigen woorden: ik (over mij), mee (uit gesprekken met AI), zorg, keer, groot. Voor de stip en de zin over stilvallen: sig, stil
 * **Oud, niet meer gevraagd, blijft in de backup, en behalve who ook in de CSV:** dag eat, foc, food.free; week focus, fit, lig; maand who (WHO 5, punt 71), vlot, fit, push, pull, plank, rhr; conf free en kort. Een oud vinkje Veel stress wordt spanning 4 (`old`).
@@ -72,7 +72,7 @@ Zo lees je gegevens:
 * Komt er een vergelijking bij in `verbanden`, zet ze dan in `LOG` (te raden) of `VERW` (verwacht) als dat zo is.
 * Woorden als beter, minder, beste en zwaarste staan er alleen als het verschil groter is dan toeval (`anders`, `woord`, `jaar`, `mrep`).
 * Een lopende proef verklapt zichzelf niet: `hid()` geeft de hoofdvraag, en die blijft weg uit elk cijfer, verband, signaal, rapport en uit de tekst voor AI. Enige uitzondering is de melding dat je stemming al lang laag is.
-* Een proef: `TRIALS`, `ownTrial`, `trialRes`, `trialHtml`. Loten per dag (`PD`) of per week, start op maandag, 1 hoofdvraag vooraf, geen tussenstand. Alcohol wordt nooit per dag geloot. Geen eigen proef met medicatie, roken of klachten.
+* Een proef: `TRIALS`, `ownTrial`, `trialRes`, `trialHtml` (eigen scherm, `U.vb` is dan `proef`), `uitsHtml` (de uitslag), `prfV` (het voorstel). Loten per dag (`PD`) of per week, start op maandag, 1 hoofdvraag vooraf, geen tussenstand. Alcohol wordt nooit per dag geloot. Geen eigen proef met medicatie, roken of klachten.
 * Een stap (`STAP`, `stapKies`): 1 tegelijk, 4 weken, ongeveer 1 dag per week meer dan nu, niet tijdens een proef, geen beweging bij ziekte of pijn. 7 lege dagen is stilstand (`stapGat`), geen uitslag.
 * Zwaar bewegen telt dubbel en licht (z 3) telt niet voor de 150 minuten. Fastfood telt dubbel (`good`), dat is een keuze van de app.
 * Overdag slapen (`dagslaap`) telt niet mee bij bedtijden. De week begint overal op maandag. In de Golfstaten is het weekend vrijdag en zaterdag (`isWe`).
@@ -125,7 +125,7 @@ Deze keuzes gelden tot de gebruiker ze zelf verandert.
 * Doe 1 stap per keer. Leg in gewone taal uit wat je veranderde en hoe de gebruiker het test.
 
 ## Testen
-* Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js` en `node tests/tijdzone.js`. Alle 3 geven 0 fouten. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`. Verander je wat een dag laat meetellen, dan ook `node tests/gewoon.js`.
+* Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js` en `node tests/tijdzone.js`. Alle 3 geven 0 fouten. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`. Verander je wat een dag laat meetellen, dan ook `node tests/gewoon.js`. Raak je de proef aan, dan ook `node tests/proef.js`.
 * `node tests/verbanden.js 60` en `node tests/kans.js 60` geven voor en na precies hetzelfde.
 * Open de app met Playwright op 390 bij 797, met `timezoneId` Europe/Brussels. Vul in, herlaad en kijk of alles er nog staat. Test ook een oude backup.
 
@@ -143,3 +143,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 72. Opdracht 3: je eigen vraag (`conf.wil`, `VRG`), te kiezen bij de start of bij Opties. Ze stuurt de kaarten op dag 3, 5, 7 en 14, de eerste zin van het weekrapport, de volgorde van `eerst` en staat in de tekst voor AI. Lees ze met `wil()`: die zwijgt zolang een proef over hetzelfde loopt. De kaarten zeggen alleen wat er gebeurde (`vrgZ`, `vrgF`), met hoe vaak het in het geheel zo was, nooit een oorzaak. Bij slaap telt de dag ervoor. Een gekozen vraag zet de extra's aan die een proef later nodig heeft (`VRX`), en de app zegt dat.
 
 73. Opdracht 4: is gisteren of eergisteren leeg, dan vraagt Vandaag of het een gewone dag was (`gatD`, `gatH`), op de plaats van de tip. Ja zet alleen `gw`, met een klein grijs bloempje in de strook, je week en je maand. Vul je die dag toch in, dan is `gw` weg (`set`). Niet na een pauze, en bij wie 's ochtends invult alleen over eergisteren. `tests/gewoon.js` toont dat 10 gewone dagen niets veranderen.
+
+74. Opdracht 5: de proef heeft een vaste plek bovenaan bij Verbanden (`prfRij`, vanaf 7 ingevulde dagen) en een eigen scherm. Vanaf dag 14 stelt Vandaag 1 proef voor bij je eigen vraag (`prfV`, `prfH`): wat nu het minst vaak lukt. Weet de app dat niet, dan vraagt ze het 1 keer (`hoe`). Geen voorstel in een zware tijd, bij even geen doelen, met medicatie of tijdens een stap. Alcohol alleen voor wie het aantikte. De uitslag heeft 5 vormen (`uitsHtml`) en daarna 3 keuzes (`uitd`). Ermee doorgaan wordt een stap. Loting, duur en grenzen zijn niet veranderd.
