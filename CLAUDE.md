@@ -48,11 +48,12 @@ Alles staat in IndexedDB `sport-tracker` (`load`, `save`, `flush`, `put`). Herno
   * mv: trainingen met t, min, z (hoe zwaar), p, en bij kracht m. rest: rustdag
   * food: veg (1 geen, 2 beetje, 3 genoeg) en ids uit `YES` en `LESS`. snack: 1 tot 3
   * tag en x: extra's (x is id met true of een graad 1 tot 3). vk: of je de extra's bekeek. con: contact 1 tot 3. glas: glazen alcohol 1 tot 3
+  * gw: een vergeten dag die je een gewone dag noemde. Enkel een merkteken, zulke dagen zitten niet in `Q()` (`isGw`)
   * note: dagboek. th en tho: wat je bezighield (tho in eigen woorden). keep: iets om te onthouden
 * **`S.weeks["2026-12-21"]`** (sleutel is de maandag): weight, prog (per doel 1 tot 3), guess (geschatte mood, tens, sleep, of skip), nood (weekvragen a, c, r), gaf en nam (wat energie gaf en kostte)
 * **`S.months["2026-12"]`**: waist, shoulder, chest, arm, thigh, photo, kon (dagen dat iets niet lukte, 1 tot 4)
 * **`S.conf`**
-  * Instellingen: goal, seen, land, lang, her (herinnering), hq, bkl, wil (je eigen vraag: energy, sleep, tens of mood), inv (wanneer je invult: 1 's avonds, 2 's ochtends over gisteren, 3 wisselt), rust (even geen doelen), nee (wat je nooit eet), parts (per onderdeel de perioden dat het aan stond), own (eigen extra's)
+  * Instellingen: goal, seen, land, lang, her (herinnering), hq, bkl, wil (je eigen vraag: energy, sleep, tens of mood), inv (wanneer je invult: 1 's avonds, 2 's ochtends over gisteren, 3 wisselt), rust (even geen doelen), nietgw (vergeten dagen waar Laat maar op stond), nee (wat je nooit eet), parts (per onderdeel de perioden dat het aan stond), own (eigen extra's)
   * Doelen en stap: aims, step, steps, nostep. Proef: trial, trials
   * Eigen woorden: ik (over mij), mee (uit gesprekken met AI), zorg, keer, groot. Voor de stip en de zin over stilvallen: sig, stil
 * **Oud, niet meer gevraagd, blijft in de backup, en behalve who ook in de CSV:** dag eat, foc, food.free; week focus, fit, lig; maand who (WHO 5, punt 71), vlot, fit, push, pull, plank, rhr; conf free en kort. Een oud vinkje Veel stress wordt spanning 4 (`old`).
@@ -124,7 +125,7 @@ Deze keuzes gelden tot de gebruiker ze zelf verandert.
 * Doe 1 stap per keer. Leg in gewone taal uit wat je veranderde en hoe de gebruiker het test.
 
 ## Testen
-* Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js` en `node tests/tijdzone.js`. Alle 3 geven 0 fouten. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`.
+* Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js` en `node tests/tijdzone.js`. Alle 3 geven 0 fouten. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`. Verander je wat een dag laat meetellen, dan ook `node tests/gewoon.js`.
 * `node tests/verbanden.js 60` en `node tests/kans.js 60` geven voor en na precies hetzelfde.
 * Open de app met Playwright op 390 bij 797, met `timezoneId` Europe/Brussels. Vul in, herlaad en kijk of alles er nog staat. Test ook een oude backup.
 
@@ -140,3 +141,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 71. Opdracht 2: de WHO 5 is weg van elk scherm, uit de tekst voor AI en uit de CSV, want de licentie laat geen verkoop toe. Oude antwoorden blijven in de backup. Wie alleen daar laag scoorde, krijgt geen melding meer. `praat` en `vlot` staan uit voor nieuwe gebruikers, dus die zien aan het einde van de maand geen kaart. Bij Opties staat Testcijfers (`tcL`): 3 aantallen die een tester zelf kopieert en verstuurt.
 
 72. Opdracht 3: je eigen vraag (`conf.wil`, `VRG`), te kiezen bij de start of bij Opties. Ze stuurt de kaarten op dag 3, 5, 7 en 14, de eerste zin van het weekrapport, de volgorde van `eerst` en staat in de tekst voor AI. Lees ze met `wil()`: die zwijgt zolang een proef over hetzelfde loopt. De kaarten zeggen alleen wat er gebeurde (`vrgZ`, `vrgF`), met hoe vaak het in het geheel zo was, nooit een oorzaak. Bij slaap telt de dag ervoor. Een gekozen vraag zet de extra's aan die een proef later nodig heeft (`VRX`), en de app zegt dat.
+
+73. Opdracht 4: is gisteren of eergisteren leeg, dan vraagt Vandaag of het een gewone dag was (`gatD`, `gatH`), op de plaats van de tip. Ja zet alleen `gw`, met een klein grijs bloempje in de strook, je week en je maand. Vul je die dag toch in, dan is `gw` weg (`set`). Niet na een pauze, en bij wie 's ochtends invult alleen over eergisteren. `tests/gewoon.js` toont dat 10 gewone dagen niets veranderen.
