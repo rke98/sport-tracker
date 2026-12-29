@@ -49,12 +49,12 @@ Alles staat in IndexedDB `sport-tracker` (`load`, `save`, `flush`, `put`). Herno
   * tag en x: extra's (x is id met true of een graad 1 tot 3). vk: of je de extra's bekeek. con: contact 1 tot 3. glas: glazen alcohol 1 tot 3
   * note: dagboek. th en tho: wat je bezighield (tho in eigen woorden). keep: iets om te onthouden
 * **`S.weeks["2026-12-21"]`** (sleutel is de maandag): weight, prog (per doel 1 tot 3), guess (geschatte mood, tens, sleep, of skip), nood (weekvragen a, c, r), gaf en nam (wat energie gaf en kostte)
-* **`S.months["2026-12"]`**: waist, shoulder, chest, arm, thigh, photo, who (de WHO 5, met on), kon (dagen dat iets niet lukte, 1 tot 4)
+* **`S.months["2026-12"]`**: waist, shoulder, chest, arm, thigh, photo, kon (dagen dat iets niet lukte, 1 tot 4)
 * **`S.conf`**
   * Instellingen: goal, seen, land, lang, her (herinnering), hq, bkl, inv (wanneer je invult: 1 's avonds, 2 's ochtends over gisteren, 3 wisselt), rust (even geen doelen), nee (wat je nooit eet), parts (per onderdeel de perioden dat het aan stond), own (eigen extra's)
   * Doelen en stap: aims, step, steps, nostep. Proef: trial, trials
   * Eigen woorden: ik (over mij), mee (uit gesprekken met AI), zorg, keer, groot. Voor de stip en de zin over stilvallen: sig, stil
-* **Oud, niet meer gevraagd, blijft in backup en CSV:** dag eat, foc, food.free; week focus, fit, lig; maand vlot, fit, push, pull, plank, rhr; conf free en kort. Een oud vinkje Veel stress wordt spanning 4 (`old`).
+* **Oud, niet meer gevraagd, blijft in de backup, en behalve who ook in de CSV:** dag eat, foc, food.free; week focus, fit, lig; maand who (WHO 5, punt 71), vlot, fit, push, pull, plank, rhr; conf free en kort. Een oud vinkje Veel stress wordt spanning 4 (`old`).
 
 Zo lees je gegevens:
 * Alles wat rekent of toont, leest `Q()`: je dagen zonder wat uit staat. Alleen bewaren, backup en CSV lezen `S.days`. Een onderdeel uitzetten verbergt, het wist nooit.
@@ -91,9 +91,9 @@ Zo lees je gegevens:
 Deze keuzes gelden tot de gebruiker ze zelf verandert.
 
 **De app**
-* Howday wordt geen psychologie app. De info voor een arts, coach of psycholoog zit erin, maar de app pakt daar niet mee uit: gewone woorden, geen patiënt, klacht of therapie. Geen vraag over zelfdoding en geen vragenlijst die op een diagnose lijkt.
+* Howday wordt geen psychologie app. De info voor een arts, coach of psycholoog zit erin, maar de app pakt daar niet mee uit: gewone woorden, geen patiënt, klacht of therapie. Geen vraag over zelfdoding en geen vragenlijst die op een diagnose lijkt, ook niet in de plaats van de WHO 5.
 * Het thema is bloemen. 1 ding tegelijk. Iets erbij betekent iets eruit.
-* Geen extra vragen voor uitzonderingen: die horen in het dagboek. Geen knoppen voor gevoelens. Extra vragen per week of maand mogen, maar staan uit voor nieuwe gebruikers.
+* Geen extra vragen voor uitzonderingen: die horen in het dagboek. Geen knoppen voor gevoelens. Extra vragen per week of maand mogen, maar staan uit voor nieuwe gebruikers (`UITS`).
 * Weg en niet terug: de keuze voor enkel 4 vragen, hoe fit je je voelt, de focus van de week, bewust genoten, wat je liet liggen, een oordeel per maaltijd, kilo's en sets.
 * Eten is aantikken: geen calorieën of macro's. Kracht per spiergroep is een optie die uit staat.
 * Niet bouwen: AI chat, trainingsschema's, foto's van maaltijden, punten, reeksen, ranglijsten, een server, account, betalingen, Android, een derde taal of een bladzijde voor een coach.
@@ -123,7 +123,7 @@ Deze keuzes gelden tot de gebruiker ze zelf verandert.
 * Doe 1 stap per keer. Leg in gewone taal uit wat je veranderde en hoe de gebruiker het test.
 
 ## Testen
-* Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js` en `node tests/tijdzone.js`. Alle 3 geven 0 fouten.
+* Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js` en `node tests/tijdzone.js`. Alle 3 geven 0 fouten. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`.
 * `node tests/verbanden.js 60` en `node tests/kans.js 60` geven voor en na precies hetzelfde.
 * Open de app met Playwright op 390 bij 797, met `timezoneId` Europe/Brussels. Vul in, herlaad en kijk of alles er nog staat. Test ook een oude backup.
 
@@ -136,3 +136,4 @@ Deze keuzes gelden tot de gebruiker ze zelf verandert.
 Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis.
 
 70. Opdracht 1: dit bestand is ingekort, de 69 rondes staan in `docs/geschiedenis.md`. `index.html` is niet veranderd.
+71. Opdracht 2: de WHO 5 is weg van elk scherm, uit de tekst voor AI en uit de CSV, want de licentie laat geen verkoop toe. Oude antwoorden blijven in de backup. Wie alleen daar laag scoorde, krijgt geen melding meer. `praat` en `vlot` staan uit voor nieuwe gebruikers, dus die zien aan het einde van de maand geen kaart. Bij Opties staat Testcijfers (`tcL`): 3 aantallen die een tester zelf kopieert en verstuurt.
