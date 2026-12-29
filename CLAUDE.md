@@ -5,7 +5,7 @@ Heette eerst Sport tracker. De opslag, de cache en de backup heten van binnen no
 Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, met een dagboek. Eén gebruiker, op een iPhone, geopend vanaf het beginscherm (Safari, "Zet op beginscherm").
 
 ## Doel
-* Bewustwording, geen exacte wetenschap. Punt 65 en 66 zijn de laatste rondes: staat er in een ouder punt iets anders, dan gelden die.
+* Bewustwording, geen exacte wetenschap. Punt 65 tot 67 zijn de laatste rondes: staat er in een ouder punt iets anders, dan gelden die.
 * Invullen kost hooguit 1 minuut per dag. Elke nieuwe vraag moet haar tijd waard zijn.
 * De app werkt zonder Claude, zonder account en zonder internet.
 
@@ -101,7 +101,7 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
    * Bouwstenen: `vak` (vraag met knoppen), `vijf` (5 blaadjes), `schuif` (aan en uit), `det` (onthoudt of een stuk open staat), `dagW` (dag of dagen). Gebruik die in plaats van een nieuwe opmaak. Het verslag en de CSV zijn per deel geschreven (`bestand`, `KOL`, `KOLK`). Een nieuwe kolom in de CSV komt in allebei.
 57. Klaar, nog te bekijken op een iPhone: alles uit de grote controle van december 2026.
    * Gegevens veilig: de dag op het scherm is altijd de dag waarop je invult (`DAG`), ook als de app 's nachts open bleef. Een tweede tik binnen 0,4 seconden op dezelfde plek telt niet (`tik`). Hangt de opslag, dan zegt de app na 3 seconden dat iets niet bewaard is. Halve teksten blijven staan (`concept`, `conf/concept`: alleen op dit toestel, niet in de backup). De vraag om een backup komt na 14 dagen (`bkOld`), en terugzetten bewaart altijd wat er stond.
-   * Sneller: je dag is klaar zonder dagboek en doelen (`vrij`, `klaarD`). Bij slaap staan je vorige tijden van een werkdag en van een vrije dag (`lastK`), en daarna kan je nog bijsturen. Gewicht mag je overslaan, of 1 tik voor hetzelfde als vorige keer (`zelfK`). Terug uit Opties brengt je waar je was (`U.ot`).
+   * Sneller: je dag is klaar zonder dagboek en doelen (`vrij`, `klaarD`). Bij slaap staan je vorige tijden van een werkdag en van een vrije dag (`lastK`), en bijsturen kan met 1 tik op de regel In bed bij de vraag erna (punt 67). Gewicht mag je overslaan, of 1 tik voor hetzelfde als vorige keer (`zelfK`). Terug uit Opties brengt je waar je was (`U.ot`).
    * Het weekrapport begint met 1 zin over hoe de week voelde, tegenover je eigen weken (`weekG`, `weekZ`). Na een zware week staat er bovenaan geen werkpunt. Met minder dan 5 dagen staat er geen doel of richtlijn. Laat naar bed is pas een werkpunt als het vaker is dan je gewend bent (`laatW`).
    * Is je stemming al een tijd laag, dan staat dat rustig bovenaan bij Inzicht (`laagHtml`), zonder onderzoek ernaast, en bij Vandaag in 1 zin met een knop tot je het zag.
    * Verslag: de weekdag bij elke datum (`dW`), bij het dagboek hoe die dag was (`dagC`), en de vraag om te beginnen met wat goed ging, warm en eerlijk.
@@ -187,6 +187,13 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
    * Beslist: geen studies meer bij verbanden, signalen, proeven, belasting en dagboek. Alleen een stap die nog niet uit je eigen dagen komt, toont haar bron, met erbij dat een andere studie iets anders kan vinden. In de tekst voor AI staan geen studies meer, alleen de richtlijnen. Een AI zoekt ze zelf op, ook studies die iets anders vinden, en anders laat ze onderzoek weg.
    * Wat gekozen is, heeft een tint en een rand (`.on`), zonder vinkje op de hoek. De namen rond de bloem bij Overzicht staan elk even ver van de punt van haar blad (`toenT`).
    * Aan het rekenen (`verbanden`, `links`, `kans`) is niets veranderd: `tests/verbanden.js` geeft precies hetzelfde als ervoor.
+
+67. Klaar, nog te bekijken op een iPhone: sneller door Vandaag, gevraagd door de gebruiker in december 2026.
+   * Slaap is 3 stappen na elkaar, elk in de plaats van de vorige (`SLS`, `slNa`, `urenH`, `wakH`): hoe sliep je, hoelang sliep je (naar bed en opgestaan), hoelang lag je wakker. Stap 2 en 3 staan alleen in `U.qv` (`uren`, `wak`) en mag je overslaan. Tik je later op het kaartje Slaap, dan staan je uren en je wakker liggen als regels onder je antwoord (`slDet`).
+   * De volgorde is slaap, energie, stemming, spanning, bewegen, eten, gewerkt, extra's, dagboek. Na spanning opent bewegen vanzelf en na Gewerkt openen de extra's vanzelf (`naar`, `U.rij`). Niet 's ochtends voor vandaag, niet na een zware dag, en niet als je een oud antwoord aanpast. Ben je onderweg gestopt, dan staat er Verder met (`nogOpen`).
+   * Springt Volgende terug naar iets dat je oversloeg, dan heet de knop Nog open. Bij Doelen, Zorgen en Laatste keer staat alleen Klaar.
+   * Eten past op 1 scherm van 390 bij 797, ook met grote letters. Zet er niets bij zonder iets weg te halen.
+   * Zet terug staat er 5 seconden (vroeger 12) en verdwijnt zodra je verdergaat. Een gewone melding staat er minstens 3 seconden. In een scherm met knoppen onderaan staat ze erboven, zodat Volgende niet verspringt.
 
 ## Regels
 * Schrijf alle teksten in het Nederlands, kort en zonder streepjes, en zet de Engelse vertaling in `taal-en.js` (punt 48).
