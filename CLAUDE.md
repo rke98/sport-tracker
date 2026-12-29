@@ -5,7 +5,7 @@ Heette eerst Sport tracker. De opslag, de cache en de backup heten van binnen no
 Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, met een dagboek. Eén gebruiker, op een iPhone, geopend vanaf het beginscherm (Safari, "Zet op beginscherm").
 
 ## Doel
-* Bewustwording, geen exacte wetenschap. Punt 65 tot 68 zijn de laatste rondes: staat er in een ouder punt iets anders, dan gelden die.
+* Bewustwording, geen exacte wetenschap. Punt 65 tot 69 zijn de laatste rondes: staat er in een ouder punt iets anders, dan gelden die.
 * Invullen kost hooguit 1 minuut per dag. Elke nieuwe vraag moet haar tijd waard zijn.
 * De app werkt zonder Claude, zonder account en zonder internet.
 
@@ -209,6 +209,15 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
    * Jaar: alles onder de eerste kaart zit in rijen.
    * Opties: Wat hou je bij toont eerst wat aan staat, de rest zit onder Voeg iets toe. `U.pl` houdt de lijst stil terwijl je tikt. Taal en land zijn 1 rij, en de CSV zit bij Backup.
    * De uitkomst van de WHO 5 heeft overal dezelfde kleur. Noten zijn amandelen.
+
+69. Klaar: controle en opruiming van de hele code, gevraagd door de gebruiker in december 2026. Aan het rekenen is niets veranderd (`tests/verbanden.js` en `tests/kans.js` geven precies hetzelfde).
+   * Alles wat je typte en nog niet toevoegde, staat op 1 plek (`typt`, `typtZ`): bewaren, het voorbeeld en alles wissen gebruiken die. Komt er zo een veld bij, zet het dan daar. Vroeger kwam de tekst van een grote verandering in het voorbeeld terecht.
+   * `staatAan` zegt of een onderdeel aan staat bij Opties, `on` of je het nu ook ziet. Dat verschilt bij Even geen doelen. Aan en uit zetten gebruikt `staatAan`.
+   * `--k_sleep`, `--k_energy`, `--k_mood` en `--k_tens` worden pas bij het tekenen samengesteld (Je maand in kleuren). Zoek je ze, dan lijken ze ongebruikt. Schrap ze niet: dat ging 1 keer mis.
+   * `vb` gooit bij een aangepaste dag elke bewaarde uitkomst weg die deze dag meetelt.
+   * Tijdens een proef staat de hoofdvraag ook niet als oorzaak bij de verbanden.
+   * Een lang woord of een link in eigen tekst breekt af (`overflow-wrap` op `body`).
+   * Nieuw: `node tests/knoppen.js` kijkt of elke knop iets doet en of elke kleur bestaat. Draai dit na elke opruiming.
 
 ## Regels
 * Schrijf alle teksten in het Nederlands, kort en zonder streepjes, en zet de Engelse vertaling in `taal-en.js` (punt 48).
