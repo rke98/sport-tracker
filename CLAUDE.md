@@ -24,7 +24,8 @@ De opslag, de cache en de backup heten van binnen nog `sport-tracker`: verander 
 * Doelen, Zorgen en Laatste keer (`LOS`) staan onder Meer en tellen niet mee voor een volledige dag. Dagboek en doelen ook niet (`vrij`).
 * 's Ochtends is alleen slaap genoeg (`ochtend`). Tot 4 uur 's nachts hoort bij de dag ervoor (`today`). `DAG` is de dag op het scherm, ook als de app 's nachts open bleef.
 * Is de dag klaar (`dagAf`), dan staan er een grote bloem en hooguit 1 inzicht (`eerst`). De kaartjes zitten dan dicht onder Pas iets aan.
-* De eerste 14 ingevulde dagen: hooguit 1 kaart per dag (`begin`). Na een pauze van 7 dagen staat er Welkom terug (`wegW`), zonder verwijt.
+* De start is 3 schermen (`startW`, `startV`, `keuzH`): welkom, je vraag, wat past bij jou.
+* De eerste 14 ingevulde dagen: hooguit 1 kaart per dag (`begin`), niet op een zware dag. Na een pauze van 7 dagen staat er Welkom terug (`wegW`), zonder verwijt.
 * Op zondag en de laatste dag van de maand rond je af (`weekVul`, `maandVul`, `wTaak`, `mTaak`, `rondK`), 1 stuk per scherm (`U.si`). Daarna kan het nog `NOG` dagen.
 
 ### Tekenen
@@ -51,7 +52,7 @@ Alles staat in IndexedDB `sport-tracker` (`load`, `save`, `flush`, `put`). Herno
 * **`S.weeks["2026-12-21"]`** (sleutel is de maandag): weight, prog (per doel 1 tot 3), guess (geschatte mood, tens, sleep, of skip), nood (weekvragen a, c, r), gaf en nam (wat energie gaf en kostte)
 * **`S.months["2026-12"]`**: waist, shoulder, chest, arm, thigh, photo, kon (dagen dat iets niet lukte, 1 tot 4)
 * **`S.conf`**
-  * Instellingen: goal, seen, land, lang, her (herinnering), hq, bkl, inv (wanneer je invult: 1 's avonds, 2 's ochtends over gisteren, 3 wisselt), rust (even geen doelen), nee (wat je nooit eet), parts (per onderdeel de perioden dat het aan stond), own (eigen extra's)
+  * Instellingen: goal, seen, land, lang, her (herinnering), hq, bkl, wil (je eigen vraag: energy, sleep, tens of mood), inv (wanneer je invult: 1 's avonds, 2 's ochtends over gisteren, 3 wisselt), rust (even geen doelen), nee (wat je nooit eet), parts (per onderdeel de perioden dat het aan stond), own (eigen extra's)
   * Doelen en stap: aims, step, steps, nostep. Proef: trial, trials
   * Eigen woorden: ik (over mij), mee (uit gesprekken met AI), zorg, keer, groot. Voor de stip en de zin over stilvallen: sig, stil
 * **Oud, niet meer gevraagd, blijft in de backup, en behalve who ook in de CSV:** dag eat, foc, food.free; week focus, fit, lig; maand who (WHO 5, punt 71), vlot, fit, push, pull, plank, rhr; conf free en kort. Een oud vinkje Veel stress wordt spanning 4 (`old`).
@@ -137,3 +138,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 
 70. Opdracht 1: dit bestand is ingekort, de 69 rondes staan in `docs/geschiedenis.md`. `index.html` is niet veranderd.
 71. Opdracht 2: de WHO 5 is weg van elk scherm, uit de tekst voor AI en uit de CSV, want de licentie laat geen verkoop toe. Oude antwoorden blijven in de backup. Wie alleen daar laag scoorde, krijgt geen melding meer. `praat` en `vlot` staan uit voor nieuwe gebruikers, dus die zien aan het einde van de maand geen kaart. Bij Opties staat Testcijfers (`tcL`): 3 aantallen die een tester zelf kopieert en verstuurt.
+
+72. Opdracht 3: je eigen vraag (`conf.wil`, `VRG`), te kiezen bij de start of bij Opties. Ze stuurt de kaarten op dag 3, 5, 7 en 14, de eerste zin van het weekrapport, de volgorde van `eerst` en staat in de tekst voor AI. Lees ze met `wil()`: die zwijgt zolang een proef over hetzelfde loopt. De kaarten zeggen alleen wat er gebeurde (`vrgZ`, `vrgF`), met hoe vaak het in het geheel zo was, nooit een oorzaak. Bij slaap telt de dag ervoor. Een gekozen vraag zet de extra's aan die een proef later nodig heeft (`VRX`), en de app zegt dat.
