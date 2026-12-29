@@ -5,7 +5,7 @@ Heette eerst Sport tracker. De opslag, de cache en de backup heten van binnen no
 Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, met een dagboek. Eén gebruiker, op een iPhone, geopend vanaf het beginscherm (Safari, "Zet op beginscherm").
 
 ## Doel
-* Bewustwording, geen exacte wetenschap. Punt 65 tot 67 zijn de laatste rondes: staat er in een ouder punt iets anders, dan gelden die.
+* Bewustwording, geen exacte wetenschap. Punt 65 tot 68 zijn de laatste rondes: staat er in een ouder punt iets anders, dan gelden die.
 * Invullen kost hooguit 1 minuut per dag. Elke nieuwe vraag moet haar tijd waard zijn.
 * De app werkt zonder Claude, zonder account en zonder internet.
 
@@ -192,8 +192,23 @@ Persoonlijke tracker voor slaap, energie, stemming, spanning, training en eten, 
    * Slaap is 3 stappen na elkaar, elk in de plaats van de vorige (`SLS`, `slNa`, `urenH`, `wakH`): hoe sliep je, hoelang sliep je (naar bed en opgestaan), hoelang lag je wakker. Stap 2 en 3 staan alleen in `U.qv` (`uren`, `wak`) en mag je overslaan. Tik je later op het kaartje Slaap, dan staan je uren en je wakker liggen als regels onder je antwoord (`slDet`).
    * De volgorde is slaap, energie, stemming, spanning, bewegen, eten, gewerkt, extra's, dagboek. Na spanning opent bewegen vanzelf en na Gewerkt openen de extra's vanzelf (`naar`, `U.rij`). Niet 's ochtends voor vandaag, niet na een zware dag, en niet als je een oud antwoord aanpast. Ben je onderweg gestopt, dan staat er Verder met (`nogOpen`).
    * Springt Volgende terug naar iets dat je oversloeg, dan heet de knop Nog open. Bij Doelen, Zorgen en Laatste keer staat alleen Klaar.
-   * Eten past op 1 scherm van 390 bij 797, ook met grote letters. Zet er niets bij zonder iets weg te halen.
+   * Eten past in het Nederlands op 1 scherm van 390 bij 797, ook met grote letters. In het Engels moet je met grote letters een stukje schuiven. Zet er niets bij zonder iets weg te halen.
    * Zet terug staat er 5 seconden (vroeger 12) en verdwijnt zodra je verdergaat. Een gewone melding staat er minstens 3 seconden. In een scherm met knoppen onderaan staat ze erboven, zodat Volgende niet verspringt.
+
+68. Klaar, nog te bekijken op een iPhone: 23 verbeteringen uit een strenge controle van de bediening, allemaal gekozen door de gebruiker in december 2026.
+   * Vandaag, tijdens het invullen: alleen de vraag en de kaartjes. Doelen, Zorgen en Laatste keer staan onder Meer. Je ziet hoe ver je bent (`STPN`, `voort`: 5 van 9, met stippen) en onderaan staat Vorige (`vorig`). De kaart voor een backup komt pas als je dag klaar is.
+   * Is je dag klaar (`dagAf`), dan staat er Je dag is ingevuld, een grotere bloem en hooguit 1 inzicht. De kaartjes zitten dicht onder Pas iets aan. Pas je dan 1 ding aan, dan staat er alleen Klaar en springt de app nergens heen.
+   * Een tik op een blad van de grote bloem opent dat deel (`A.blad`).
+   * Eten: Zoals gisteren (`eetz`) neemt eten en snacks van de dag ervoor over, met Zet terug. De knop staat er alleen zolang eten leeg is.
+   * Bewegen: van 2 of meer trainingen staat er 1 open, de andere zijn 1 regel (`mvo`, `U.mo`).
+   * Dagboek: 1 groot veld. Wat hield je bezig en Iets om te onthouden staan onder Nog iets? De beginzinnen blijven, altijd vrijblijvend.
+   * Week afronden is hooguit 3 schermen. Na de laatste schatting gaat het vanzelf verder (`gdoor`). Doelen en gewicht staan samen.
+   * Een dichte rij zegt haar conclusie (`kortR`, `praatS`, `loadS`), geen uitleg over wat erin zit. Doe dat ook bij een nieuwe rij.
+   * Maand toont 4 rijen, de rest zit onder Alles over deze maand (`rij` in `V.maand`). `monthHtml` geeft de tekst bovenaan en de losse rijen terug. Alle cijfers tegenover de vorige maand staan alleen daar, Overzicht toont enkel wat duidelijk anders is.
+   * Verbanden: de 3 sterkste staan er meteen, de rest onder Andere verbanden. Het verschil staat er als 0,5 lager (`verV`) en namen staan zonder aanhalingstekens (`zq`). Alleen op het scherm: het verslag en het rekenen zijn niet veranderd.
+   * Jaar: alles onder de eerste kaart zit in rijen.
+   * Opties: Wat hou je bij toont eerst wat aan staat, de rest zit onder Voeg iets toe. `U.pl` houdt de lijst stil terwijl je tikt. Taal en land zijn 1 rij, en de CSV zit bij Backup.
+   * De uitkomst van de WHO 5 heeft overal dezelfde kleur. Noten zijn amandelen.
 
 ## Regels
 * Schrijf alle teksten in het Nederlands, kort en zonder streepjes, en zet de Engelse vertaling in `taal-en.js` (punt 48).
