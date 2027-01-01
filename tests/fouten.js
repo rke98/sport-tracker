@@ -1,6 +1,6 @@
 /* Elke fout die iemand ooit vond, als vast geval. Vind je er een bij, zet ze hier dan onderaan. Zo komt ze niet ongemerkt terug.
    Algemene regels staan in tests/regels.js, hier staan de precieze gevallen. Gebruik: node tests/fouten.js */
-const laad = require('./app.js'), A = laad('S,U,VC,add,foods,tip,trialDay,newPlan,jStap,jaarHtml,weekG,weekZ,loadHtml,mrep,stapHtml,hist,bloem,blad,bew,V,lijfRij,bestand'), S = A.S, T = '2026-12-30';
+const laad = require('./app.js'), A = laad('S,U,VC,add,foods,tip,trialDay,newPlan,jStap,jaarHtml,weekG,weekZ,loadHtml,mrep,stapHtml,hist,bloem,blad,bew,V,lijfRij,bestand,VERSIE'), S = A.S, T = '2026-12-30';
 let fout = 0; const kijk = (n, ok, x = '') => { if (!ok) fout++; console.log((ok ? 'goed  ' : 'FOUT  ') + n + (ok ? '' : '  ' + String(JSON.stringify(x)).slice(0, 300))); };
 /* begin: een lege app op woensdag 30 december. vers: na elke verandering aan je dagen */
 const vers = () => { for (const k in A.VC) delete A.VC[k]; A.vers(); }, begin = (conf = {}, dag = [2026, 12, 30]) => { S.days = {}; S.weeks = {}; S.months = {}; S.conf = { seen: true, ...conf }; Object.assign(A.U, { tab: 'dag', d: null, w: null, m: null, jr: '' }); A.opDag(...dag); vers(); };
@@ -33,5 +33,8 @@ begin({ trial: { k: 'caf', start: '2026-12-21', plan: A.newPlan(4, true) }, part
 /* 1 januari 2027, punt 79 en 80: wat ontbrak, en wat de test vond bij wie pas begint */
 for (const n of [3, 13, 14]) { begin(); vul(A.add(T, 1 - n), n); Object.assign(A.U, { tab: 'over', ins: 'versl' }); const h = A.V.over(); kijk(`de knop om te kopiëren staat er na ${n} dagen`, /id="copy"/.test(h) && /id="copy" disabled/.test(h) === n < 14); A.U.ins = 'verb'; const v = A.V.over(); kijk(`en de proef bij Verbanden`, /id="prfk"/.test(v) && /id="prfk"[^>]*disabled/.test(v) === n < 7); }
 begin({ rust: true }); vul('2026-11-01', 28, i => i % 2 ? {} : loop); kijk('even geen doelen: geen woord over je doel in je maand', !/doel/.test(A.mrep('2026-11').G.join()), A.mrep('2026-11').G);
+
+/* de versie onderaan Opties moet mee omhoog, anders weet niemand welke app er op een toestel staat */
+{ const n = +[...require('fs').readFileSync(require('path').join(__dirname, '..', 'CLAUDE.md'), 'utf8').matchAll(/^(\d+)\. /gm)].at(-1)[1]; kijk(`de versie is het laatste punt in CLAUDE.md (${n})`, A.VERSIE[0] === n, A.VERSIE); }
 
 console.log(fout ? fout + ' fouten' : 'Alles klopt'); process.exitCode = fout ? 1 : 0;
