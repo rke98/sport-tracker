@@ -1,0 +1,33 @@
+/* Elke fout die iemand ooit vond, als vast geval. Vind je er een bij, zet ze hier dan onderaan. Zo komt ze niet ongemerkt terug.
+   Algemene regels staan in tests/regels.js, hier staan de precieze gevallen. Gebruik: node tests/fouten.js */
+const laad = require('./app.js'), A = laad('S,U,VC,add,foods,tip,trialDay,newPlan,jStap,jaarHtml,weekG,weekZ,loadHtml,mrep,stapHtml,hist,bloem,blad,bew,V,lijfRij,bestand'), S = A.S, T = '2026-12-30';
+let fout = 0; const kijk = (n, ok, x = '') => { if (!ok) fout++; console.log((ok ? 'goed  ' : 'FOUT  ') + n + (ok ? '' : '  ' + String(JSON.stringify(x)).slice(0, 300))); };
+/* begin: een lege app op woensdag 30 december. vers: na elke verandering aan je dagen */
+const vers = () => { for (const k in A.VC) delete A.VC[k]; A.vers(); }, begin = (conf = {}, dag = [2026, 12, 30]) => { S.days = {}; S.weeks = {}; S.months = {}; S.conf = { seen: true, ...conf }; Object.assign(A.U, { tab: 'dag', d: null, w: null, m: null, jr: '' }); A.opDag(...dag); vers(); };
+const dag = (o = {}) => ({ sleep: 3, energy: 3, mood: 3, tens: 3, vk: true, rest: true, food: { veg: 3, frt: true, gra: true, prot: true }, ...o }), vul = (van, n, f = () => ({})) => { for (let i = 0; i < n; i++) S.days[A.add(van, i)] = { d: A.add(van, i), ...dag(f(i)) }; vers(); }, blauw = d => /fill="var\(--c4\)"/.test(A.bloem(d));
+const loop = { rest: undefined, mv: [{ t: 'Wandelen', min: 60, z: 5 }] };
+
+/* 1 januari 2027, punt 75: de blaadjes */
+begin(); vul(T, 1); kijk('een rustdag geeft geen blauw blad', !blauw(T)); vul(T, 1, () => loop); kijk('bewogen wel', blauw(T));
+kijk('fastfood maakt het blad van eten kleiner', A.blad('eat', { food: { veg: 3, frt: true, fast: true } }) < A.blad('eat', { food: { veg: 3, frt: true } }));
+
+/* 1 januari 2027, punt 76: de logica */
+begin(); vul('2026-12-25', 5, i => i ? {} : { food: { veg: 3, fast: true } }); const eet = () => A.foods(Object.values(S.days)).some(x => x.k === 'fast' && x.s === 'less'); kijk('1 keer fastfood is niet te veel', !eet()); S.days['2026-12-26'].food.fast = true; vers(); kijk('2 keer wel', eet());
+begin(); vul('2026-12-27', 4); kijk('geen wandeling op een rustdag', !/wandeling/.test(A.tip()), A.tip()); delete S.days[T].rest; vers(); kijk('wel als bewegen nog open is', /wandeling/.test(A.tip()), A.tip());
+begin({ trial: { k: 'mv', start: '2026-12-21', plan: A.newPlan(4, true) } }); { const g = A.trialDay('2026-12-28'), v = A.trialDay(T); kijk('een proef zegt op een vorige dag Die dag', /Die dag/.test(g) && !/Vandaag:|Morgen:/.test(g), g); kijk('en vandaag Vandaag en Morgen', /Vandaag:[^]*Morgen:/.test(v), v); }
+for (const [van, did, w] of [[5 / 7, 3, /van 5 naar 3/], [3 / 7, 3.2, /bleef rond 3/], [2.6 / 7, 3.1, /bleef rond 3/], [2 / 7, 4, /van 2 naar 4/]]) { begin({ steps: [{ k: 'mv', y: 'energy', n: 3, r: van, start: '2026-10-01', end: '2026-10-28', did }] }); const h = A.jStap('2026-01-01', '2026-12-31'); kijk('een stap: ' + w.source, w.test(h), h); }
+begin(); vul('2026-12-21', 7); { const w = A.weekG('2026-12-21'); kijk('een week die loopt heet tot nu toe', /Tot nu toe/.test(A.weekZ(w, true)) && /Dit was/.test(A.weekZ(w))); }
+begin(); vul(A.add(T, -69), 70, () => loop); kijk('de zwaarte van een oude week gaat over die week', /Deze week was/.test(A.loadHtml('2026-12-14')) && /De vorige week was/.test(A.loadHtml('2026-12-28')));
+begin(); for (let m = 1; m < 5; m++) vul(`2025-0${m}-01`, 24); { const h = A.jaarHtml(); kijk('te weinig maanden is niet hetzelfde als gelijk', /te weinig maanden/.test(h) && !/leken/.test(h)); A.U.jr = '2025'; vers(); kijk('4 gelijke maanden leken op elkaar', /leken op elkaar/.test(A.jaarHtml())); }
+begin({ parts: { weight: [['2026-01-01']] } }); vul(A.add(T, -27), 28, () => ({ food: { veg: 1, prot: true } })); ['2026-10-05', '2026-10-12', '2026-11-30', '2026-12-21'].forEach((w, i) => S.weeks[w] = { weight: [80, 80, 74, 73][i] }); vers(); kijk('geen raad over eten of bewegen bij snel afvallen', !A.mrep('2026-12').B.length, A.mrep('2026-12').B); S.weeks = {}; vers(); kijk('anders wel', A.mrep('2026-12').B.length === 2, A.mrep('2026-12').B);
+begin({ step: { k: 'mv', y: 'energy', n: 4, r: .3, start: '2026-12-24', ronde: 1 } }); vul(A.add(T, -19), 19); kijk('een stap telt vandaag mee zolang het open is', /Nog 1 dag te gaan/.test(A.stapHtml()), A.stapHtml()); vul(T, 1); kijk('en niet meer als het ingevuld is', !/te gaan/.test(A.stapHtml()), A.stapHtml());
+{ const maanden = () => { for (let m = 7; m < 13; m++) vul(`2026-${String(m).padStart(2, '0')}-01`, 28, i => { const e = m === 12 ? 1 + (i + 1) % 2 : 3 + (i + 1) % 3; return { mood: e, energy: e, tens: 6 - e }; }); }; begin(); maanden(); kijk('een maand die loopt is tot nu toe je zwaarste', /December is tot nu toe je zwaarste maand/.test(A.jaarHtml())); begin({}, [2027, 1, 15]); maanden(); kijk('een maand die voorbij is was je zwaarste', /December was je zwaarste maand/.test(A.jaarHtml())); }
+begin({}, [2027, 1, 15]); S.weeks = { '2026-11-16': { weight: 85 }, '2026-11-30': { weight: 84 } }; vers(); kijk('een oude maand toont geen gewicht van daarna', A.hist('weeks', 'weight', '2026-11').length === 1 && A.hist('weeks', 'weight', '2027-01').length === 2);
+
+/* 1 januari 2027, punt 78: gevonden door tests/regels.js */
+begin({ parts: { split: [['2026-01-01']] } }); vul(A.add(T, -4), 3, () => ({ rest: undefined, mv: [{ t: 'Benen', m: ['Benen'], min: 30, z: 5 }] })); A.U.d = A.add(T, -1); { const h = (A.U.blk = 'mv', A.V.dag()); kijk('spiergroepen: op een vorige dag staat geen gisteren', /1 dag</.test(h) && !/gisteren/.test(h), h.slice(0, 900)); A.U.d = null; A.U.blk = null; }
+begin(); vul('2026-11-01', 28, i => i % 7 ? {} : loop); kijk('gemiddeld 1 dag per week, niet 1 dagen', /gemiddeld 1 dag per week/.test(A.mrep('2026-11').B.join()), A.mrep('2026-11').B);
+begin(); vul('2026-11-01', 28, () => ({ mood: 1, energy: 1, tens: 5, food: { veg: 1 } })); const bord = () => A.lijfRij('2026-11')[1]; kijk('geen raad over eten na een zware maand', !/Kan vaker|Genoeg groente op/.test(bord())); begin({ rust: true }); vul('2026-11-01', 28, () => ({ food: { veg: 1 } })); kijk('ook niet bij even geen doelen', !/Kan vaker|Genoeg groente op/.test(bord())); S.conf.rust = false; vers(); kijk('anders wel', /Kan vaker/.test(bord()));
+begin({ trial: { k: 'caf', start: '2026-12-21', plan: A.newPlan(4, true) }, parts: { caf: [['2026-01-01']] } }); vul(A.add(T, -9), 10, i => i === 9 ? { sleep: 1, rest: undefined } : { sleep: 4 }); kijk('geen woord over je nacht tijdens een proef over slaap', !/mindere nacht/.test(A.tip()), A.tip()); S.conf.trial = null; vers(); kijk('anders wel', /mindere nacht/.test(A.tip()), A.tip());
+
+console.log(fout ? fout + ' fouten' : 'Alles klopt'); process.exitCode = fout ? 1 : 0;

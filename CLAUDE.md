@@ -125,7 +125,9 @@ Deze keuzes gelden tot de gebruiker ze zelf verandert.
 * Doe 1 stap per keer. Leg in gewone taal uit wat je veranderde en hoe de gebruiker het test.
 
 ## Testen
-* Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js` en `node tests/tijdzone.js`. Alle 3 geven 0 fouten. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`. Verander je wat een dag laat meetellen, dan ook `node tests/gewoon.js`. Raak je de proef aan, dan ook `node tests/proef.js`.
+* `docs/regels.md` zegt in gewone taal wat altijd waar moet zijn op het scherm. `node tests/regels.js` kijkt dat na bij 104 verzonnen mensen (`tests/mensen.js`), in ongeveer 1 minuut.
+* Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js`, `node tests/tijdzone.js`, `node tests/fouten.js` en `node tests/regels.js`. Alle 5 geven 0 fouten.
+* Vind je een fout in wat de app toont: maak eerst een regel of een vast geval (`tests/fouten.js`) dat ze ziet, en herstel ze daarna pas. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`. Verander je wat een dag laat meetellen, dan ook `node tests/gewoon.js`. Raak je de proef aan, dan ook `node tests/proef.js`.
 * `node tests/verbanden.js 60` en `node tests/kans.js 60` geven voor en na precies hetzelfde.
 * Open de app met Playwright op 390 bij 797, met `timezoneId` Europe/Brussels. Vul in, herlaad en kijk of alles er nog staat. Test ook een oude backup.
 
@@ -151,3 +153,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 76. De hele app nagekeken op logica. Een week of maand die nog loopt heet nooit Dit was, maar Tot nu toe (`weekZ`, `monthHtml`, `wasM`). 1 keer iets is nooit te veel (`foods`), een tip over wandelen komt niet op een rustdag (`tip`), een proef zegt op een vorige dag Die dag (`nuTx`), een stap die zakte staat er als van 5 naar 3 (`jStap`), en het jaar zegt pas dat maanden op elkaar leken vanaf 3 maanden met 10 dagen (`kan`). Een maand die voorbij is toont geen gewicht van daarna (`hist`), en geeft net als de week geen raad over eten of sport bij snel afvallen. Aan de toetsen is niets veranderd.
 
 77. Op het eerste startscherm staat onder Volgende de regel Ik heb al een backup (`stb`, knop `bkopen`). Na het terugzetten sta je meteen op Vandaag, na Annuleer weer op het startscherm. De hele weg van bewaren en terugzetten is nagekeken met elk veld, in 3 tijdzones, met kapotte bestanden en met bijna 19.000 willekeurige stappen: de app keurde haar eigen backup altijd goed.
+
+78. De regels (`docs/regels.md`) en hun test. Ze rekent zelf na uit de ruwe dagen, zonder de functies van de app, anders keurt een fout zichzelf goed. De app van voor punt 75 geeft er honderden fouten op. Ze vond 5 nieuwe: raad over eten na een zware maand of bij even geen doelen (`lijfRij`), 1 dagen per week (`mrep`), 1 nachten in de tekst voor AI (`bedF`), gisteren bij de spiergroepen op een vorige dag (`agoT`), en een zin over je nacht tijdens een proef over slaap (`tip`). Een nieuw soort mens of scherm hoort ook in de test.

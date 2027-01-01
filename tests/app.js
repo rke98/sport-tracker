@@ -7,13 +7,14 @@ module.exports = function laad(namen) {
   if (start < 0) throw Error('Het einde van de app ziet er anders uit');
   s = s.slice(0, start);
   const niets = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : niets(), apply: () => niets(), set: () => true });
-  const klok = { nu: +new Date(2026, 11, 31, 20) };
+  /* de kop van een scherm wordt bewaard, zodat een test kan lezen wat er staat */
+  const kop = { innerHTML: '' }, klok = { nu: +new Date(2026, 11, 31, 20) };
   class Datum extends Date { constructor(...a) { a.length ? super(...a) : super(klok.nu); } static now() { return klok.nu; } }
-  const c = { document: { getElementById: niets, querySelector: niets, addEventListener() {}, body: {}, documentElement: niets() }, navigator: {}, addEventListener() {}, location: { hash: '' }, history: {}, matchMedia: () => ({}), setTimeout() {}, setInterval() {}, clearTimeout() {}, queueMicrotask() {}, crypto: {}, console, Date: Datum };
+  const c = { document: { getElementById: i => i === 'hero' ? kop : niets(), querySelector: niets, addEventListener() {}, body: {}, documentElement: niets() }, navigator: {}, addEventListener() {}, location: { hash: '' }, history: {}, matchMedia: () => ({}), setTimeout() {}, setInterval() {}, clearTimeout() {}, queueMicrotask() {}, crypto: {}, console, Date: Datum };
   vm.createContext(c);
   vm.runInContext(`(()=>{${s}\nglobalThis.App={S,vers(){QC=null},${namen}}})()`, c);
-  /* dag: op welke dag (jaar, maand, dag) opent de app? */
-  return { ...c.App, opDag(j, m, d) { klok.nu = +new Date(j, m - 1, d, 20); } };
+  /* dag: op welke dag (jaar, maand, dag) en op welk uur opent de app? */
+  return { ...c.App, kop, opDag(j, m, d, u = 20) { klok.nu = +new Date(j, m - 1, d, u); } };
 };
 /* toeval dat elke keer hetzelfde is, zodat je een uitslag kan nakijken */
 module.exports.toeval = zaad => {
