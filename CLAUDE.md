@@ -29,7 +29,7 @@ De opslag, de cache en de backup heten van binnen nog `sport-tracker`: verander 
 * Op zondag en de laatste dag van de maand rond je af (`weekVul`, `maandVul`, `wTaak`, `mTaak`, `rondK`), 1 stuk per scherm (`U.si`). Daarna kan het nog `NOG` dagen.
 
 ### Tekenen
-* De bloem (`bloem`, `blad`, `bvorm`, `groot`, `boeket`, `tuin`): 1 blad per deel, hoe beter hoe groter, dus bij spanning staat rustig rechts. Het midden is geel als je iets schreef (`wr`).
+* De bloem (`bloem`, `blad`, `bvorm`, `groot`, `boeket`, `tuin`): 1 blad per deel, hoe beter hoe groter, dus bij spanning staat rustig rechts. Het midden is geel als je iets schreef (`wr`). Een rustdag geeft geen blauw (`kleurt`), alleen een leeg blad: blauw is altijd bewogen.
 * Geef elke tekening een vaste maat, anders blaast de iPhone ze op. Tekeningen in de kop staan in `.tek`, met `--h` en `--r`. Het witte vel schuift er 26 pixels over.
 * Bouwstenen: `vak`, `vijf`, `trio`, `chip`, `schuif`, `det` (onthoudt of een stuk open staat), `vouw`, `lijst`, `dagW`. Gebruik die in plaats van een nieuwe opmaak.
 * Kleur heeft 1 betekenis: alleen een deel van je dag heeft een kleur (`--c1` tot `--c5`, `KL`), het dagboek is geel, wissen is rood, de rest is neutraal. De hoofdknop is `--ink`. Gekozen is overal `.on`: een tint en een rand.
@@ -145,3 +145,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 73. Opdracht 4: is gisteren of eergisteren leeg, dan vraagt Vandaag of het een gewone dag was (`gatD`, `gatH`), op de plaats van de tip. Ja zet alleen `gw`, met een klein grijs bloempje in de strook, je week en je maand. Vul je die dag toch in, dan is `gw` weg (`set`). Niet na een pauze, en bij wie 's ochtends invult alleen over eergisteren. `tests/gewoon.js` toont dat 10 gewone dagen niets veranderen.
 
 74. Opdracht 5: de proef heeft een vaste plek bovenaan bij Verbanden (`prfRij`, vanaf 7 ingevulde dagen) en een eigen scherm. Vanaf dag 14 stelt Vandaag 1 proef voor bij je eigen vraag (`prfV`, `prfH`): wat nu het minst vaak lukt. Weet de app dat niet, dan vraagt ze het 1 keer (`hoe`). Geen voorstel in een zware tijd, bij even geen doelen, met medicatie of tijdens een stap. Alcohol alleen voor wie het aantikte. De uitslag heeft 5 vormen (`uitsHtml`) en daarna 3 keuzes (`uitd`). Ermee doorgaan wordt een stap. Loting, duur en grenzen zijn niet veranderd.
+
+75. De blaadjes nagekeken. Een rustdag was 0,3 of 0,6 blauw, nu 0 en zonder kleur. Het blad van eten wordt een kwart kleiner als er te veel bij was dat liever minder mag (`eetT`), ook onder de grens van gevarieerd, en wat je nooit eet telt niet meer tegen. In de bloem van een maand is bewegen het geheel per week (`maandV`): 300 minuten stevig is vol. Slaap, energie en gevoel klopten. `good` en alle cijfers zijn gelijk gebleven.
