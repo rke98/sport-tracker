@@ -1588,7 +1588,7 @@ globalThis.WOORDEN = Object.assign(Object.create(null), {
 "Goedemorgen. Eerst hoe je sliep, daarna hoe gisteren was.": "Good morning. First how you slept, then how yesterday was.",
 "Nu nog hoe gisteren was.": "Now how yesterday was.",
 "Voor volwassenen vanaf 18 jaar. Howday stelt geen diagnose en vervangt geen arts.": "For adults aged 18 and over. Howday does not diagnose and does not replace a doctor.",
-"Elk blad is een deel van je dag. Hoe beter het ging, hoe groter het blad. Gevoel is je stemming en je spanning samen.": "Each petal is a part of your day. The better it went, the bigger the petal. Feeling is your mood and your tension together.",
+"Elk blad is een deel van je dag. Hoe beter het ging, hoe groter het blad. Gevoel volgt je stemming, en is kleiner bij veel spanning.": "Each petal is a part of your day. The better it went, the bigger the petal. Feeling follows your mood, and is smaller when you had a lot of tension.",
 "Op een rustdag blijft het blad van bewegen leeg.": "On a rest day the activity petal stays empty.",
 "Het midden wordt geel als je in je dagboek schreef. Je cijfers tonen hoe het ging, je dagboek zegt waarom. 2 of 3 zinnen is genoeg.": "The centre turns yellow when you wrote in your journal. Your numbers show how it went, your journal says why. 2 or 3 sentences is enough.",
 "<b>Elke zondag:</b> je weekrapport.": "<b>Every Sunday:</b> your weekly report.",

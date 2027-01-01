@@ -9,6 +9,7 @@ Klopt een regel niet met wat jij wil, verander dan eerst de regel hier en daarna
 1. **Blauw betekent bewogen.** Een rustdag of een dag zonder beweging geeft nergens blauw: niet bij Vandaag, in de strook, je week, je maand of de bloem van een maand.
 2. **Een blad met kleur is ingevuld, een leeg blad niet.** Alleen een rustdag is ingevuld zonder kleur.
 3. **Beter is nooit een kleiner blad.** Beter geslapen, meer energie, rustiger, langer bewogen of meer groente maakt een blad nooit kleiner. Fastfood erbij maakt het nooit groter.
+18. **Een slecht antwoord is altijd een klein blad.** Bij slaap, energie en stemming is van Slecht hooguit een tiende van het blad gekleurd, van Matig een kwart, van Oké minder dan de helft en van Goed twee derde, wat je verder ook invult. Het blad van stemming volgt je stemming. Veel spanning maakt het een stap kleiner, weinig spanning nooit groter.
 4. **Het midden is alleen geel als je die dag iets schreef.**
 
 ## De woorden

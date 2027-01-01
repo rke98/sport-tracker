@@ -29,7 +29,7 @@ De opslag, de cache en de backup heten van binnen nog `sport-tracker`: verander 
 * Op zondag en de laatste dag van de maand rond je af (`weekVul`, `maandVul`, `wTaak`, `mTaak`, `rondK`), 1 stuk per scherm (`U.si`). Daarna kan het nog `NOG` dagen.
 
 ### Tekenen
-* De bloem (`bloem`, `blad`, `bvorm`, `groot`, `boeket`, `tuin`): 1 blad per deel, hoe beter hoe groter, dus bij spanning staat rustig rechts. Het midden is geel als je iets schreef (`wr`). Een rustdag geeft geen blauw (`kleurt`), alleen een leeg blad: blauw is altijd bewogen.
+* De bloem (`bloem`, `blad`, `bvorm`, `groot`, `boeket`, `tuin`): 1 blad per deel, hoe beter hoe groter, dus bij spanning staat rustig rechts. Het blad van gevoel volgt je stemming (`blad`) en is een stap kleiner bij veel spanning. Het midden is geel als je iets schreef (`wr`). Een rustdag geeft geen blauw (`kleurt`), alleen een leeg blad: blauw is altijd bewogen.
 * Geef elke tekening een vaste maat, anders blaast de iPhone ze op. Tekeningen in de kop staan in `.tek`, met `--h` en `--r`. Het witte vel schuift er 26 pixels over.
 * Bouwstenen: `vak`, `vijf`, `trio`, `chip`, `schuif`, `det` (onthoudt of een stuk open staat), `vouw`, `lijst`, `dagW`. Gebruik die in plaats van een nieuwe opmaak.
 * Kleur heeft 1 betekenis: alleen een deel van je dag heeft een kleur (`--c1` tot `--c5`, `KL`), het dagboek is geel, wissen is rood, de rest is neutraal. De hoofdknop is `--ink`. Gekozen is overal `.on`: een tint en een rand.
@@ -162,3 +162,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 80. De proef bij Verbanden staat er nu ook voor dag 7 (`prfRij`), grijs, met hoelang nog. In een zware tijd of bij even geen doelen blijft ze weg. Nog een les: kijk na of een nieuwe versie echt online staat voor je zegt dat de gebruiker ze kan testen. Van 29 december tot 1 januari stond GitHub Pages uit omdat de map op privé stond, en draaide de iPhone ongemerkt op de oude versie.
 
 81. Onderaan Opties staat welke versie op dit toestel staat (`VERSIE`, `versie`), zodat een tester kan zeggen of die bij is. `tests/fouten.js` geeft een fout als het nummer niet meeging.
+
+82. De bladen waren te groot, gemeld door de gebruiker: bij Slecht was een vijfde gekleurd, en met weinig spanning erbij de helft, want gevoel was het gemiddelde van stemming en spanning. Nu volgt het je stemming, en `bvorm` begint bij een puntje: 7, 21, 41, 67 en 100% gekleurd. De knoppen waarop je tikt krimpen mee. In je week is het kortste blad langer, want daar is het hart groter (`boeket`). Regel 18 meet het oppervlak na. Aan het rekenen is niets veranderd.
