@@ -125,7 +125,7 @@ Deze keuzes gelden tot de gebruiker ze zelf verandert.
 * Doe 1 stap per keer. Leg in gewone taal uit wat je veranderde en hoe de gebruiker het test.
 
 ## Testen
-* `docs/regels.md` zegt in gewone taal wat altijd waar moet zijn op het scherm. `node tests/regels.js` kijkt dat na bij 104 verzonnen mensen (`tests/mensen.js`), in ongeveer 1 minuut.
+* `docs/regels.md` zegt in gewone taal wat altijd waar moet zijn op het scherm. `node tests/regels.js` kijkt dat na bij 116 verzonnen mensen (`tests/mensen.js`), in ongeveer 1 minuut.
 * Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js`, `node tests/tijdzone.js`, `node tests/fouten.js` en `node tests/regels.js`. Alle 5 geven 0 fouten.
 * Vind je een fout in wat de app toont: maak eerst een regel of een vast geval (`tests/fouten.js`) dat ze ziet, en herstel ze daarna pas. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`. Verander je wat een dag laat meetellen, dan ook `node tests/gewoon.js`. Raak je de proef aan, dan ook `node tests/proef.js`.
 * `node tests/verbanden.js 60` en `node tests/kans.js 60` geven voor en na precies hetzelfde.
@@ -157,3 +157,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 78. De regels (`docs/regels.md`) en hun test. Ze rekent zelf na uit de ruwe dagen, zonder de functies van de app, anders keurt een fout zichzelf goed. De app van voor punt 75 geeft er honderden fouten op. Ze vond 5 nieuwe: raad over eten na een zware maand of bij even geen doelen (`lijfRij`), 1 dagen per week (`mrep`), 1 nachten in de tekst voor AI (`bedF`), gisteren bij de spiergroepen op een vorige dag (`agoT`), en een zin over je nacht tijdens een proef over slaap (`tip`). Een nieuw soort mens of scherm hoort ook in de test.
 
 79. De knop om te kopiëren voor een AI verdween voor dag 14, en de gebruiker zocht ernaar. Hij staat er nu altijd (`copy`, grijs met `copyw` eronder). De zin over 14 dagen bovenaan is weg. Nieuwe regel 17: wat pas later kan, staat er al. De test keek tot nu toe alleen of wat er staat klopt, niet of er iets ontbreekt.
+
+80. De proef bij Verbanden staat er nu ook voor dag 7 (`prfRij`), grijs, met hoelang nog. In een zware tijd of bij even geen doelen blijft ze weg. Nog een les: kijk na of een nieuwe versie echt online staat voor je zegt dat de gebruiker ze kan testen. Van 29 december tot 1 januari stond GitHub Pages uit omdat de map op privé stond, en draaide de iPhone ongemerkt op de oude versie.

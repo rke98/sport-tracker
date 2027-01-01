@@ -21,7 +21,7 @@ Klopt een regel niet met wat jij wil, verander dan eerst de regel hier en daarna
 
 ## De knoppen
 
-17. **Wat pas later kan, staat er al.** De knop om te kopiëren voor een AI verdwijnt niet voor dag 14. Hij is dan grijs, en eronder staat hoeveel dagen het nog duurt.
+17. **Wat pas later kan, staat er al.** De knop om te kopiëren voor een AI verdwijnt niet voor dag 14. Hij is dan grijs, en eronder staat hoeveel dagen het nog duurt. Hetzelfde geldt voor de proef bij Verbanden voor dag 7, behalve in een zware tijd of bij even geen doelen: dan nodigt de app niet uit.
 
 ## De raad
 

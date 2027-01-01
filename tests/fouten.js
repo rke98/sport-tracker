@@ -30,4 +30,8 @@ begin(); vul('2026-11-01', 28, i => i % 7 ? {} : loop); kijk('gemiddeld 1 dag pe
 begin(); vul('2026-11-01', 28, () => ({ mood: 1, energy: 1, tens: 5, food: { veg: 1 } })); const bord = () => A.lijfRij('2026-11')[1]; kijk('geen raad over eten na een zware maand', !/Kan vaker|Genoeg groente op/.test(bord())); begin({ rust: true }); vul('2026-11-01', 28, () => ({ food: { veg: 1 } })); kijk('ook niet bij even geen doelen', !/Kan vaker|Genoeg groente op/.test(bord())); S.conf.rust = false; vers(); kijk('anders wel', /Kan vaker/.test(bord()));
 begin({ trial: { k: 'caf', start: '2026-12-21', plan: A.newPlan(4, true) }, parts: { caf: [['2026-01-01']] } }); vul(A.add(T, -9), 10, i => i === 9 ? { sleep: 1, rest: undefined } : { sleep: 4 }); kijk('geen woord over je nacht tijdens een proef over slaap', !/mindere nacht/.test(A.tip()), A.tip()); S.conf.trial = null; vers(); kijk('anders wel', /mindere nacht/.test(A.tip()), A.tip());
 
+/* 1 januari 2027, punt 79 en 80: wat ontbrak, en wat de test vond bij wie pas begint */
+for (const n of [3, 13, 14]) { begin(); vul(A.add(T, 1 - n), n); Object.assign(A.U, { tab: 'over', ins: 'versl' }); const h = A.V.over(); kijk(`de knop om te kopiëren staat er na ${n} dagen`, /id="copy"/.test(h) && /id="copy" disabled/.test(h) === n < 14); A.U.ins = 'verb'; const v = A.V.over(); kijk(`en de proef bij Verbanden`, /id="prfk"/.test(v) && /id="prfk"[^>]*disabled/.test(v) === n < 7); }
+begin({ rust: true }); vul('2026-11-01', 28, i => i % 2 ? {} : loop); kijk('even geen doelen: geen woord over je doel in je maand', !/doel/.test(A.mrep('2026-11').G.join()), A.mrep('2026-11').G);
+
 console.log(fout ? fout + ' fouten' : 'Alles klopt'); process.exitCode = fout ? 1 : 0;
