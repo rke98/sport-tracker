@@ -61,6 +61,7 @@ begin(); vul(A.add(T, -40), 41, () => ({ mood: 1, energy: 1, sleep: 1 })); Objec
 begin(); for (const [tb, tu, kan] of [['08:00', '07:00', 0], ['23:00', '23:00', 0], ['12:00', '11:50', 0], ['23:30', '07:15', 1]]) { const x = { d: T, tb, tu }; kijk(`${tb} tot ${tu}: ${kan ? 'gewoon' : 'de app vraagt of dat klopt, en telt het niet mee'}`, /Klopt dat\?/.test(A.urenH(x, T)) === !kan && (A.inBed(x) != null) === !!kan); }
 
 /* de versie onderaan Opties moet mee omhoog, anders weet niemand welke app er op een toestel staat */
+{ const H = require('fs').readFileSync(process.env.APP || require('path').join(__dirname, '..', 'index.html'), 'utf8'), m = H.match(/ook een antwoord:|ook (?:dat is )?(?:goed|iets) om te weten|niet uit een boek|, niet over jou|niet om perfecte|<li><b>[^<]*\.<\/b>/i); kijk('geen zinnen die als een chatbot klinken (punt 85)', !m, m?.[0]); }
 { const n = +[...require('fs').readFileSync(require('path').join(__dirname, '..', 'CLAUDE.md'), 'utf8').matchAll(/^(\d+)\. /gm)].at(-1)[1]; kijk(`de versie is het laatste punt in CLAUDE.md (${n})`, A.VERSIE[0] === n, A.VERSIE); }
 
 console.log(fout ? fout + ' fouten' : 'Alles klopt'); process.exitCode = fout ? 1 : 0;
