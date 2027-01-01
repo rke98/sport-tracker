@@ -125,7 +125,8 @@ Deze keuzes gelden tot de gebruiker ze zelf verandert.
 * Doe 1 stap per keer. Leg in gewone taal uit wat je veranderde en hoe de gebruiker het test.
 
 ## Testen
-* `docs/regels.md` zegt in gewone taal wat altijd waar moet zijn op het scherm. `node tests/regels.js` kijkt dat na bij 116 verzonnen mensen (`tests/mensen.js`), in ongeveer 1 minuut.
+* `docs/regels.md` zegt in gewone taal wat altijd waar moet zijn op het scherm. `node tests/regels.js` kijkt dat na bij 116 verzonnen mensen (`tests/mensen.js`), in ongeveer 1 minuut. `tests/natellen.js` hoort daarbij en telt elk cijfer na.
+* `docs/controle.md` is de opdracht voor een volledige controle. Draai ze na een grote verandering.
 * Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js`, `node tests/tijdzone.js`, `node tests/fouten.js` en `node tests/regels.js`. Alle 5 geven 0 fouten.
 * Vind je een fout in wat de app toont: maak eerst een regel of een vast geval (`tests/fouten.js`) dat ze ziet, en herstel ze daarna pas.
 * Verhoog bij elke ronde `VERSIE` (nummer van het punt hieronder, en de dag). Kijk na het zetten op `main` of https://rke98.github.io/sport-tracker/ gelijk is aan `index.html`. Een toestel heeft de nieuwe versie pas de 2e keer dat de app opent. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`. Verander je wat een dag laat meetellen, dan ook `node tests/gewoon.js`. Raak je de proef aan, dan ook `node tests/proef.js`.
@@ -164,3 +165,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 81. Onderaan Opties staat welke versie op dit toestel staat (`VERSIE`, `versie`), zodat een tester kan zeggen of die bij is. `tests/fouten.js` geeft een fout als het nummer niet meeging.
 
 82. De bladen waren te groot, gemeld door de gebruiker: bij Slecht was een vijfde gekleurd, en met weinig spanning erbij de helft, want gevoel was het gemiddelde van stemming en spanning. Nu volgt het je stemming, en `bvorm` begint bij een puntje: 7, 21, 41, 67 en 100% gekleurd. De knoppen waarop je tikt krimpen mee. In je week is het kortste blad langer, want daar is het hart groter (`boeket`). Regel 18 meet het oppervlak na. Aan het rekenen is niets veranderd.
+
+83. De grote controle volgens `docs/controle.md`, met een frisse blik op 50 beelden. Hersteld: je slechtste maand en een proef van 0% zaten achter de heuvel (`jaarT`, `plant`), laag duurde langer dan je invulde (`zwaar`), Signalen sprak het blok erboven tegen, geen verband heette na 3 weken al een antwoord (`linksHtml`), en perioden van 10 en 28 dagen werden vergeleken (`freqL`). De testen telden bijna geen cijfers na: `tests/natellen.js` doet dat nu, en regel 19 tot 25 kwamen erbij. 35 fouten in een kopie van de app worden nu allemaal gezien. `VAN=101 node tests/regels.js` geeft andere mensen. Aan de toetsen is niets veranderd.
