@@ -1150,6 +1150,7 @@ globalThis.WOORDEN = Object.assign(Object.create(null), {
 "Eerste indruk, met {0}% kans dat het klopt: {1}": "First impression, with a {0}% chance of being right: {1}",
 "zelf geschat:": "my own guess:",
 "Backup kiezen": "Choose a backup",
+"Ik heb al een backup": "I already have a backup",
 "Onderdelen": "Parts",
 "Vorige dag": "Previous day",
 "Volgende dag": "Next day",
