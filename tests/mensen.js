@@ -6,8 +6,8 @@ const klem = v => Math.max(1, Math.min(5, Math.round(v))), ALT = [['2020-01-01']
 const SOORT = {
   gewoon: { n: 420, in: .93, mv: .5, conf: { wil: 'energy' } },
   rust: { n: 120, in: .95, mv: .06 },
-  sportief: { n: 200, in: .95, mv: .97, zwaarder: 1, conf: { parts: { split: ALT, weight: ALT, body: ALT, photo: ALT } } },
-  slordig: { n: 260, in: .45, mv: .4 },
+  sportief: { n: 200, in: .95, mv: .97, zwaarder: 1, conf: { goal: 4, parts: { split: ALT, weight: ALT, body: ALT, photo: ALT } } },
+  slordig: { n: 260, in: .45, mv: .4, conf: { goal: 3 } },
   losse_vragen: { n: 150, in: .9, mv: .4, half: .5 },
   zwaar: { n: 200, in: .8, mv: .2, g: -1.6, conf: { wil: 'mood' } },
   zakt: { n: 160, in: .95, mv: .8, zakt: 1 },

@@ -19,8 +19,10 @@ Klopt een regel niet met wat jij wil, verander dan eerst de regel hier en daarna
 6. **Op een vorige dag staat geen vandaag, gisteren of morgen.**
 7. **Elk getal klopt met je dagen.** Dagen ingevuld, bewogen, gevarieerd gegeten en geschreven, je minuten en je beste dag zijn nageteld. 5 van 4 bestaat niet.
 8. **Er staat niets kapots.** Geen 1 dagen, 2 dag of 0,5 dagen, geen lege of vreemde woorden zoals undefined.
-9. **Het woord past bij het cijfer.** Staat er beter of meer, dan is het eerste cijfer ook echt beter of meer.
+9. **Het woord past bij het cijfer.** Staat er beter of meer, dan is het eerste cijfer ook echt beter of meer. Een zware week is dat ook in cijfers. Was ze alleen lager dan je eigen weken, dan staat er zwaarder dan je gewend bent.
 
+26. **Onder een vraag staat geen tweede vraag.** Een tip komt pas als je klaar bent met de vragen.
+27. **Wat je niet zelf koos, heet een voorstel.** Koos je nog geen doel voor bewegen, dan noemt de app het niet jouw doel.
 20. **Wat op 1 scherm staat, spreekt elkaar niet tegen.** Staat er dat je duidelijk meer energie hebt, dan staat eronder niet dat er niets opvallends is. Een blok zonder inhoud staat er niet.
 21. **Te vroeg is geen antwoord.** In je eerste 60 ingevulde dagen heet geen verband gevonden gewoon te vroeg.
 22. **Je vergelijkt alleen perioden die ongeveer even vol zijn.** 10 ingevulde dagen zet de app niet naast 28.
@@ -30,11 +32,11 @@ Klopt een regel niet met wat jij wil, verander dan eerst de regel hier en daarna
 
 ## De knoppen
 
-17. **Wat pas later kan, staat er al.** De knop om te kopiëren voor een AI verdwijnt niet voor dag 14. Hij is dan grijs, en eronder staat hoeveel dagen het nog duurt. Hetzelfde geldt voor de proef bij Verbanden voor dag 7, behalve in een zware tijd of bij even geen doelen: dan nodigt de app niet uit.
+17. **Wat pas later kan, staat er al.** De knop om te kopiëren voor een AI verdwijnt niet voor dag 14. Hij is dan grijs, en eronder staat hoeveel dagen het nog duurt. Hetzelfde geldt voor de proef bij Verbanden voor dag 7. In een zware tijd of bij even geen doelen nodigt de app niet uit, en staat er waarom.
 
 ## De raad
 
-10. **Raad past bij je dag.** Geen wandeling op een rustdag of als je ziek bent. Geen werkpunt en geen raad over eten in een zware week of maand, of als je Even geen doelen koos. Dan staat ook nergens je doel.
+10. **Raad past bij je dag.** Geen wandeling op een rustdag of als je ziek bent. Geen werkpunt en geen raad over eten in een zware week of maand, of als je Even geen doelen koos. Dan staat ook nergens je doel. Op een zware dag vraagt de app niet om een backup.
 11. **Te veel is pas te veel als je het vaker at dan de richtlijn zegt.** 1 keer fastfood is nooit te veel.
 
 ## Je gegevens
