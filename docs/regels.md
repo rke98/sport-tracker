@@ -19,6 +19,10 @@ Klopt een regel niet met wat jij wil, verander dan eerst de regel hier en daarna
 8. **Er staat niets kapots.** Geen 1 dagen of 2 dag, geen lege of vreemde woorden zoals undefined.
 9. **Het woord past bij het cijfer.** Staat er beter of meer, dan is het eerste cijfer ook echt beter of meer.
 
+## De knoppen
+
+17. **Wat pas later kan, staat er al.** De knop om te kopiëren voor een AI verdwijnt niet voor dag 14. Hij is dan grijs, en eronder staat hoeveel dagen het nog duurt.
+
 ## De raad
 
 10. **Raad past bij je dag.** Geen wandeling op een rustdag of als je ziek bent. Geen werkpunt en geen raad over eten in een zware week of maand, of als je Even geen doelen koos.

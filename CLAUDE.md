@@ -84,7 +84,7 @@ Zo lees je gegevens:
 * Er is geen diagnose, en geen zin die belooft dat Howday klachten voorkomt, vermindert of ontdekt.
 
 ## Tekst voor AI
-* 1 tekst om te kopiëren (`rap`): `opdracht` en `bestand`. De laatste 13 weken (`RW`) dag per dag, het jaar per week en per maand. Kopiëren kan vanaf 14 dagen.
+* 1 tekst om te kopiëren (`rap`): `opdracht` en `bestand`. De laatste 13 weken (`RW`) dag per dag, het jaar per week en per maand. Kopiëren kan vanaf 14 dagen. Ervoor staat de knop er grijs, met hoeveel dagen het nog duurt.
 * Eigen woorden (dagboek, over mij, doelen, namen van eigen extra's, zorgen, lijst, open weekvragen, wat er groots veranderde) gaan alleen mee met het dagboek. Let daarop bij alles wat je toevoegt aan `opdracht`, `bestand` of `known`. De vraag die iemand voor dit rapport schrijft, gaat altijd mee.
 * Regels die moeten blijven: over wat ik doe en nooit over hoe ik ben, motieven alleen als vraag, tijd in bed is geen slaap, de volgorde binnen 1 dag is onbekend, en een studie alleen als de AI ze zelf opende.
 * Op het Rapport scherm komt niets bij zonder iets weg te halen. De tekst noemt geen merk als enige.
@@ -155,3 +155,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 77. Op het eerste startscherm staat onder Volgende de regel Ik heb al een backup (`stb`, knop `bkopen`). Na het terugzetten sta je meteen op Vandaag, na Annuleer weer op het startscherm. De hele weg van bewaren en terugzetten is nagekeken met elk veld, in 3 tijdzones, met kapotte bestanden en met bijna 19.000 willekeurige stappen: de app keurde haar eigen backup altijd goed.
 
 78. De regels (`docs/regels.md`) en hun test. Ze rekent zelf na uit de ruwe dagen, zonder de functies van de app, anders keurt een fout zichzelf goed. De app van voor punt 75 geeft er honderden fouten op. Ze vond 5 nieuwe: raad over eten na een zware maand of bij even geen doelen (`lijfRij`), 1 dagen per week (`mrep`), 1 nachten in de tekst voor AI (`bedF`), gisteren bij de spiergroepen op een vorige dag (`agoT`), en een zin over je nacht tijdens een proef over slaap (`tip`). Een nieuw soort mens of scherm hoort ook in de test.
+
+79. De knop om te kopiëren voor een AI verdween voor dag 14, en de gebruiker zocht ernaar. Hij staat er nu altijd (`copy`, grijs met `copyw` eronder). De zin over 14 dagen bovenaan is weg. Nieuwe regel 17: wat pas later kan, staat er al. De test keek tot nu toe alleen of wat er staat klopt, niet of er iets ontbreekt.

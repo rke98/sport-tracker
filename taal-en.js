@@ -1550,7 +1550,7 @@ globalThis.WOORDEN = Object.assign(Object.create(null), {
 "Donker is {0}. Licht is een dag zonder. Alleen een rand is niet ingevuld.": "Dark is {0}. Light is a day without. Only an outline means not filled in.",
 "Hoe hoger de bloem, hoe beter die maand voelde. {0} tellen samen. Tik op een maand om die te openen.": "The taller the flower, the better that month felt. {0} count together. Tap a month to open it.",
 "Je maanden": "Your months",
-"<b>Vanaf 14 ingevulde dagen kan je een rapport maken.</b> Je hebt er nu {0}.": "<b>From 14 days filled in you can make a report.</b> You have {0} now.",
+"<b>Nog {0} {1} invullen, dan kan je kopiëren.</b> Een AI heeft er minstens 14 nodig.": "<b>Fill in {0} more {1}, then you can copy.</b> An AI needs at least 14.",
 "Gekopieerd, met je dagboek": "Copied, with your journal",
 "Gekopieerd, zonder dagboek": "Copied, without journal",
 "Staat aan": "On",
