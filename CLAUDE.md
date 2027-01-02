@@ -19,7 +19,7 @@ De opslag, de cache en de backup heten van binnen nog `sport-tracker`: verander 
 
 ### Vandaag
 * `V.dag` maakt een lijst delen `BQ` met `blk`. Een kaartje (`kaart`, `vierK`) opent een eigen scherm (`deelHtml`, `U.blk`).
-* De volgorde is slaap, energie, stemming, spanning, bewegen, eten, gewerkt, extra's, dagboek. `volg` en `nogOpen` kiezen het volgende deel, `openV` de open vraag.
+* De volgorde is slaap, energie, stemming, spanning, gewerkt, bewegen, eten, extra's, dagboek. De eerste 5 zijn vragen op Vandaag zelf, de rest heeft een eigen scherm. `volg` en `nogOpen` kiezen het volgende deel, `openV` de open vraag.
 * Slaap is 3 stappen (`SLS`): hoe sliep je, je uren, hoelang lag je wakker. Stap 2 en 3 mag je overslaan.
 * Doelen, Zorgen en Laatste keer (`LOS`) staan onder Meer en tellen niet mee voor een volledige dag. Dagboek en doelen ook niet (`vrij`).
 * 's Ochtends is alleen slaap genoeg (`ochtend`). Tot 4 uur 's nachts hoort bij de dag ervoor (`today`). `DAG` is de dag op het scherm, ook als de app 's nachts open bleef.
@@ -172,3 +172,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 84. De 7 voorstellen uit de grote controle, goedgekeurd door de gebruiker. De strook blijft in kleur als je je week nog moet schatten (`strip7`), een zware dag vraagt niet om een backup (`bkH`), een week of maand die alleen lager is dan je eigen weken heet zwaarder dan je gewend bent (`eig`), een tip komt pas na de vragen (`raad`), en bij wat goed ging staat een vinkje in plaats van een pijl, anders een rondje (`pt`). Koos je zelf geen doel, dan heet 3 dagen een voorstel (`goalZ`). De proef blijft altijd staan: kan het nu niet, dan zegt de grijze rij waarom (`prfRij`). Regel 26 en 27 zijn nieuw.
 
 85. De gebruiker vroeg of teksten of ontwerpen verraden dat AI ze maakte. Herschreven in 2 talen: de uitleg bij het dagboek (7 vette punten werden 4 zinnen met het voorbeeld), de zinnen van de soort Niet dit, maar dat, en de troost die telkens terugkwam (Dat is ook een antwoord). Wat waarschuwt bleef, korter: geen bewijs, geen oorzaak, niets over je gezondheid. `tests/fouten.js` ziet het als zo een zin terugkomt, en regel 21 zoekt nu de nieuwe zin. De tekst voor AI en het rekenen zijn niet veranderd. Nog niet gedaan: de vele gelijke kaartjes met een icoon, en de openbare map.
+
+86. Gewerkt staat net na spanning, gevraagd door de gebruiker: het is een vraag op Vandaag zelf, en tussen eten en extra's sprong je daarvoor even terug. Na spanning komt ze vanzelf (`pick`, `openV`), niet na een zware dag en niet 's ochtends. Zo was deze dag heeft dezelfde volgorde (`dagD`). Ook hersteld: op een vorige zware dag opende Verder met gewerkt een leeg scherm (`vrd`). Aan het rekenen is niets veranderd.

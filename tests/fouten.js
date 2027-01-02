@@ -1,6 +1,6 @@
 /* Elke fout die iemand ooit vond, als vast geval. Vind je er een bij, zet ze hier dan onderaan. Zo komt ze niet ongemerkt terug.
    Algemene regels staan in tests/regels.js, hier staan de precieze gevallen. Gebruik: node tests/fouten.js */
-const laad = require('./app.js'), A = laad('S,U,VC,add,foods,tip,trialDay,newPlan,jStap,jaarHtml,weekG,weekZ,loadHtml,mrep,stapHtml,hist,bloem,boeket,blad,bew,V,lijfRij,bestand,VERSIE,uitsHtml,jaarT,jaar,freqL,zwaar,linksHtml,tEnd,gatD,wegW,today,dDone,zoek,V,csv,gezien,sigK,nSig,urenH,inBed'), S = A.S, T = '2026-12-30';
+const laad = require('./app.js'), A = laad('S,U,VC,add,foods,tip,trialDay,newPlan,jStap,jaarHtml,weekG,weekZ,loadHtml,mrep,stapHtml,hist,bloem,boeket,blad,bew,V,lijfRij,bestand,VERSIE,uitsHtml,jaarT,jaar,freqL,zwaar,linksHtml,tEnd,gatD,wegW,today,dDone,zoek,V,csv,gezien,sigK,nSig,urenH,inBed,openV'), S = A.S, T = '2026-12-30';
 let fout = 0; const kijk = (n, ok, x = '') => { if (!ok) fout++; console.log((ok ? 'goed  ' : 'FOUT  ') + n + (ok ? '' : '  ' + String(JSON.stringify(x)).slice(0, 300))); };
 /* begin: een lege app op woensdag 30 december. vers: na elke verandering aan je dagen */
 const vers = () => { for (const k in A.VC) delete A.VC[k]; A.vers(); }, begin = (conf = {}, dag = [2026, 12, 30]) => { S.days = {}; S.weeks = {}; S.months = {}; S.conf = { seen: true, ...conf }; Object.assign(A.U, { tab: 'dag', d: null, w: null, m: null, jr: '' }); A.opDag(...dag); vers(); };
@@ -59,6 +59,15 @@ begin(); vul(A.add(T, -4), 5, i => ({ sleep: i + 1, mood: 5 - i, note: 'tekst ' 
 begin(); vul(A.add(T, -40), 41, () => ({ mood: 1, energy: 1, sleep: 1 })); Object.assign(A.U, { tab: 'over', ins: 'nu' }); { const voor = S.conf.sig !== A.sigK(); try { A.gezien(); } catch (e) { /* de opslag ontbreekt hier */ } kijk('de stip bij Inzicht verdwijnt als je het signaal zag', A.nSig() > 0 && voor && S.conf.sig === A.sigK(), [voor, S.conf.sig]); }
 
 begin(); for (const [tb, tu, kan] of [['08:00', '07:00', 0], ['23:00', '23:00', 0], ['12:00', '11:50', 0], ['23:30', '07:15', 1]]) { const x = { d: T, tb, tu }; kijk(`${tb} tot ${tu}: ${kan ? 'gewoon' : 'de app vraagt of dat klopt, en telt het niet mee'}`, /Klopt dat\?/.test(A.urenH(x, T)) === !kan && (A.inBed(x) != null) === !!kan); }
+
+/* 2 januari 2027, punt 86: gewerkt staat na spanning. mist: een dag waarop enkel gewerkt nog open is */
+{ const mist = { mood: 2, sleep: 2, work: undefined }, H = () => A.V.dag();
+  begin(); S.days[T] = { d: T, sleep: 3, energy: 3, mood: 3, tens: 3 }; vers(); let h = H(); const p = ['q_tens', 'b_work', 'b_mv', 'b_eat', 'b_tags'].map(k => h.indexOf(`id="${k}"`));
+  kijk('gewerkt staat tussen spanning en bewegen', p.every((v, i) => v > 0 && (!i || v > p[i - 1])), p); kijk('na spanning komt de vraag of je werkte', /Heb je vandaag gewerkt/.test(h) && /5 van 9/.test(h));
+  A.opDag(2026, 12, 30, 9); vers(); h = H(); kijk("'s ochtends vraagt de app dat niet vanzelf", !/Heb je vandaag gewerkt/.test(h) && /id="vrd"[^>]*data-a="naar" data-v="work"/.test(h));
+  begin(); S.days[T] = dag(mist); vers(); kijk('na een zware dag ook niet', A.openV(S.days[T]) === null && !/Heb je vandaag gewerkt/.test(H()));
+  begin(); const g = A.add(T, -1); S.days[g] = dag(mist); A.U.d = g; vers(); h = H(); kijk('op een vorige zware dag opent Verder met gewerkt de vraag, geen leeg scherm', /id="vrd"[^>]*data-a="naar" data-v="work"/.test(h), (h.match(/<button id="vrd"[^>]*>/) || [])[0]);
+  A.U.d = null; }
 
 /* de versie onderaan Opties moet mee omhoog, anders weet niemand welke app er op een toestel staat */
 { const H = require('fs').readFileSync(process.env.APP || require('path').join(__dirname, '..', 'index.html'), 'utf8'), m = H.match(/ook een antwoord:|ook (?:dat is )?(?:goed|iets) om te weten|niet uit een boek|, niet over jou|niet om perfecte|<li><b>[^<]*\.<\/b>/i); kijk('geen zinnen die als een chatbot klinken (punt 85)', !m, m?.[0]); }
