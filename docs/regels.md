@@ -34,6 +34,9 @@ Klopt een regel niet met wat jij wil, verander dan eerst de regel hier en daarna
 
 17. **Wat pas later kan, staat er al.** De knop om te kopiëren voor een AI verdwijnt niet voor dag 14. Hij is dan grijs, en eronder staat hoeveel dagen het nog duurt. Hetzelfde geldt voor de proef bij Verbanden voor dag 7. In een zware tijd of bij even geen doelen nodigt de app niet uit, en staat er waarom.
 
+28. **Hooguit 1 kaart tegelijk op Vandaag.** Een vergeten dag, je eerste 2 weken, een backup, een proef en een inzicht wachten op elkaar, en komen pas als je dag klaar is of 's ochtends na je slaap. Onder een open vraag staat er nooit een. Alleen wie al 4 weken geen backup maakte, ziet die vraag ook halverwege, helemaal onderaan.
+29. **Een volledig antwoord heet nooit leeg.** Bekeek je de extra's en tikte je niets aan, dan staat er Geen met een vinkje.
+
 ## De raad
 
 10. **Raad past bij je dag.** Geen wandeling op een rustdag of als je ziek bent. Geen werkpunt en geen raad over eten in een zware week of maand, of als je Even geen doelen koos. Dan staat ook nergens je doel. Op een zware dag vraagt de app niet om een backup.

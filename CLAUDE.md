@@ -25,7 +25,7 @@ De opslag, de cache en de backup heten van binnen nog `sport-tracker`: verander 
 * 's Ochtends is alleen slaap genoeg (`ochtend`). Tot 4 uur 's nachts hoort bij de dag ervoor (`today`). `DAG` is de dag op het scherm, ook als de app 's nachts open bleef.
 * Is de dag klaar (`dagAf`), dan staan er een grote bloem en hooguit 1 inzicht (`eerst`). De kaartjes zitten dan dicht onder Pas iets aan.
 * De start is 3 schermen (`startW`, `startV`, `keuzH`): welkom, je vraag, wat past bij jou.
-* De eerste 14 ingevulde dagen: hooguit 1 kaart per dag (`begin`), niet op een zware dag. Na een pauze van 7 dagen staat er Welkom terug (`wegW`), zonder verwijt.
+* De eerste 14 ingevulde dagen: hooguit 1 kaart per dag (`begin`), niet op een zware dag. Op Vandaag staat nooit meer dan 1 kaart (punt 88). Na een pauze van 7 dagen staat er Welkom terug (`wegW`), zonder verwijt.
 * Op zondag en de laatste dag van de maand rond je af (`weekVul`, `maandVul`, `wTaak`, `mTaak`, `rondK`), 1 stuk per scherm (`U.si`). Daarna kan het nog `NOG` dagen.
 
 ### Tekenen
@@ -176,3 +176,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 86. Gewerkt staat net na spanning, gevraagd door de gebruiker: het is een vraag op Vandaag zelf, en tussen eten en extra's sprong je daarvoor even terug. Na spanning komt ze vanzelf (`pick`, `openV`), niet na een zware dag en niet 's ochtends. Zo was deze dag heeft dezelfde volgorde (`dagD`). Ook hersteld: op een vorige zware dag opende Verder met gewerkt een leeg scherm (`vrd`). Aan het rekenen is niets veranderd.
 
 87. De app nagelopen op gebruiksgemak. Een fout hersteld die er sinds punt 73 in zat: tikte je bij je week of maand een ingevulde dag aan, dan stond er alleen Een gewone dag, en niet wat je invulde (`dagK`). Geen enkele test opende dat vel: `tests/natellen.js` doet dat nu bij elke dag. Ook hersteld: Alcohol brak midden in het woord bij Hoe vaak (`.hv`), en het pijltje achter een regel stond lager dan de tekst.
+
+88. De 5 voorstellen na punt 87, goedgekeurd door de gebruiker. Kaarten op Vandaag wachten tot je dag klaar is, 1 tegelijk, in deze volgorde: vergeten dag, `begin`, backup, proef, inzicht (`rust1`, `inz`, `bkT`). Tot dan staat er een rij Gisteren nog invullen. Wie zijn dag nooit afmaakt, krijgt de backup na 4 weken toch, onderaan (`bkL`). Je week schatten heeft 1 knop, Overslaan (`gskip`). Rustdag gaat vanzelf verder als je alles afloopt (`rest`). Extra's bekeken zonder iets aan te tikken heet Geen. Wat onder je dag staat, zijn rijen (`kn`, `.prk`). Regel 28 en 29 zijn nieuw.

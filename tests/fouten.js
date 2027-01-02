@@ -73,6 +73,15 @@ begin(); for (const [tb, tu, kan] of [['08:00', '07:00', 0], ['23:00', '23:00', 
 begin(); vul('2026-12-29', 1, () => ({ note: 'Lange wandeling' })); S.days['2026-12-28'] = { d: '2026-12-28', gw: true }; vers();
 { const k = d => A.dagK(A.add(T, d), []); kijk('een ingevulde dag toont wat je invulde', /Lange wandeling/.test(k(-1)) && !/Een gewone dag/.test(k(-1)) && /Pas deze dag aan/.test(k(-1)), k(-1)); kijk('een gewone dag heet een gewone dag', /Een gewone dag/.test(k(-2)), k(-2)); kijk('een lege dag heet leeg', /nog niet ingevuld/.test(k(-3)), k(-3)); }
 
+/* 2 januari 2027, punt 88: 1 kaart tegelijk, 1 knop bij je week schatten, en de extra's */
+{ const KA = () => { vers(); const h = A.V.dag(); return ['begin', 'gat', 'prv', 'bkm', 'eerst'].filter(k => h.includes(`id="${k}"`)).join(); }, half = { d: T, sleep: 3, energy: 3, mood: 3, tens: 3, work: 1 };
+  begin(); vul(A.add(T, -18), 17); S.days[T] = half; kijk('halverwege geen kaarten', KA() === '', KA()); { const h = A.V.dag(); kijk('wel een rij om gisteren in te vullen', /id="gister"/.test(h)); }
+  vul(T, 1, () => ({ work: 1, snack: 1 })); kijk('klaar: eerst alleen de vergeten dag', KA() === 'gat', KA()); S.conf.nietgw = [A.add(T, -1)]; kijk('daarna je backup', KA() === 'bkm', KA()); S.conf.bkl = T; kijk('na Later geen backup meer', !/bkm/.test(KA()), KA());
+  S.conf.bkl = null; A.U.qv = 'mood'; kijk('geen kaart onder een vraag die je aanpast', KA() === '', KA()); A.U.qv = null;
+  begin(); vul(A.add(T, -30), 30); S.days[T] = half; kijk('na weken zonder backup ook halverwege, onderaan', KA() === 'bkm' && A.V.dag().indexOf('id="bkm"') > A.V.dag().indexOf('id="b_note"'), KA());
+  const X = o => { begin(); vul(T, 1, () => o); return A.V.dag().match(/id="b_tags"[^]*?<\/button>/)[0]; }; kijk("extra's bekeken: Geen", /Geen/.test(X({ vk: true })) && /class="los ja"/.test(X({ vk: true })), X({ vk: true })); kijk("niet bekeken: Als je wilt", /Als je wilt/.test(X({ vk: false })), X({ vk: false }));
+  begin({}, [2026, 12, 27]); vul('2026-12-21', 7); A.U.blk = 'week'; vers(); { const h = A.V.dag(); kijk('je week schatten heeft 1 knop, en die slaat echt over', /data-a="gskip"/.test(h) && !/id="siz"|id="kl_week"/.test(h), h.slice(-400)); } A.U.blk = null; }
+
 /* de versie onderaan Opties moet mee omhoog, anders weet niemand welke app er op een toestel staat */
 { const H = require('fs').readFileSync(process.env.APP || require('path').join(__dirname, '..', 'index.html'), 'utf8'), m = H.match(/ook een antwoord:|ook (?:dat is )?(?:goed|iets) om te weten|niet uit een boek|, niet over jou|niet om perfecte|<li><b>[^<]*\.<\/b>/i); kijk('geen zinnen die als een chatbot klinken (punt 85)', !m, m?.[0]); }
 { const n = +[...require('fs').readFileSync(require('path').join(__dirname, '..', 'CLAUDE.md'), 'utf8').matchAll(/^(\d+)\. /gm)].at(-1)[1]; kijk(`de versie is het laatste punt in CLAUDE.md (${n})`, A.VERSIE[0] === n, A.VERSIE); }

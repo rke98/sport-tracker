@@ -267,6 +267,7 @@ globalThis.WOORDEN = Object.assign(Object.create(null), {
 "Wanneer ging je naar bed?": "When did you go to bed?",
 "Begin met 23:00 tot 07:00": "Start with 23:00 to 07:00",
 "Overslaan": "Skip",
+"Overgeslagen": "Skipped",
 "In bed": "In bed",
 "Wakker gelegen": "Awake",
 "Verder met": "Continue with",

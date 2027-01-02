@@ -30,6 +30,10 @@ function keur(naam, zaad) {
   const weekD = w => Array.from({ length: 7 }, (_, i) => dagen(w, i)).filter(d => d <= T), maandD = m => D.filter(d => d.startsWith(m)), kleur = (h, n) => (h.match(new RegExp(`fill="var\\(--c${n}\\)"`, 'g')) || []).length;
   zet(M0); const voor = JSON.stringify([S.days, S.weeks, S.months, S.conf]), L = alles();
 
+  /* 28 en 29: hooguit 1 kaart op Vandaag, en geen onder een open vraag. Een kaart van de eerste 2 weken mag een proef bevatten, dat is 1 kaart */
+  for (const s of L.filter(s => s.tab === 'dag' && !s.o.d && !s.o.blk)) { const k = ['begin', 'gat', 'prv', 'bkm', 'eerst'].filter(i => s.html.includes(`id="${i}"`)), n = k.length - (k.includes('begin') && k.includes('prv')), x = dag(T), vier = x.sleep && x.energy && x.mood && x.tens, open = s.o.qv || s.waar === 'Vandaag' && (SOORT[naam].uur || 20) > 11 && !vier; if (n > 1) fout(28, s.waar, 'meer dan 1 kaart: ' + k); if (open && n) fout(28, s.waar, 'een kaart onder een vraag: ' + k);
+    const b = s.html.match(/id="b_tags"[^>]*class="([^"]*)"[^]*?<span>([^<]*)/); if (b && x.vk && (!/\bja\b/.test(b[1]) || b[2] === 'Als je wilt')) fout(29, s.waar, 'extra\'s bekeken, maar er staat ' + b[2]); }
+
   /* 1 tot 4: de bloem */
   const DL = A.BLAD().map(b => b[1]), ing = { 1: d => dag(d).sleep, 2: d => dag(d).energy, 3: d => dag(d).mood, 4: bewogen, 5: at };
   for (const d of D) { scherm('', 'dag', { d }); for (const [w, h] of [['bloem', A.bloem(d)], ['grote bloem', A.groot(d, A.Q()[d], false)]]) { for (const c of DL) if (kleur(h, c) !== (ing[c](d) ? 1 : 0)) fout(c === 4 ? 1 : 2, `${w} van ${d}`, `blad ${c} heeft ${ing[c](d) ? 'geen kleur maar is ingevuld' : 'kleur'}: ${JSON.stringify(dag(d))}`); if (/fill="var\(--geel\)"/.test(h) !== geschreven(d)) fout(4, `${w} van ${d}`, 'geel midden: ' + JSON.stringify(dag(d))); } }
