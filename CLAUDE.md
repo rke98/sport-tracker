@@ -2,7 +2,7 @@
 
 Tracker voor slaap, energie, stemming, spanning, bewegen en eten, met een dagboek. Voor op een iPhone, geopend vanaf het beginscherm (Safari, "Zet op beginscherm"). Op Android werkt ze ook, in Chrome (`AND`, punt 89). Binnenkort testen ongeveer 50 mensen die de maker niet nodig mogen hebben om de app te begrijpen.
 
-De opslag, de cache en de backup heten van binnen nog `sport-tracker`: verander dat niet, anders zijn oude gegevens en backups onbruikbaar.
+De opslag, de cache en de backup heten van binnen nog `sport-tracker`: verander dat niet, anders zijn oude gegevens en backups onbruikbaar. De map op GitHub heet sinds 2 januari 2027 `howday`. Het oude adres (`/sport-tracker/`) bestaat niet meer: wie de app daar installeerde, krijgt geen nieuwe versies.
 
 **Lees `docs/geschiedenis.md`** (de 69 rondes tot 29 december 2026, met alle redenen en metingen) voor je iets verandert aan het rekenen, de proef, de stap, de signalen, de tekst voor AI, `sw.js` of de bovenrand op de iPhone, en als je niet weet waarom iets zo is. Zoek daar op de naam van de functie. Spreekt een oud punt dit bestand tegen, dan geldt dit bestand. De opdrachten die nu lopen staan in `OPDRACHTEN.md`.
 
@@ -130,7 +130,7 @@ Deze keuzes gelden tot de gebruiker ze zelf verandert.
 * `docs/controle.md` is de opdracht voor een volledige controle. Draai ze na een grote verandering.
 * Draai na elke wijziging `node tests/taal.js`, `node tests/knoppen.js`, `node tests/tijdzone.js`, `node tests/fouten.js` en `node tests/regels.js`. Alle 5 geven 0 fouten.
 * Vind je een fout in wat de app toont: maak eerst een regel of een vast geval (`tests/fouten.js`) dat ze ziet, en herstel ze daarna pas.
-* Verhoog bij elke ronde `VERSIE` (nummer van het punt hieronder, en de dag). Kijk na het zetten op `main` of https://rke98.github.io/sport-tracker/ gelijk is aan `index.html`. Een toestel heeft de nieuwe versie pas de 2e keer dat de app opent. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`. Verander je wat een dag laat meetellen, dan ook `node tests/gewoon.js`. Raak je de proef aan, dan ook `node tests/proef.js`.
+* Verhoog bij elke ronde `VERSIE` (nummer van het punt hieronder, en de dag). Kijk na het zetten op `main` of https://rke98.github.io/howday/ gelijk is aan `index.html`. Een toestel heeft de nieuwe versie pas de 2e keer dat de app opent. Raak je `zwaar` aan, dan ook `node tests/zwaar.js`. Verander je wat een dag laat meetellen, dan ook `node tests/gewoon.js`. Raak je de proef aan, dan ook `node tests/proef.js`.
 * `node tests/verbanden.js 60` en `node tests/kans.js 60` geven voor en na precies hetzelfde.
 * Open de app met Playwright op 390 bij 797, met `timezoneId` Europe/Brussels. Vul in, herlaad en kijk of alles er nog staat. Test ook een oude backup.
 
