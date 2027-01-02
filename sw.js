@@ -3,7 +3,7 @@
    De app, de Engelse woorden en het voorbeeld horen bij elkaar (SAMEN). Een nieuwe versie van die 3 komt eerst apart te staan (KLAAR), en wordt pas gebruikt als je de app opnieuw opent.
    Zo krijgt een open scherm nooit woorden uit een andere versie. */
 const NAAM = 'sport-tracker', KLAAR = NAAM + '-volgende', SAMEN = ['./', 'taal-en.js', 'voorbeeld.js'],
-  LOS = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'lettertypes/bricolage.woff2'], BESTANDEN = [...SAMEN, ...LOS];
+  LOS = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512m.png', 'lettertypes/bricolage.woff2'], BESTANDEN = [...SAMEN, ...LOS];
 const adres = p => new URL(p, self.registration.scope).href, af = adres('af');
 
 /* haalt de 3 samen op, of geen van de 3. Het merkteken af komt als laatste: zonder dat teken telt de set niet */

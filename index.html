@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#cfe3f5">
 <meta name="apple-mobile-web-app-title" content="Howday">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png?v=3">
-<link rel="apple-touch-icon" href="icon-180.png?v=3">
+<link rel="icon" href="icon-192.png?v=4">
+<link rel="apple-touch-icon" href="icon-180.png?v=4">
 <style>
 @font-face{font-family:"Bricolage";font-weight:200 800;font-display:swap;src:url(lettertypes/bricolage.woff2) format("woff2")}
 /* --nb: ruimte onder de tabs, net genoeg om niet op de streep van de iPhone te tikken.
@@ -1175,7 +1175,7 @@ const bkOld=(n=14,m=6)=>bk?(Date.now()-new Date(bk))/864e5>n:Object.keys(S.days)
 const vbBalk=()=>VB?Ta`<div id="vbb"><span><b>Voorbeeld.</b> Niets wordt bewaard.</span><button id="vbst" data-a="vbuit">Stop</button></div>`:'',vbKn=(id='vbo')=>VB?'':Ta`<button id="${id}" data-a="vbaan">Bekijk een voorbeeld na 1 jaar</button>`,
   vbGids=()=>VB?Ta`<section id="vbg"><h2>Wat krijg je na een jaar?</h2><p>Dit is een verzonnen persoon die 1 jaar lang bijna elke dag invulde. Kijk gerust overal rond. Bij jou zal het er anders uitzien.</p><div>${[['week',Ta('Weekrapport'),Ta('Wat goed ging en wat beter kan')],['maand',Ta('Maandrapport'),Ta('Tik op een bloem en lees die dag')],['jaar',Ta('Je jaar'),Ta('12 maanden, je stappen en je mooiste dagen')],['verb',Ta('Verbanden'),Ta('Wat hangt samen, met hoeveel kans')],['praat',Ta('Rapport van een AI'),Ta('Kopieer het en probeer het uit in Claude, ChatGPT of Gemini')]].map(([k,t,s])=>`<button class="zr" data-a="vbn" data-v="${k}" id="vb_${k}"><b>${t}</b><span>${s}</span></button>`).join('')}</div></section>`:'';
 /* welke versie staat er op dit toestel? Het laatste punt uit CLAUDE.md en de dag. Verhoog dit bij elke ronde, tests/fouten.js kijkt het na */
-const VERSIE=[89,'2027-01-02'];
+const VERSIE=[90,'2027-01-02'];
 V.opt=()=>{$('hero').innerHTML=Ta`<div class="nav"><button id="subt" data-a="optt" aria-label="Terug">${PIJL(0)}</button><div><h1>Opties</h1><p>Je backup, wat je bijhoudt en je gegevens</p></div></div>`;if(VB)return Ta('<section><h2>Opties horen bij je eigen gegevens</h2><p>Hier staan je backup, je herinnering en wat je bijhoudt. In het voorbeeld is er niets in te stellen.</p><div class="row"><button id="vbs2" class="dark" data-a="vbuit">Stop het voorbeeld</button></div></section>');const nx=extras().length;
   return Ta`<section id="bk"><h2>Backup</h2>${AND?Ta('<p class="mut">Alles staat alleen op dit toestel. Maak daarom af en toe een backup, met een wachtwoord dat je zelf kiest. Ze komt bij je downloads. Zet ze daarna ook ergens anders, zoals in Google Drive.</p><p><b>Wis nooit je browsegegevens in Chrome zonder backup, en haal het icoon niet weg.</b> Dan kan alles weg zijn.</p>'):Ta('<p class="mut">Alles staat alleen op dit toestel. Bewaar daarom af en toe een backup in Bestanden, met een wachtwoord dat je zelf kiest.</p><p><b>Haal Howday nooit van je beginscherm zonder backup.</b> Je iPhone kan dan alles wissen.</p>')}<p>${bk?Ta('Laatste backup: ')+when(bk)+'.'+(bkOld()?Ta(' Dat is meer dan 2 weken geleden. Maak een nieuwe.'):''):Ta('Je hebt nog geen backup gemaakt.')}</p>
    ${cand?Ta`<div class="tile" role="group" aria-label="Backup terugzetten"><h3>${cand.old?Ta('Vorige gegevens terughalen?'):Ta('Deze backup terugzetten?')}</h3><p>${cand.old?Ta('Bewaard op'):Ta('Backup van')} ${when(cand.o.made)}: ${size(cand.o)}.</p><p>Nu op dit toestel: ${size(S)}.</p><p>Alles op dit toestel wordt vervangen. Wat er nu staat, kun je daarna nog terughalen.</p><div class="row"><button id="bkyes" class="dark" data-a="bkyes">Vervang alles</button><button id="bkno" data-a="bkno">Annuleer</button></div></div>`
