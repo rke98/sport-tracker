@@ -82,8 +82,18 @@ begin(); vul('2026-12-29', 1, () => ({ note: 'Lange wandeling' })); S.days['2026
   const X = o => { begin(); vul(T, 1, () => o); return A.V.dag().match(/id="b_tags"[^]*?<\/button>/)[0]; }; kijk("extra's bekeken: Geen", /Geen/.test(X({ vk: true })) && /class="los ja"/.test(X({ vk: true })), X({ vk: true })); kijk("niet bekeken: Als je wilt", /Als je wilt/.test(X({ vk: false })), X({ vk: false }));
   begin({}, [2026, 12, 27]); vul('2026-12-21', 7); A.U.blk = 'week'; vers(); { const h = A.V.dag(); kijk('je week schatten heeft 1 knop, en die slaat echt over', /data-a="gskip"/.test(h) && !/id="siz"|id="kl_week"/.test(h), h.slice(-400)); } A.U.blk = null; }
 
+/* 2 januari 2027, punt 89: Android. Chrome laat een backup (json) en een afspraak (ics) niet delen: dan bleef de app vragen om nog een tik, en was er nooit een backup */
+const toestel = ua => { const gedaan = []; class Weiger extends Error { get name() { return 'NotAllowedError'; } }
+  const B = laad('give,safHtml,UIT,V,S,U,herHtml', { navigator: { userAgent: ua, canShare: () => true, share: async () => { gedaan.push('deel'); if (!/iPhone/.test(ua)) throw new Weiger(); } }, document: { getElementById: () => ({ addEventListener() {}, removeAttribute() {} }), querySelector: () => null, addEventListener() {}, body: { append() {} }, documentElement: { style: {} }, createElement: () => ({ click() {}, remove() {} }) }, File: class {}, URL: { createObjectURL: () => (gedaan.push('download'), 'x'), revokeObjectURL() {} }, innerWidth: 390 }); B.S.days = {}; B.S.weeks = {}; B.S.months = {}; B.S.conf = { seen: true }; B.opDag(2026, 12, 30); return { B, gedaan }; };
+const IPH = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1', ANDR = 'Mozilla/5.0 (Linux; Android 15; Pixel 7) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36';
+(async () => {
+  for (const [naam, ua, wil] of [['Android', ANDR, 'download'], ['een computer', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140.0.0.0', 'download'], ['een iPhone', IPH, true]]) { const { B, gedaan } = toestel(ua), g = await B.give('howday backup.json', '{}', 'application/json'); kijk(`een backup lukt op ${naam}`, g === wil, [g, gedaan]); }
+  for (const [naam, ua, niet, wel] of [['Android', ANDR, /iPhone|Safari|deelknop|iCloud|Bestanden/, /3 puntjes[^]*App installeren/], ['een iPhone', IPH, /Android|Chrome|Google/, /deelknop[^]*Zet op beginscherm/]]) { const { B } = toestel(ua); B.U.tab = 'opt'; const h = B.safHtml() + B.UIT.map(f => f()).join('') + B.V.opt() + B.herHtml(); kijk(`op ${naam} staat alleen uitleg voor dat toestel`, !niet.test(h), h.match(RegExp('.{60}(' + niet.source + ').{30}'))); kijk(`op ${naam} staat hoe je Howday op je beginscherm zet`, wel.test(B.safHtml()), B.safHtml()); }
+  klaar();
+})();
+
 /* de versie onderaan Opties moet mee omhoog, anders weet niemand welke app er op een toestel staat */
 { const H = require('fs').readFileSync(process.env.APP || require('path').join(__dirname, '..', 'index.html'), 'utf8'), m = H.match(/ook een antwoord:|ook (?:dat is )?(?:goed|iets) om te weten|niet uit een boek|, niet over jou|niet om perfecte|<li><b>[^<]*\.<\/b>/i); kijk('geen zinnen die als een chatbot klinken (punt 85)', !m, m?.[0]); }
 { const n = +[...require('fs').readFileSync(require('path').join(__dirname, '..', 'CLAUDE.md'), 'utf8').matchAll(/^(\d+)\. /gm)].at(-1)[1]; kijk(`de versie is het laatste punt in CLAUDE.md (${n})`, A.VERSIE[0] === n, A.VERSIE); }
 
-console.log(fout ? fout + ' fouten' : 'Alles klopt'); process.exitCode = fout ? 1 : 0;
+function klaar() { console.log(fout ? fout + ' fouten' : 'Alles klopt'); process.exitCode = fout ? 1 : 0; }

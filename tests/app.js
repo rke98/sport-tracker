@@ -1,6 +1,7 @@
 /* Laadt de echte code uit index.html, zonder scherm en zonder opslag. Zo rekent een test met precies dezelfde functies als de app. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
-module.exports = function laad(namen) {
+/* op: wat het toestel anders maakt, zoals de naam van de browser. Nodig voor wat op Android anders is dan op een iPhone */
+module.exports = function laad(namen, op = {}) {
   let s = fs.readFileSync(process.env.APP || path.join(__dirname, '..', 'index.html'), 'utf8');
   s = s.slice(s.indexOf('<script>\n{') + 10, s.lastIndexOf('}\n</script>'));
   const start = s.indexOf('maat();if(EN)');
@@ -10,7 +11,7 @@ module.exports = function laad(namen) {
   /* de kop van een scherm wordt bewaard, zodat een test kan lezen wat er staat */
   const kop = { innerHTML: '' }, klok = { nu: +new Date(2026, 11, 31, 20) };
   class Datum extends Date { constructor(...a) { a.length ? super(...a) : super(klok.nu); } static now() { return klok.nu; } }
-  const c = { document: { getElementById: i => i === 'hero' ? kop : niets(), querySelector: niets, addEventListener() {}, body: {}, documentElement: niets() }, navigator: {}, addEventListener() {}, location: { hash: '' }, history: {}, matchMedia: () => ({}), setTimeout() {}, setInterval() {}, clearTimeout() {}, queueMicrotask() {}, crypto: {}, console, Date: Datum };
+  const c = { document: { getElementById: i => i === 'hero' ? kop : niets(), querySelector: niets, addEventListener() {}, body: {}, documentElement: niets() }, navigator: op.navigator || {}, addEventListener() {}, location: { hash: '' }, history: {}, matchMedia: () => ({}), setTimeout() {}, setInterval() {}, clearTimeout() {}, queueMicrotask() {}, crypto: {}, console, Date: Datum, ...op };
   vm.createContext(c);
   vm.runInContext(`(()=>{${s}\nglobalThis.App={S,vers(){QC=null},${namen}}})()`, c);
   /* dag: op welke dag (jaar, maand, dag) en op welk uur opent de app? */

@@ -1,6 +1,6 @@
 # Howday
 
-Tracker voor slaap, energie, stemming, spanning, bewegen en eten, met een dagboek. Voor op een iPhone, geopend vanaf het beginscherm (Safari, "Zet op beginscherm"). Binnenkort testen ongeveer 50 mensen die de maker niet nodig mogen hebben om de app te begrijpen.
+Tracker voor slaap, energie, stemming, spanning, bewegen en eten, met een dagboek. Voor op een iPhone, geopend vanaf het beginscherm (Safari, "Zet op beginscherm"). Op Android werkt ze ook, in Chrome (`AND`, punt 89). Binnenkort testen ongeveer 50 mensen die de maker niet nodig mogen hebben om de app te begrijpen.
 
 De opslag, de cache en de backup heten van binnen nog `sport-tracker`: verander dat niet, anders zijn oude gegevens en backups onbruikbaar.
 
@@ -98,7 +98,7 @@ Deze keuzes gelden tot de gebruiker ze zelf verandert.
 * Geen extra vragen voor uitzonderingen: die horen in het dagboek. Geen knoppen voor gevoelens. Extra vragen per week of maand mogen, maar staan uit voor nieuwe gebruikers (`UITS`).
 * Weg en niet terug: de keuze voor enkel 4 vragen, hoe fit je je voelt, de focus van de week, bewust genoten, wat je liet liggen, een oordeel per maaltijd, kilo's en sets.
 * Eten is aantikken: geen calorieën of macro's. Kracht per spiergroep is een optie die uit staat.
-* Niet bouwen: AI chat, trainingsschema's, foto's van maaltijden, punten, reeksen, ranglijsten, een server, account, betalingen, Android, een derde taal of een bladzijde voor een coach.
+* Niet bouwen: AI chat, trainingsschema's, foto's van maaltijden, punten, reeksen, ranglijsten, een server, account, betalingen, een aparte app voor Android (de website werkt er wel), een derde taal of een bladzijde voor een coach.
 
 **Dagboek**
 * Eerst een leeg veld om vrij te schrijven of in te spreken. De beginzinnen (`AAN`) zijn hulp, nooit verplicht, en een vrije tekst telt net zo goed.
@@ -178,3 +178,5 @@ Elke ronde 1 punt van hooguit 5 regels. De nummers lopen door op de geschiedenis
 87. De app nagelopen op gebruiksgemak. Een fout hersteld die er sinds punt 73 in zat: tikte je bij je week of maand een ingevulde dag aan, dan stond er alleen Een gewone dag, en niet wat je invulde (`dagK`). Geen enkele test opende dat vel: `tests/natellen.js` doet dat nu bij elke dag. Ook hersteld: Alcohol brak midden in het woord bij Hoe vaak (`.hv`), en het pijltje achter een regel stond lager dan de tekst.
 
 88. De 5 voorstellen na punt 87, goedgekeurd door de gebruiker. Kaarten op Vandaag wachten tot je dag klaar is, 1 tegelijk, in deze volgorde: vergeten dag, `begin`, backup, proef, inzicht (`rust1`, `inz`, `bkT`). Tot dan staat er een rij Gisteren nog invullen. Wie zijn dag nooit afmaakt, krijgt de backup na 4 weken toch, onderaan (`bkL`). Je week schatten heeft 1 knop, Overslaan (`gskip`). Rustdag gaat vanzelf verder als je alles afloopt (`rest`). Extra's bekeken zonder iets aan te tikken heet Geen. Wat onder je dag staat, zijn rijen (`kn`, `.prk`). Regel 28 en 29 zijn nieuw.
+
+89. De app werkt ook op Android, gevraagd door de gebruiker: iemand met Android vult mee in. Een backup of afspraak bewaren lukte daar niet, en in Chrome op een computer ook niet: Chrome weigert json en ics in het deelmenu, en de app bleef om nog een tik vragen. Het deelmenu is er nu alleen op iPhone en iPad (`give`), de rest krijgt een download. De uitleg over het beginscherm, de backup en de herinnering volgt het toestel (`AND`, `HOE`, `safHtml`). De tekst op de iPhone is op 2 woorden na gelijk. Nog niet geprobeerd op een echt Android toestel.
