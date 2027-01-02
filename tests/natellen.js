@@ -8,6 +8,8 @@ module.exports = ({ A, S, M0, D, T, L, dag, aan, at, gevarieerd, bewogen, vol, g
   const staat = (s, re, echt, wat) => { const x = s.t.match(re); if (x && !dicht(g(x[1]), echt)) fout(7, s.waar, `${wat}: er staat ${x[0]}, het is ${echt}`); return !!x; };
 
   /* 24: de zin en de lijst van een dag zeggen wat je invulde */
+  /* het vel van een dag bij je week of maand toont echt die dag */
+  for (const d of D) if (A.dagD(d) && !A.dagK(d, [d]).includes(A.dagD(d))) fout(24, 'vel van ' + d, 'toont niet wat er die dag is ingevuld');
   for (const d of D) { const x = dag(d), h = A.hoeD(d).toLowerCase(), t = L1(A.dagD(d)), f = (o, wat) => fout(24, o + ' van ' + d, `${wat}: "${o === 'zin' ? h : t}" bij ${JSON.stringify(x)}`);
     for (const k of q) { const u = h.match(new RegExp(`(?:^|, )${N[k]} ([^,]+)`))?.[1]; if (u !== (x[k] ? W[k][x[k] - 1] : undefined)) f('zin', k); const v = t.match(new RegExp(` ¦ ${N[k][0].toUpperCase() + N[k].slice(1)} ¦ ([^¦]+) ¦`))?.[1]; if (x[k] && v?.toLowerCase() !== W[k][x[k] - 1]) f('lijst', k); }
     if (hid && (h.includes(N[hid]) || t.includes(` ¦ ${N[hid][0].toUpperCase() + N[hid].slice(1)} ¦ `) && !x[hid])) f('zin', hid + ' verklapt'); if (h.includes('gevarieerd gegeten') !== !!(at(d) && gevarieerd(d))) f('zin', 'gevarieerd'); if (h.includes('rustdag') !== !!(aan('mv') && x.rest)) f('zin', 'rustdag'); const m = h.match(/(\d+) min bewogen/)?.[1]; if (+(m || 0) !== (x.rest ? 0 : min([d]))) f('zin', 'minuten');

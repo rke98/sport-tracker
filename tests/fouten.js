@@ -1,6 +1,6 @@
 /* Elke fout die iemand ooit vond, als vast geval. Vind je er een bij, zet ze hier dan onderaan. Zo komt ze niet ongemerkt terug.
    Algemene regels staan in tests/regels.js, hier staan de precieze gevallen. Gebruik: node tests/fouten.js */
-const laad = require('./app.js'), A = laad('S,U,VC,add,foods,tip,trialDay,newPlan,jStap,jaarHtml,weekG,weekZ,loadHtml,mrep,stapHtml,hist,bloem,boeket,blad,bew,V,lijfRij,bestand,VERSIE,uitsHtml,jaarT,jaar,freqL,zwaar,linksHtml,tEnd,gatD,wegW,today,dDone,zoek,V,csv,gezien,sigK,nSig,urenH,inBed,openV'), S = A.S, T = '2026-12-30';
+const laad = require('./app.js'), A = laad('S,U,VC,add,foods,tip,trialDay,newPlan,jStap,jaarHtml,weekG,weekZ,loadHtml,mrep,stapHtml,hist,bloem,boeket,blad,bew,V,lijfRij,bestand,VERSIE,uitsHtml,jaarT,jaar,freqL,zwaar,linksHtml,tEnd,gatD,wegW,today,dDone,zoek,V,csv,gezien,sigK,nSig,urenH,inBed,openV,dagK,freqHtml,set'), S = A.S, T = '2026-12-30';
 let fout = 0; const kijk = (n, ok, x = '') => { if (!ok) fout++; console.log((ok ? 'goed  ' : 'FOUT  ') + n + (ok ? '' : '  ' + String(JSON.stringify(x)).slice(0, 300))); };
 /* begin: een lege app op woensdag 30 december. vers: na elke verandering aan je dagen */
 const vers = () => { for (const k in A.VC) delete A.VC[k]; A.vers(); }, begin = (conf = {}, dag = [2026, 12, 30]) => { S.days = {}; S.weeks = {}; S.months = {}; S.conf = { seen: true, ...conf }; Object.assign(A.U, { tab: 'dag', d: null, w: null, m: null, jr: '' }); A.opDag(...dag); vers(); };
@@ -68,6 +68,10 @@ begin(); for (const [tb, tu, kan] of [['08:00', '07:00', 0], ['23:00', '23:00', 
   begin(); S.days[T] = dag(mist); vers(); kijk('na een zware dag ook niet', A.openV(S.days[T]) === null && !/Heb je vandaag gewerkt/.test(H()));
   begin(); const g = A.add(T, -1); S.days[g] = dag(mist); A.U.d = g; vers(); h = H(); kijk('op een vorige zware dag opent Verder met gewerkt de vraag, geen leeg scherm', /id="vrd"[^>]*data-a="naar" data-v="work"/.test(h), (h.match(/<button id="vrd"[^>]*>/) || [])[0]);
   A.U.d = null; }
+
+/* 2 januari 2027, punt 87: een dag die je aantikt bij je week of maand */
+begin(); vul('2026-12-29', 1, () => ({ note: 'Lange wandeling' })); S.days['2026-12-28'] = { d: '2026-12-28', gw: true }; vers();
+{ const k = d => A.dagK(A.add(T, d), []); kijk('een ingevulde dag toont wat je invulde', /Lange wandeling/.test(k(-1)) && !/Een gewone dag/.test(k(-1)) && /Pas deze dag aan/.test(k(-1)), k(-1)); kijk('een gewone dag heet een gewone dag', /Een gewone dag/.test(k(-2)), k(-2)); kijk('een lege dag heet leeg', /nog niet ingevuld/.test(k(-3)), k(-3)); }
 
 /* de versie onderaan Opties moet mee omhoog, anders weet niemand welke app er op een toestel staat */
 { const H = require('fs').readFileSync(process.env.APP || require('path').join(__dirname, '..', 'index.html'), 'utf8'), m = H.match(/ook een antwoord:|ook (?:dat is )?(?:goed|iets) om te weten|niet uit een boek|, niet over jou|niet om perfecte|<li><b>[^<]*\.<\/b>/i); kijk('geen zinnen die als een chatbot klinken (punt 85)', !m, m?.[0]); }

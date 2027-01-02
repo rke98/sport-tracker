@@ -9,7 +9,7 @@ const laad = require('./app.js'), { SOORT, mens, dagen, GEHEIM } = require('./me
 const DATUMS = ['2026-12-16', '2026-12-27', '2026-12-31', '2027-01-01', '2026-11-02', '2026-11-08'];
 
 function keur(naam, zaad) {
-  const A = laad('S,U,V,VC,Q,bloem,groot,boeket,tuin,maandV,bladen,blad,bvorm,BLAD,vbL,rap,mrep,rep,fd,tip,zwaar,hid,today,BQL:()=>BQ.map(b=>b.k),csv,foods,hoeD,dagD'), { S, U } = A, T = DATUMS[(zaad * 3 + Object.keys(SOORT).indexOf(naam)) % DATUMS.length], uit = [], gezien = {};
+  const A = laad('S,U,V,VC,Q,bloem,groot,boeket,tuin,maandV,bladen,blad,bvorm,BLAD,vbL,rap,mrep,rep,fd,tip,zwaar,hid,today,BQL:()=>BQ.map(b=>b.k),csv,foods,hoeD,dagD,dagK'), { S, U } = A, T = DATUMS[(zaad * 3 + Object.keys(SOORT).indexOf(naam)) % DATUMS.length], uit = [], gezien = {};
   const fout = (r, waar, wat) => { const k = r + waar.replace(/[\d-]+/g, ''); if ((gezien[k] = (gezien[k] || 0) + 1) < 3) uit.push({ r, waar: `${naam} ${zaad}, ${T}, ${waar}`, wat: String(wat).replace(/\s+/g, ' ').slice(0, 260) }); };
   const zet = M => { for (const k of ['days', 'weeks', 'months', 'conf']) S[k] = JSON.parse(JSON.stringify(M[k])); leeg(); }, leeg = () => { for (const k in A.VC) delete A.VC[k]; A.vers(); };
   const lees = h => h.replace(/<svg[^]*?<\/svg>/g, ' ').replace(/<\/?(p|div|section|h\d|li|ul|button|summary|details|tr|td|th|label|option|span|br|table|textarea)\b[^>]*>/g, ' ¦ ').replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/(\s|¦)*¦(\s|¦)*/g, ' ¦ ').replace(/[ \n]+/g, ' ');
